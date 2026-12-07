@@ -19,6 +19,14 @@ const fadeUp = {
     animate: { opacity: 1, y: 0 },
 };
 
+const STAGGER = 0.06;
+
+const enter = (step: number) => ({
+    delay: step * STAGGER,
+    duration: 0.35,
+    ease: "easeOut" as const,
+});
+
 export default function ProjectContent({
     project,
 }: {
@@ -65,7 +73,9 @@ export default function ProjectContent({
                     ← back to work
                 </button>
 
-                <div
+                <motion.div
+                    {...fadeUp}
+                    transition={enter(0)}
                     style={{
                         marginBottom: "32px",
                         overflow: "hidden",
@@ -77,11 +87,11 @@ export default function ProjectContent({
                         title={project.title}
                         variant="page"
                     />
-                </div>
+                </motion.div>
 
                 <motion.p
                     {...fadeUp}
-                    transition={{ delay: 0.3, duration: 0.4 }}
+                    transition={enter(1)}
                     style={projectTaglineStyle("page")}
                 >
                     {project.tagline}
@@ -89,14 +99,14 @@ export default function ProjectContent({
 
                 <motion.div
                     {...fadeUp}
-                    transition={{ delay: 0.38, duration: 0.4 }}
+                    transition={enter(2)}
                 >
                     <ProjectMetaRow project={project} variant="page" />
                 </motion.div>
 
                 <motion.p
                     {...fadeUp}
-                    transition={{ delay: 0.45, duration: 0.4 }}
+                    transition={enter(3)}
                     style={projectDescriptionStyle("page")}
                 >
                     {project.description}
@@ -104,7 +114,7 @@ export default function ProjectContent({
 
                 <motion.div
                     {...fadeUp}
-                    transition={{ delay: 0.52, duration: 0.4 }}
+                    transition={enter(4)}
                 >
                     <ProjectLinks project={project} />
                 </motion.div>

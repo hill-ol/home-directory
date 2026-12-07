@@ -33,7 +33,8 @@ export default function WorkRow({
         <motion.div
             onHoverStart={() => setHovered(true)}
             onHoverEnd={() => setHovered(false)}
-            animate={{ paddingLeft: active ? "10px" : "0px" }}
+            // A transform, not paddingLeft, so the hover slide never reflows.
+            animate={{ x: active ? 10 : 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
             style={{
                 padding: "24px 0",

@@ -15,7 +15,10 @@ import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { hoverSwap } from "@/lib/hover";
 import { color, onAccent } from "@/lib/theme";
 
-const closeButtonHover = hoverSwap<HTMLButtonElement>(
+const START_SCALE = 0.2;
+const ESTIMATED_HEIGHT = 520;
+
+const closeButtonHover =hoverSwap<HTMLButtonElement>(
     { backgroundColor: onAccent.scrimHover },
     { backgroundColor: onAccent.scrim },
 );
@@ -40,34 +43,28 @@ export default function ProjectOverlay({
     });
 
     /*
-     * Calculate the distance between the clicked folder and the dialog.
-     * Framer Motion uses this offset to make the dialog appear to expand
-     * outward from the folder that opened it.
+     * One `transform` string, not separate x/y/scale: Framer Motion runs a
+     * `transform` animation on the compositor, but independent transforms on
+     * the main thread. Scaling from the top centre keeps the height estimate's
+     * error scaled down by START_SCALE.
      */
-    const getAnimationOffset = () => {
+    const collapsedTransform = (() => {
         if (!folderRect || typeof window === "undefined") {
-            return { x: 0, y: 0 };
+            return `scale(${START_SCALE})`;
         }
 
-        const overlayCenterX = window.innerWidth / 2;
+        const folderCenterX = folderRect.left + folderRect.width / 2;
+        const folderCenterY = folderRect.top + folderRect.height / 2;
 
-        // The dialog begins 5vh from the top. Its exact height is unknown
-        // before rendering, so 240px provides a reasonable center estimate.
-        const overlayCenterY = window.innerHeight * 0.05 + 240;
+        const originX = window.innerWidth / 2;
+        const originY = window.innerHeight * 0.05;
 
-        const folderCenterX =
-            folderRect.left + folderRect.width / 2;
+        const x = folderCenterX - originX;
+        const y =
+            folderCenterY - originY - (START_SCALE * ESTIMATED_HEIGHT) / 2;
 
-        const folderCenterY =
-            folderRect.top + folderRect.height / 2;
-
-        return {
-            x: folderCenterX - overlayCenterX,
-            y: folderCenterY - overlayCenterY,
-        };
-    };
-
-    const animationOffset = getAnimationOffset();
+        return `translate(${x}px, ${y}px) scale(${START_SCALE})`;
+    })();
 
     return (
         <AnimatePresence>
@@ -114,21 +111,15 @@ export default function ProjectOverlay({
                             tabIndex={-1}
                             initial={{
                                 opacity: 0,
-                                scale: 0.2,
-                                x: animationOffset.x,
-                                y: animationOffset.y,
+                                transform: collapsedTransform,
                             }}
                             animate={{
                                 opacity: 1,
-                                scale: 1,
-                                x: 0,
-                                y: 0,
+                                transform: "translate(0px, 0px) scale(1)",
                             }}
                             exit={{
                                 opacity: 0,
-                                scale: 0.2,
-                                x: animationOffset.x,
-                                y: animationOffset.y,
+                                transform: collapsedTransform,
                             }}
                             transition={{
                                 type: "spring",
@@ -137,6 +128,7 @@ export default function ProjectOverlay({
                                 mass: 0.6,
                             }}
                             style={{
+                                transformOrigin: "50% 0",
                                 width: "100%",
                                 maxHeight: "90vh",
                                 overflow: "hidden",

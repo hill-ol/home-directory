@@ -29,12 +29,12 @@ export function useRestoreFocus({
             const target =
                 container.querySelector<HTMLElement>(selector);
 
-            (target ?? container).focus();
+            (target ?? container).focus({ preventScroll: true });
         });
 
         return () => {
             window.cancelAnimationFrame(animationFrame);
-            previouslyFocused?.focus();
+            previouslyFocused?.focus({ preventScroll: true });
         };
     }, [containerRef, open, selector]);
 }
