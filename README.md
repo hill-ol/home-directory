@@ -2,7 +2,7 @@
 
 My personal portfolio site!
 
-Built as a macOS desktop metaphor: project folders, scattered app icons, a pinned Polaroid, and a pink binder full of coursework. The concept is that my personal site is my desktop — everything on it is something I made or experienced.
+Built as a macOS desktop metaphor: project folders, scattered app icons, a pinned Polaroid, and a pink binder full of coursework. The concept is that my personal site is my desktop!
 
 **Live:** [home-directory.vercel.app](https://home-directory.vercel.app) &nbsp;·&nbsp; **Built with:** Next.js 16 · TypeScript · Tailwind v4 · Framer Motion
 
