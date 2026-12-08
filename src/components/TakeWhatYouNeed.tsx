@@ -30,8 +30,10 @@ export default function TakeWhatYouNeed() {
                 style={{
                     position: "fixed",
                     inset: 0,
-                    backdropFilter: open ? "blur(10px)" : "blur(0px)",
-                    WebkitBackdropFilter: open ? "blur(10px)" : "blur(0px)",
+                    // "none", not blur(0px): a zero blur still makes the
+                    // browser re-filter the whole viewport on every frame.
+                    backdropFilter: open ? "blur(10px)" : "none",
+                    WebkitBackdropFilter: open ? "blur(10px)" : "none",
                     backgroundColor: open ? surface.scrim : surface.scrimClear,
                     zIndex: 40,
                     pointerEvents: open ? "auto" : "none",
