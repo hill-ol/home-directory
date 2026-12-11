@@ -6,15 +6,6 @@ import { setContent } from "@/lib/content-write";
 
 export type SaveResult = { ok: true } | { ok: false; error: string };
 
-/*
- * Errors are returned, not thrown.
- *
- * setContent rejects in three different registers: requireSession throws a
- * Response, the schema throws a ZodError, and the cross-row check throws a
- * plain Error. Letting any of those escape a Server Action gives the browser
- * a digest and a blank screen, so each is turned into something a person can
- * read and act on.
- */
 function describe(error: unknown): string {
     if (error instanceof Response) {
         return error.status === 401

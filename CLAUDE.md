@@ -329,7 +329,8 @@ Read it through `src/lib/content.ts`:
   `content` tag, and merge key by key over the committed seed. A key that has
   not been seeded falls back on its own rather than taking the whole site back
   to the committed copy, and an unreachable database falls back entirely, which
-  on the Free plan includes a compute suspended over quota.
+  on the Free plan includes a compute suspended over quota. The fallback is
+  caught outside `unstable_cache`, so a failed query is never cached.
 - The root `layout.tsx` awaits it once and hands the whole set to
   `ContentProvider`. Client components call `useContent()`. They cannot import
   `src/content` for live data any more, because a client component cannot await
@@ -569,11 +570,17 @@ the entire authorization boundary. It is called in exactly one place,
 `setContent()`. Writing a second session check somewhere else is the smell
 that the boundary has stopped being auditable.
 
-It checks the owner, not just a session. Managed Auth serves sign-up through
-the same catch-all proxy as sign-in, so while `Disable Sign Up` is false on
-the branch a stranger can hold a perfectly valid session. `AUTH_OWNER_EMAIL`
-is the account that may write, and an unset value denies everyone rather than
-allowing anyone.
+It checks the owner, not just a session. While `Disable Sign Up` is false on
+the branch a stranger can hold a perfectly valid session, and can sign up
+with the owner's email on a branch where that account does not exist.
+`AUTH_OWNER_USER_ID` is the user id that may write; an unset value denies
+everyone. It is an id rather than an email because the owner account is not
+email-verified. Set `Disable Sign Up` on every branch by hand: `neon.ts`
+cannot declare it.
+
+`src/app/api/auth/[...path]/route.ts` forwards only `GET get-session`,
+`POST sign-in/email` and `POST sign-out`, with `Cache-Control: no-store`.
+Everything else 404s. Add an endpoint there before calling it from the client.
 
 **Object Storage** has two `public_read` buckets, `project-media` and
 `org-logo`, reached through `src/lib/storage.ts`. Public read because these
@@ -587,10 +594,13 @@ Upload each version to a **new key** and repoint the stored URL. A cached
 object is only as fresh as its key, so overwriting one means serving a stale
 image until the TTL expires.
 
-**Seeding a branch.** `POST /api/seed` lifts the committed `src/content`
-modules into rows. It 404s in production and uses `on conflict do nothing`, so
-it cannot clobber a real edit. Useful whenever a new Neon branch needs its
-content.
+**Seeding a branch.** `npm run db:seed` (`db/seed.ts`) inserts the seed map
+from `src/lib/content-seed.ts` into the branch in `.env.local`, in one
+statement, skipping keys that already have a row. It is a script, not a route,
+so it is unreachable over HTTP. Seeding a key makes the database its source:
+later edits to that `src/content` module stop showing, and keys without a
+schema can then only be changed with SQL. The report flags rows that differ
+from the seed.
 
 ## Writing conventions
 

@@ -22,13 +22,14 @@ export const auth = createNeonAuth({
  * account and arrive here holding a perfectly valid session. Checking the
  * session alone would hand them the content table.
  *
- * Fails closed: an unset AUTH_OWNER_EMAIL denies everyone rather than
- * allowing anyone.
+ * Pinned by user id, not email: anyone can sign up with the owner's address
+ * on a branch where that account does not exist. Fails closed: an unset
+ * AUTH_OWNER_USER_ID denies everyone rather than allowing anyone.
  */
-function isOwner(email: string | null | undefined): boolean {
-    const owner = process.env.AUTH_OWNER_EMAIL?.trim().toLowerCase();
-    if (!owner || !email) return false;
-    return email.trim().toLowerCase() === owner;
+function isOwner(userId: string | null | undefined): boolean {
+    const owner = process.env.AUTH_OWNER_USER_ID?.trim();
+    if (!owner || !userId) return false;
+    return userId === owner;
 }
 
 /*
@@ -43,7 +44,7 @@ function isOwner(email: string | null | undefined): boolean {
 export async function requireSession() {
     const { data: session } = await auth.getSession();
 
-    if (!session?.user || !isOwner(session.user.email)) {
+    if (!session?.user || !isOwner(session.user.id)) {
         throw new Response("Unauthorized", { status: 401 });
     }
 
@@ -54,5 +55,5 @@ export async function requireSession() {
 export async function currentUser() {
     const { data: session } = await auth.getSession();
     const user = session?.user;
-    return user && isOwner(user.email) ? user : null;
+    return user && isOwner(user.id) ? user : null;
 }

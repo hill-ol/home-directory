@@ -3,13 +3,6 @@
  *
  *   node --env-file=.env.local db/apply.mjs
  *
- * Uses DATABASE_URL_UNPOOLED, the direct connection. Schema changes must not
- * go through PgBouncer: pooled connections run in transaction mode and drop
- * session state, which breaks DDL in ways that never name pooling as the
- * cause.
- *
- * This is deliberately small. If the schema grows past a couple of tables,
- * replace it with a real migration tool rather than extending this.
  */
 import { readFile } from "node:fs/promises";
 import { Pool } from "@neondatabase/serverless";
