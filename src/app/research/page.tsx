@@ -8,9 +8,9 @@ import SectionLabel from "@/components/SectionLabel";
 import BackLink from "@/components/ui/BackLink";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
+import PillLink from "@/components/ui/PillLink";
 import { useContent } from "@/components/ContentProvider";
-import { accentPill } from "@/lib/hover";
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, font, line } from "@/lib/theme";
 
 export default function ResearchPage() {
     const { research } = useContent();
@@ -219,31 +219,9 @@ export default function ResearchPage() {
                                 </div>
 
                                 {entry.link && (
-                                    <a
-                                        href={entry.link.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        style={{
-                                            width: "fit-content",
-                                            display: "inline-flex",
-                                            alignItems: "center",
-                                            gap: "6px",
-                                            padding: "6px 16px",
-                                            color: color.ink,
-                                            fontFamily: font.system,
-                                            fontSize: "12px",
-                                            textDecoration: "none",
-                                            border: hairline(
-                                                line.pill,
-                                            ),
-                                            borderRadius: "20px",
-                                            transition:
-                                                "border-color 0.2s, color 0.2s",
-                                        }}
-                                        {...accentPill}
-                                    >
-                                        {entry.link.label} →
-                                    </a>
+                                    <PillLink href={entry.link.href} external>
+                                        {entry.link.label}
+                                    </PillLink>
                                 )}
                             </div>
                         </motion.article>

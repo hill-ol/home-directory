@@ -3,6 +3,7 @@
 import { ZodError } from "zod";
 import { getContent } from "@/lib/content";
 import { setContent } from "@/lib/content-write";
+import { layoutItems, placeMissing, type Position } from "@/lib/desktop-layout";
 
 export type SaveResult = { ok: true } | { ok: false; error: string };
 
@@ -71,10 +72,8 @@ export type NewProject = {
  * sitemap.ts, and it is reverse chronological. A project being added is
  * almost always the newest one, so it goes first rather than last.
  *
- * `home` is deliberately not set, so a new project appears on /work, on the
- * mobile grid, and at its own page, but not on the hand-composed desktop
- * canvas. Those coordinates are chosen by eye against the other folders and
- * do not have a sensible default.
+ * `home` goes to the most open free spot on the desktop canvas; adjust it
+ * by eye at /studio/desktop.
  *
  * The payload is shaped for the form's convenience, not trusted: setContent
  * runs it through the schema, which is what actually decides.
@@ -90,7 +89,76 @@ export async function addProject(input: NewProject): Promise<SaveResult> {
             };
         }
 
-        await setContent("projects", [input, ...projects]);
+        const [stack, orgs, contact, bio] = await Promise.all([
+            getContent("stack"),
+            getContent("orgs"),
+            getContent("contact"),
+            getContent("bio"),
+        ]);
+        const items = layoutItems({
+            projects: [input, ...projects],
+            stack,
+            orgs,
+            resume: contact.resume,
+        });
+        const home = placeMissing(items, bio.name).get(`project:${input.slug}`);
+
+        await setContent("projects", [{ ...input, home }, ...projects]);
+
+        return { ok: true };
+    } catch (error) {
+        return { ok: false, error: describe(error) };
+    }
+}
+
+/*
+ * `changes` is keyed by layout item id: project:<slug>, stack:<label>,
+ * org:<label>, or resume. Only rows with a change are written, one at a time,
+ * so a refusal part way leaves the earlier rows saved.
+ */
+export async function saveDesktopLayout(
+    changes: Record<string, Position>,
+): Promise<SaveResult> {
+    const moved = (id: string) => changes[id];
+
+    try {
+        const [projects, stack, orgs, contact] = await Promise.all([
+            getContent("projects"),
+            getContent("stack"),
+            getContent("orgs"),
+            getContent("contact"),
+        ]);
+
+        if (projects.some((p) => moved(`project:${p.slug}`))) {
+            await setContent(
+                "projects",
+                projects.map((p) => {
+                    const at = moved(`project:${p.slug}`);
+                    return at ? { ...p, home: at } : p;
+                }),
+            );
+        }
+
+        if (stack.some((s) => moved(`stack:${s.label}`))) {
+            await setContent(
+                "stack",
+                stack.map((s) => ({ ...s, desktop: moved(`stack:${s.label}`) ?? s.desktop })),
+            );
+        }
+
+        if (orgs.some((o) => moved(`org:${o.label}`))) {
+            await setContent(
+                "orgs",
+                orgs.map((o) => ({ ...o, desktop: moved(`org:${o.label}`) ?? o.desktop })),
+            );
+        }
+
+        if (moved("resume")) {
+            await setContent("contact", {
+                ...contact,
+                resume: { ...contact.resume, desktop: moved("resume") },
+            });
+        }
 
         return { ok: true };
     } catch (error) {

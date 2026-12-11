@@ -7,6 +7,7 @@ import HoverLabel from "@/components/HoverLabel";
 import IconTile from "@/components/IconTile";
 import type { Org } from "@/content/orgs";
 import { useContent } from "@/components/ContentProvider";
+import type { Position } from "@/lib/desktop-layout";
 
 function OrgTile({ label, src, desktop }: Org) {
     const [hovered, setHovered] = useState(false);
@@ -46,12 +47,17 @@ function OrgTile({ label, src, desktop }: Org) {
     );
 }
 
-export default function OrgIcons() {
+// `positions` (by label) overrides the stored ones, for /studio/desktop.
+export default function OrgIcons({ positions }: { positions?: Record<string, Position> }) {
     const { orgs } = useContent();
     return (
         <>
             {orgs.map((org) => (
-                <OrgTile key={org.label} {...org} />
+                <OrgTile
+                    key={org.label}
+                    {...org}
+                    desktop={positions?.[org.label] ?? org.desktop}
+                />
             ))}
         </>
     );

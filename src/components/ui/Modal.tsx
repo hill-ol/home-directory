@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useRef } from "react";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
@@ -137,7 +138,7 @@ export default function Modal({
                                     fontSize: "14px",
                                     lineHeight: 1,
                                 }}
-                            >×</button>
+                            ><X aria-hidden="true" size={16} strokeWidth={1.5} absoluteStrokeWidth /></button>
 
                             <div style={{
                                 padding: "28px",

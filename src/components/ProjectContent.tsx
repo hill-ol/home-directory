@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
+import TextIcon from "@/components/ui/TextIcon";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 
@@ -70,7 +72,8 @@ export default function ProjectContent({
                     }}
                     {...accentText}
                 >
-                    ← back to work
+                    <TextIcon icon={ArrowLeft} />
+                    back to work
                 </button>
 
                 <motion.div

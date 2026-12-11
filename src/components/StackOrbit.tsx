@@ -6,8 +6,10 @@ import HoverLabel from "@/components/HoverLabel";
 import IconTile from "@/components/IconTile";
 import StackGlyph from "@/components/glyphs/StackGlyph";
 import { useContent } from "@/components/ContentProvider";
+import type { Position } from "@/lib/desktop-layout";
 
-export default function StackOrbit() {
+// `positions` (by label) overrides the stored ones, for /studio/desktop.
+export default function StackOrbit({ positions }: { positions?: Record<string, Position> }) {
     const { stack } = useContent();
     const [hovered, setHovered] = useState<string | null>(null);
 
@@ -23,8 +25,8 @@ export default function StackOrbit() {
                         onPointerLeave={() => setHovered(null)}
                         style={{
                             position: "absolute",
-                            top: desktop.top,
-                            left: desktop.left,
+                            top: (positions?.[label] ?? desktop).top,
+                            left: (positions?.[label] ?? desktop).left,
                             zIndex: 5,
                             display: "flex",
                             flexDirection: "column",

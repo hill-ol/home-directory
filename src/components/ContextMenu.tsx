@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
+import TextIcon from "@/components/ui/TextIcon";
 import { AnimatePresence, motion } from "framer-motion";
 import {
     type KeyboardEvent as ReactKeyboardEvent,
@@ -137,7 +139,7 @@ function ActionRow({
                     fontSize: "10px",
                 }}
             >
-                ↗
+                <TextIcon icon={ArrowUpRight} />
             </span>
         </button>
     );

@@ -4,6 +4,8 @@ export type ContactLink = {
     display: string;
     icon: string | null;
     external: boolean;
+    /** Desktop canvas position. Only the resume has an icon there. */
+    desktop?: { top: string; left: string };
 };
 
 /*
@@ -37,6 +39,7 @@ export const contact = {
         display: "resume_2026.pdf",
         icon: null,
         external: true,
+        desktop: { top: "15%", left: "47%" },
     },
 } satisfies Record<string, ContactLink>;
 

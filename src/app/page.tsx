@@ -11,12 +11,13 @@ import { findProject } from "@/content/projects";
 import { useContent } from "@/components/ContentProvider";
 import ContextMenu from "@/components/ContextMenu";
 import type { Project } from "@/content/projects";
-import { color, font } from "@/lib/theme";
+import DesktopCanvas from "@/components/DesktopCanvas";
+import DesktopHero from "@/components/DesktopHero";
 
 const PROJECT_HISTORY_KEY = "portfolioProjectSlug";
 
 export default function Home() {
-    const { bio, intro, projects, desktopProjects } = useContent();
+    const { projects, desktopProjects } = useContent();
     const [activeProject, setActiveProject] = useState<Project | null>(null);
     const [folderRect, setFolderRect] = useState<DOMRect | null>(null);
 
@@ -65,63 +66,24 @@ export default function Home() {
     return (
         <>
             {/* Desktop */}
-            <main
-                className="hidden md:block"
-                style={{
-                    minHeight: "100vh",
-                    backgroundColor: color.cream,
-                    position: "relative",
-                    overflow: "hidden",
-                }}
-            >
-                <div style={{
-                    minHeight: "100vh",
-                    position: "relative",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    paddingTop: "48px",
-                }}>
-                    <StackOrbit />
-                    <OrgIcons />
-                    <ResumeIcon />
+            <DesktopCanvas after={<ContextMenu />}>
+                <StackOrbit />
+                <OrgIcons />
+                <ResumeIcon />
 
-                    {desktopProjects.map((project) => (
-                        <FolderIcon
-                            key={project.slug}
-                            label={project.filename}
-                            slug={project.slug}
-                            variant="desktop"
-                            position={project.home}
-                            onClick={openProject}
-                        />
-                    ))}
+                {desktopProjects.map((project) => (
+                    <FolderIcon
+                        key={project.slug}
+                        label={project.filename}
+                        slug={project.slug}
+                        variant="desktop"
+                        position={project.home}
+                        onClick={openProject}
+                    />
+                ))}
 
-                    <div style={{
-                        textAlign: "center",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        gap: "12px",
-                        zIndex: 10,
-                    }}>
-                        <h1 style={{
-                            fontFamily: font.display,
-                            fontSize: "clamp(48px, 7vw, 88px)",
-                            fontWeight: 400, color: color.ink,
-                            lineHeight: 1.05, letterSpacing: "-0.02em", margin: 0,
-                        }}>{bio.name}</h1>
-                        <p style={{
-                            fontFamily: font.body,
-                            fontSize: "13px", fontWeight: 300,
-                            color: color.inkSecondary, lineHeight: 1.7,
-                            maxWidth: "340px", margin: 0,
-                        }}>{intro}</p>
-                    </div>
-                </div>
-
-                <ContextMenu />
-            </main>
+                <DesktopHero />
+            </DesktopCanvas>
 
             {/* Mobile */}
             <div className="block md:hidden">

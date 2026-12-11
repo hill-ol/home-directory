@@ -66,6 +66,33 @@ export const projectsSchema = z
         });
     });
 
+const desktop = z.object({ top: percent, left: percent });
+
+// Positions for these three are edited at /studio/desktop.
+export const stackSchema = z.array(
+    z.object({ label: nonEmpty, iconSlug: nonEmpty, desktop }),
+);
+
+export const orgsSchema = z.array(
+    z.object({ label: nonEmpty, src: nonEmpty, desktop }),
+);
+
+const contactLinkSchema = z.object({
+    label: nonEmpty,
+    href: nonEmpty,
+    display: nonEmpty,
+    icon: z.string().nullable(),
+    external: z.boolean(),
+    desktop: desktop.optional(),
+});
+
+export const contactSchema = z.object({
+    email: contactLinkSchema,
+    linkedin: contactLinkSchema,
+    github: contactLinkSchema,
+    resume: contactLinkSchema,
+});
+
 /*
  * Fails closed. A key with no schema cannot be written at all, rather than
  * being waved through unchecked: an editor for a key arrives together with
@@ -73,6 +100,9 @@ export const projectsSchema = z
  */
 const schemas: Partial<Record<ContentKey, z.ZodType>> = {
     projects: projectsSchema,
+    stack: stackSchema,
+    orgs: orgsSchema,
+    contact: contactSchema,
 };
 
 export function validateContent<K extends ContentKey>(

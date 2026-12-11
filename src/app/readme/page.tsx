@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+import TextIcon from "@/components/ui/TextIcon";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
@@ -143,7 +145,7 @@ export default function ReadmePage() {
                                 ))}
                                 <Link href="/coursework" style={{ fontFamily: font.system, fontSize: "11px", color: color.inkSecondary, textDecoration: "none", marginTop: "4px", transition: "color 0.2s ease" }}
                                       {...accentText}
-                                >view coursework →</Link>
+                                >view coursework<TextIcon icon={ArrowRight} side="after" /></Link>
                             </div>
 
                             {/* Passport stamps — desktop only */}
@@ -243,7 +245,7 @@ export default function ReadmePage() {
                                 >
                                     <span style={{ fontFamily: "monospace", fontSize: "11px", color: color.inkSecondary, minWidth: "80px" }}>{label}</span>
                                     <span className="cv" style={{ fontFamily: font.system, fontSize: "12px", color: color.pinkText, transition: "color 0.2s ease" }}>
-                                        {display} →
+                                        {display}<TextIcon icon={ArrowRight} side="after" />
                                     </span>
                                 </a>
                             ))}

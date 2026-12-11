@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import TextIcon from "@/components/ui/TextIcon";
 import { accentText } from "@/lib/hover";
 import { color, font } from "@/lib/theme";
 
@@ -18,9 +20,11 @@ import { color, font } from "@/lib/theme";
 export default function BackLink({
     href,
     children,
+    style,
 }: {
     href: string;
     children: React.ReactNode;
+    style?: React.CSSProperties;
 }) {
     return (
         <Link
@@ -35,10 +39,12 @@ export default function BackLink({
                 fontSize: "12px",
                 textDecoration: "none",
                 transition: "color 0.2s",
+                ...style,
             }}
             {...accentText}
         >
-            ← {children}
+            <TextIcon icon={ArrowLeft} />
+            {children}
         </Link>
     );
 }

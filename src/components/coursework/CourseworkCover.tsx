@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+import TextIcon from "@/components/ui/TextIcon";
 import CourseworkEmblem from "@/components/coursework/CourseworkEmblem";
 import { useContent } from "@/components/ContentProvider";
 import { color, font } from "@/lib/theme";
@@ -95,9 +97,11 @@ export default function CourseworkCover({
                     letterSpacing: isDesktop ? "0.05em" : undefined,
                 }}
             >
-                {isDesktop
-                    ? "select a semester →"
-                    : "select a semester above"}
+                {isDesktop ? (
+                    <>select a semester<TextIcon icon={ArrowRight} side="after" /></>
+                ) : (
+                    "select a semester above"
+                )}
             </div>
         </>
     );

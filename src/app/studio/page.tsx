@@ -18,6 +18,9 @@ export default async function StudioPage() {
                 Signed in as {user.email}.{" "}
                 <Link href="/studio/work" style={{ color: color.pinkText }}>
                     Edit projects
+                </Link>{" "}or{" "}
+                <Link href="/studio/desktop" style={{ color: color.pinkText }}>
+                    arrange the desktop
                 </Link>.
             </PageHeader>
         </Page>

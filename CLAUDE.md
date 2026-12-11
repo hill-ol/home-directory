@@ -146,7 +146,8 @@ with `motion` components or `useState` for the sake of tidiness: that trades a
 free CSS transition for a render on every pointer move.
 
 ### Shared chrome lives in src/components/ui
-`Page`, `PageHeader`, `BackLink`, `Button`, `Field`, `Modal`, `StatusText`.
+`Page`, `PageHeader`, `BackLink`, `PillLink`, `Button`, `Field`, `Modal`,
+`StatusText`, `TextIcon`.
 
 They exist because the same markup was being retyped per page and drifting
 one page at a time. Three copies of the field style had already picked 13px
@@ -162,6 +163,9 @@ avoid.
 - `PageHeader` is the eyebrow, the display heading and the lead paragraph.
 - `BackLink` owns the arrow, so it cannot be a hyphen on one page and an
   arrow on another.
+- `PillLink` is the outlined pill link (research, project links, the 404
+  page). It owns its arrow too: `back` puts one before the label. `size`
+  is `sm` or `md`, and `external` opens a new tab.
 - `Button` takes `variant: "primary" | "quiet"` and `size: "sm" | "md"`, and
   owns the disabled dimming.
 - `Field` owns the label and the control together so the `htmlFor` and `id`
@@ -307,7 +311,8 @@ scale stays with each parent.
 | `project/*` | Header, metadata row, and link pills shared by the two above |
 | `glyphs/*` | `FolderGlyph` and `PdfGlyph` — the two reused SVG shapes |
 | `ContextMenu` | Right-click menu on desktop canvas only — shows bio info + quick links |
-| `ui/*` | `Page`, `PageHeader`, `BackLink`, `Button`, `Field`, `Modal`, `StatusText` |
+| `ui/*` | `Page`, `PageHeader`, `BackLink`, `PillLink`, `Button`, `Field`, `Modal`, `StatusText`, `TextIcon` |
+| `DesktopCanvas` | The desktop homepage shell, shared with `/studio/desktop` so the editor matches what it arranges |
 | `ContentProvider` | Carries the fetched content down the tree; `useContent()` reads it |
 | `useRestoreFocus` | Focus a transient surface on open, put focus back on close |
 | `MenuBar` | Top nav with live clock · `MobileNav` export for bottom mobile nav |
@@ -345,7 +350,8 @@ the rules that span rows, then the write, then `updateTag()`.
 
 `src/lib/schemas.ts` holds the Zod schemas and **fails closed**: a key with no
 schema cannot be written at all. An editor for a key arrives together with its
-schema, never before it. Only `projects` has one so far.
+schema, never before it. `projects`, `stack`, `orgs` and `contact` have one;
+the last three are only written by the desktop layout editor.
 
 `assertReferencesHold()` covers what a schema cannot see, because it spans two
 rows. `research.ts` resolves against projects and used to throw at module load
@@ -456,11 +462,14 @@ and the reference check both apply, and the new entry goes to the **front** of
 the array: order drives `/work`, the mobile grid and `sitemap.ts`, and it is
 reverse chronological, so the project being added is almost always the newest.
 
-The form does not set `home`, so a new project appears on `/work`, on the
-mobile grid and at `/projects/<slug>`, but not on the desktop canvas. Those
-coordinates are chosen by eye against the other folders and have no sensible
-default, so they are still added by hand in `src/content/projects/index.ts`
-and seeded, or set directly on the row.
+The form sets `home` to the most open free spot on the desktop canvas, found
+by `src/lib/desktop-layout.ts` at a 1440x900 reference size. Existing folders
+never move. Adjust by eye at `/studio/desktop`, which moves every canvas icon:
+folders, stack and org tiles, and the resume (stored as `contact.resume.desktop`,
+defaulting to 15% / 47%). Drag one, or focus it and use the arrow keys (Shift
+for 5%), then Save layout. A dashed outline means an icon is crowding another,
+judged at the reference size. Projects with no `home` are placed there
+automatically and save with the layout.
 
 The slug is derived from the title until the field is touched. Choose it
 carefully: it is the key `research.ts` joins on and the URL of the project
@@ -609,6 +618,7 @@ from the seed.
 - All copy uses DM Sans at `fontWeight: 300`
 - Playfair italic is used for active/hover states and display headings only
 - Stack pills come from the `Pill` component: `monospace` at `fontSize: "10px"`, `padding: "2px 10px"`. Do not hand-roll one
+- UI icons come from `lucide-react` at `strokeWidth={1.5}`. An icon inside text, such as a link arrow, uses `ui/TextIcon`; do not type a `→` or `×` character. Brand logos, the folder, the PDF glyph and the illustrations stay custom SVG
 
 ## Metadata
 

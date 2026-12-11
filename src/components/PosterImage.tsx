@@ -1,5 +1,6 @@
 "use client";
 
+import { X, ZoomIn } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import {
@@ -45,20 +46,7 @@ function ClosePosterButton({
                 borderRadius: "50%",
             }}
         >
-            <svg
-                aria-hidden="true"
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-            >
-                <path
-                    d="M1 1l10 10M11 1L1 11"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                />
-            </svg>
+            <X aria-hidden="true" size={20} strokeWidth={1.5} absoluteStrokeWidth />
         </button>
     );
 }
@@ -188,19 +176,7 @@ export default function PosterImage({
                             "opacity 0.15s ease, transform 0.15s ease",
                     }}
                 >
-                    <svg
-                        width="11"
-                        height="11"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke={color.inkMuted}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                    >
-                        <circle cx="11" cy="11" r="8" />
-                        <path d="M21 21l-4.35-4.35" />
-                        <path d="M11 8v6M8 11h6" />
-                    </svg>
+                    <ZoomIn aria-hidden="true" size={11} color={color.inkMuted} strokeWidth={2} />
 
                     <span
                         style={{

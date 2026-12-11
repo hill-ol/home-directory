@@ -42,7 +42,8 @@ const variants: Record<
 interface FolderIconProps {
     label: string;
     slug: string;
-    onClick: (slug: string, rect: DOMRect) => void;
+    /* Omitted in /studio/desktop, which draws the folder without hover or click. */
+    onClick?: (slug: string, rect: DOMRect) => void;
     variant: FolderVariant;
     /*
      * Absolute placement on the desktop canvas. The mobile grid omits this
@@ -63,20 +64,22 @@ export default function FolderIcon({
     const { width, height, labelSize, letterSpacing, tapScale, zIndex } =
         variants[variant];
 
+    const Tag = onClick ? "button" : "div";
+
     return (
-        <button
-            onClick={(event) => {
+        <Tag
+            onClick={onClick && ((event) => {
                 const rect =
                     event.currentTarget.getBoundingClientRect();
 
                 onClick(slug, rect);
-            }}
+            })}
             /*
              * Pointer events rather than mouse events so a stylus or touch
              * drag reports the same hover state as a mouse.
              */
-            onPointerEnter={() => setHovered(true)}
-            onPointerLeave={() => setHovered(false)}
+            onPointerEnter={onClick && (() => setHovered(true))}
+            onPointerLeave={onClick && (() => setHovered(false))}
             style={{
                 position: position ? "absolute" : undefined,
                 top: position?.top,
@@ -87,7 +90,7 @@ export default function FolderIcon({
                 alignItems: "center",
                 gap: "6px",
                 padding: 0,
-                cursor: "pointer",
+                cursor: onClick ? "pointer" : "default",
                 background: "none",
                 border: "none",
             }}
@@ -117,6 +120,6 @@ export default function FolderIcon({
             >
                 {label}
             </span>
-        </button>
+        </Tag>
     );
 }

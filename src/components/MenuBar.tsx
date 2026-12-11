@@ -116,19 +116,7 @@ export default function MenuBar() {
                         }}
                         {...accentText}
                     >
-                        <svg
-                            aria-hidden="true"
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d={homeLink.icon} />
-                        </svg>
+                        <homeLink.icon aria-hidden="true" size={14} strokeWidth={1.5} />
                     </Link>
 
                     <Link
@@ -346,32 +334,25 @@ export function MobileNav() {
                                     }}
                                     transition={{ duration: 0.2 }}
                                 >
-                                    <svg
-                                        width="20"
-                                        height="20"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
+                                    <link.icon
+                                        size={20}
+                                        strokeWidth={1.5}
                                         /*
                                          * The active icon marks state, so it
                                          * needs the 3:1 non-text contrast the
                                          * brand pink cannot reach on cream.
                                          */
-                                        stroke={
+                                        color={
                                             isActive
                                                 ? color.pinkText
                                                 : color.inkMuted
                                         }
-                                        strokeWidth="1.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
                                         style={{
                                             display: "block",
                                             transition:
                                                 "stroke 0.2s ease",
                                         }}
-                                    >
-                                        <path d={link.icon} />
-                                    </svg>
+                                    />
                                 </motion.div>
 
                                 <motion.span

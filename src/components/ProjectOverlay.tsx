@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef } from "react";
 
@@ -170,32 +171,7 @@ export default function ProjectOverlay({
                                     }}
                                     {...closeButtonHover}
                                 >
-                                    <svg
-                                        aria-hidden="true"
-                                        width="10"
-                                        height="10"
-                                        viewBox="0 0 10 10"
-                                        fill="none"
-                                    >
-                                        <line
-                                            x1="1"
-                                            y1="1"
-                                            x2="9"
-                                            y2="9"
-                                            stroke="currentColor"
-                                            strokeWidth="1.5"
-                                            strokeLinecap="round"
-                                        />
-                                        <line
-                                            x1="9"
-                                            y1="1"
-                                            x2="1"
-                                            y2="9"
-                                            stroke="currentColor"
-                                            strokeWidth="1.5"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
+                                    <X aria-hidden="true" size={16} strokeWidth={1.5} absoluteStrokeWidth />
                                 </button>
                             </ProjectHeader>
 

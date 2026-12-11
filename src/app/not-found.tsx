@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 
 import SectionLabel from "@/components/SectionLabel";
 import FolderGlyph from "@/components/glyphs/FolderGlyph";
-import { accentPill } from "@/lib/hover";
-import { color, font, hairline, line, onAccent } from "@/lib/theme";
+import PillLink from "@/components/ui/PillLink";
+import { color, font, onAccent } from "@/lib/theme";
 
 export default function NotFound() {
     return (
@@ -72,16 +71,7 @@ export default function NotFound() {
             </p>
 
             {/* Back link */}
-            <Link href="/" style={{
-                fontFamily: font.system,
-                fontSize: "13px", color: color.ink,
-                textDecoration: "none",
-                border: hairline(line.pill),
-                borderRadius: "20px", padding: "8px 24px",
-                transition: "border-color 0.2s, color 0.2s",
-            }}
-                  {...accentPill}
-            >← back to desktop</Link>
+            <PillLink href="/" size="md" back>back to desktop</PillLink>
         </motion.main>
     );
 }

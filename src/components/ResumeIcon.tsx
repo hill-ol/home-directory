@@ -4,11 +4,14 @@ import { useState } from "react";
 
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/ContentProvider";
+import type { ContactLink } from "@/content/contact";
+import { RESUME_DEFAULT, type Position } from "@/lib/desktop-layout";
 import { color, font } from "@/lib/theme";
 
-export default function ResumeIcon() {
+export default function ResumeIcon({ at }: { at?: Position }) {
     const { contact } = useContent();
     const [hovered, setHovered] = useState(false);
+    const position = at ?? (contact.resume as ContactLink).desktop ?? RESUME_DEFAULT;
 
     return (
         <a
@@ -19,8 +22,8 @@ export default function ResumeIcon() {
             onMouseLeave={() => setHovered(false)}
             style={{
                 position: "absolute",
-                top: "15%",
-                left: "47%",
+                top: position.top,
+                left: position.left,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
