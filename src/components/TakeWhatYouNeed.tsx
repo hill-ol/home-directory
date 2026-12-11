@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
@@ -21,6 +21,18 @@ export default function TakeWhatYouNeed() {
         setLastPathname(pathname);
         setOpen(false);
     }
+
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+            setOpen(false);
+            buttonRef.current?.focus();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [open]);
 
     return (
         <>
@@ -53,6 +65,7 @@ export default function TakeWhatYouNeed() {
              * accessibility tree, so screen readers skip it too.
              */}
             <div
+                id="reach-out-links"
                 inert={!open}
                 style={{
                     position: "fixed",
@@ -174,8 +187,7 @@ export default function TakeWhatYouNeed() {
                         fontSize="24"
                         fontFamily="Georgia, serif"
                         fontStyle="italic"
-                        fill="white"
-                        opacity="0.9"
+                        fill={color.ink}
                     >
                         Reach Out!
                     </text>
@@ -184,8 +196,11 @@ export default function TakeWhatYouNeed() {
 
             {/* Floating pill */}
             <button
+                ref={buttonRef}
+                aria-expanded={open}
+                aria-controls="reach-out-links"
                 onClick={() => setOpen((o) => !o)}
-                className="fixed bottom-20 md:bottom-8"
+                className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-8"
                 style={{
                     right: "40px",
                     zIndex: 50,
@@ -207,6 +222,7 @@ export default function TakeWhatYouNeed() {
                 }}
             >
         <span
+            aria-hidden="true"
             style={{
                 width: "8px",
                 height: "8px",

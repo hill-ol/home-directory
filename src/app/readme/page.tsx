@@ -143,7 +143,7 @@ export default function ReadmePage() {
                                         {paragraph}
                                     </p>
                                 ))}
-                                <Link href="/coursework" style={{ fontFamily: font.system, fontSize: "11px", color: color.inkSecondary, textDecoration: "none", marginTop: "4px", transition: "color 0.2s ease" }}
+                                <Link href="/coursework" style={{ display: "inline-block", alignSelf: "flex-start", padding: "13px 0", margin: "-9px 0 -13px", fontFamily: font.system, fontSize: "11px", color: color.inkSecondary, textDecoration: "none", transition: "color 0.2s ease" }}
                                       {...accentText}
                                 >view coursework<TextIcon icon={ArrowRight} side="after" /></Link>
                             </div>
@@ -161,7 +161,7 @@ export default function ReadmePage() {
                                 {stamps.map(stamp => (
                                     <div key={stamp.city} style={{ backgroundColor: stamp.color, borderRadius: "6px", padding: "12px", display: "flex", flexDirection: "column", gap: "2px" }}>
                                         <div style={{ fontFamily: font.display, fontStyle: "italic", fontSize: "14px", color: color.ink }}>{stamp.city}</div>
-                                        <div style={{ fontFamily: font.system, fontSize: "10px", color: color.inkSecondary }}>{stamp.season}</div>
+                                        <div style={{ fontFamily: font.system, fontSize: "10px", color: color.ink }}>{stamp.season}</div>
                                     </div>
                                 ))}
                             </div>
@@ -255,11 +255,12 @@ export default function ReadmePage() {
 
                 {/* FOOTER */}
                 <div style={{ borderTop: hairline(line.divider), padding: "16px 0" }}>
-                    <div style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div className="flex-col items-start gap-1 md:flex-row md:items-center" style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px", display: "flex", justifyContent: "space-between" }}>
                         <span style={{ fontFamily: "monospace", fontSize: "10px", color: color.inkSecondary }}>last modified: {lastModified}</span>
                         <span style={{ fontFamily: "monospace", fontSize: "10px", color: color.inkSecondary }}>uptime: <UptimeCounter /></span>
                     </div>
                 </div>
+                <div aria-hidden="true" className="h-20 md:hidden" />
 
             </main>
         </motion.div>

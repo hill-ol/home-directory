@@ -44,7 +44,6 @@ export default function Field({
 
     const controlStyle: React.CSSProperties = {
         fontFamily: font.body,
-        fontSize: "13px",
         fontWeight: 300,
         lineHeight: multiline ? 1.6 : undefined,
         color: color.ink,
@@ -79,6 +78,8 @@ export default function Field({
                     required={required}
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
+                    // 16px on phones, or iOS zooms the page when the field is focused.
+                    className="text-base md:text-[13px] md:leading-normal"
                     style={controlStyle}
                 />
             ) : (
@@ -89,6 +90,7 @@ export default function Field({
                     autoComplete={autoComplete}
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
+                    className="text-base md:text-[13px] md:leading-normal"
                     style={controlStyle}
                 />
             )}

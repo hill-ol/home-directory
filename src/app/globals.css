@@ -15,6 +15,7 @@
   --color-ink-muted: #A89E99;
   --color-pink: #F0A8CF;
   --color-pink-dark: #D47BAD;
+  --color-pink-text: #7A2D5A;
 }
 
 *,
@@ -25,9 +26,26 @@
   padding: 0;
 }
 
+/* Keeps focused elements clear of the fixed menu bar and mobile nav (WCAG 2.4.11). */
+html {
+  scroll-padding-top: 64px;
+  color-scheme: light;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 136px;
+  }
+
+  /* Room for the bottom nav plus the reach-out pill above it. */
+  #main-content {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+}
+
 body {
-  background-color: #F2EDE4;
-  color: #1C1917;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
   font-family: var(--font-dm-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -37,7 +55,7 @@ body {
 * :focus-visible avoids showing the outline for ordinary mouse clicks.
 */
 :focus-visible {
-  outline: 3px solid var(--color-pink-dark);
+  outline: 3px solid var(--color-pink-text);
   outline-offset: 3px;
 }
 
@@ -50,9 +68,15 @@ body {
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
-    animation-iternation-count: 1 !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .skip-link {
@@ -63,7 +87,7 @@ body {
   padding: 8px 12px;
   color: var(--color-ink);
   background: var(--color-cream);
-  border: 2px solid var(--color-pink-dark);
+  border: 2px solid var(--color-pink-text);
   border-radius: 6px;
   transform: translateY(-150%);
 }

@@ -15,7 +15,7 @@ npm run dev
 npm run typecheck && npm run lint && npx playwright test
 ```
 
-`tests/e2e/portfolio.spec.ts` runs axe over every route at both breakpoints.
+`tests/e2e/portfolio.spec.ts` runs axe (WCAG 2.2 AA plus best-practice) over every route at both breakpoints.
 Three things in there are load bearing, and removing any of them produces
 contrast failures that do not exist at rest:
 
@@ -29,8 +29,8 @@ contrast failures that do not exist at rest:
    layout animations but deliberately keeps opacity fades. Sampling mid-fade
    reads `#6B6560` as `#726c67` and reports a failure that is not real.
 
-Routes with open contrast issues are listed in `knownFailures` and marked
-`test.fail()`, so they are tracked rather than hidden. Fixing one turns the
+Routes with open contrast issues go in `knownFailures` (empty today) and are
+marked `test.fail()`, so they are tracked rather than hidden. Fixing one turns the
 suite red, which is the prompt to remove its entry.
 
 ## Stack
@@ -66,8 +66,9 @@ ones in `hairline()` for the standard `0.5px solid`.
 a backdrop blur: `panel` (0.92) for menus, chips, and buttons, `bar` (0.95) for
 the nav bars, and `scrim` / `scrimClear` for the reach-out backdrop fade.
 
-`onAccent.*` is white at alpha for content on the pink: `muted` (0.7) for
-filenames and labels, `scrim` / `scrimHover` for the overlay close button.
+`onAccent.*` is white at alpha on the pink: `muted` (0.7) for the 404 glyph,
+`scrim` / `scrimHover` behind the overlay close button. Text on the pink is
+`ink`, with `pinkText` for the filename eyebrow: white fails contrast there.
 
 ### Pink is for surfaces, pinkText is for type
 `color.pink` is 1.61:1 on cream, well under the 4.5:1 WCAG AA floor, so it can
@@ -81,6 +82,13 @@ bolted-on accessibility colour.
 
 The mobile nav's active icon uses `pinkText` too. An icon that marks state is a
 UI component under WCAG 1.4.11 and needs 3:1, which the brand pink also misses.
+The `:focus-visible` ring and the skip link border use it for the same reason:
+`pinkDark` was 2.49:1 on cream.
+
+The coursework and stamp palettes follow the same split. Each `color` /
+`darkColor` pair is for fills, borders and illustration strokes; text on or
+beside them is `ink` or `inkSecondary`, since every `darkColor` is under 3:1
+on cream.
 
 The readme neofetch terminal also runs on `pinkText`. It used to sit on
 `pinkDark`, where even pure white text was 2.90:1, so every row failed. Its
@@ -288,7 +296,8 @@ The homepage renders two separate layouts gated by `className="hidden md:block"`
 One `FolderIcon` serves both, switched by `variant`. Desktop draws it at 96x78
 with an 11px label and takes a `position` for the absolute canvas; mobile draws
 it at 64x52 with a 10px label, sits in grid flow, and adds `whileTap` since
-there is no hover on touch.
+there is no hover on touch. `ResumeIcon` and `OrgTile` follow the same
+`variant` split, so `MobileHome` draws no icon of its own except the stack.
 
 `IconTile` is chrome only, and that is deliberate. The four places that use it
 animate differently on purpose: the desktop stack scales the tile but not its
@@ -303,6 +312,8 @@ scale stays with each parent.
 |---|---|
 | `FolderIcon` | Folder for both layouts — hover darkens, click passes `DOMRect` to `openProject` |
 | `IconTile` | The 44px rounded white square behind every tech and org icon |
+| `OrgTile` | One org logo and label for both layouts, switched by `variant` |
+| `ResumeIcon` | The résumé link for both layouts, switched by `variant` |
 | `HoverLabel` | Small caption that darkens when its parent is hovered |
 | `Pill` | Outlined tag for stack entries and the research status badge |
 | `MobileHome` | Mobile homepage — grid of folders, stack icons, org icons |
@@ -344,6 +355,8 @@ Read it through `src/lib/content.ts`:
   tree, so they call `getContent()` directly.
 
 Writes go through `setContent()` in `src/lib/content-write.ts`, never raw SQL.
+A write that reads first uses `getContentForWrite()`, which is uncached and
+throws instead of falling back, so an outage cannot save the seed over the row.
 It takes `unknown`, on purpose: the data arrives from a form, so the type it
 claims is not evidence. The order is `requireSession()`, then the shape, then
 the rules that span rows, then the write, then `updateTag()`.
@@ -432,7 +445,7 @@ defined.
 |---|---|---|
 | `projects/index.ts` | Project entries + desktop folder positions | `page.tsx`, `MobileHome`, `/work`, `/projects/[slug]`, `sitemap.ts` |
 | `stack.ts` | 11 tech icons + desktop positions | `StackOrbit`, `MobileHome` |
-| `orgs.ts` | 4 org logos + desktop positions | `OrgIcons`, `MobileHome` |
+| `orgs.ts` | 4 org logos + desktop positions | `OrgIcons`, `MobileHome` (both through `OrgTile`) |
 | `contact.ts` | Every outbound personal link | `ContextMenu`, `TakeWhatYouNeed`, `ResumeIcon`, `MobileHome`, `/readme` |
 | `research.ts` | Poster entries, resolved against `projects` | `/research` |
 | `coursework.ts` | 5 semesters, their courses, and their palette | `/coursework` |
@@ -450,8 +463,8 @@ Each project entry:
 ```
 
 ### Desktop position lives in the content file, not the page
-The desktop canvas is hand-composed, so there is no sensible default placement.
-The `home` field carries a project's coordinates and `desktopProjects` filters to
+The desktop canvas is hand-composed, and auto-placement is only a starting
+point to adjust at `/studio/desktop`. The `home` field carries a project's coordinates and `desktopProjects` filters to
 the entries that have one. Stack and org entries use a required `desktop` field
 for the same reason. Keeping coordinates next to the data is what makes adding a
 project a single edit.
@@ -466,7 +479,7 @@ The form sets `home` to the most open free spot on the desktop canvas, found
 by `src/lib/desktop-layout.ts` at a 1440x900 reference size. Existing folders
 never move. Adjust by eye at `/studio/desktop`, which moves every canvas icon:
 folders, stack and org tiles, and the resume (stored as `contact.resume.desktop`,
-defaulting to 15% / 47%). Drag one, or focus it and use the arrow keys (Shift
+defaulting to 15% / 47%). Drag one, click it then click a spot, or focus it and use the arrow keys (Shift
 for 5%), then Save layout. A dashed outline means an icon is crowding another,
 judged at the reference size. Projects with no `home` are placed there
 automatically and save with the layout.
@@ -618,7 +631,7 @@ from the seed.
 - All copy uses DM Sans at `fontWeight: 300`
 - Playfair italic is used for active/hover states and display headings only
 - Stack pills come from the `Pill` component: `monospace` at `fontSize: "10px"`, `padding: "2px 10px"`. Do not hand-roll one
-- UI icons come from `lucide-react` at `strokeWidth={1.5}`. An icon inside text, such as a link arrow, uses `ui/TextIcon`; do not type a `→` or `×` character. Brand logos, the folder, the PDF glyph and the illustrations stay custom SVG
+- UI icons come from `lucide-react` at `strokeWidth={1.5}` (the poster's 11px zoom badge uses 2 to stay legible). An icon inside text, such as a link arrow, uses `ui/TextIcon`; do not type a `→` or `×` character. Brand logos, the folder, the PDF glyph and the illustrations stay custom SVG
 
 ## Metadata
 

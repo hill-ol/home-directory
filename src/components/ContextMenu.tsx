@@ -338,6 +338,7 @@ export default function ContextMenu() {
                         maxHeight: `calc(100vh - ${VIEWPORT_PADDING * 2}px)`,
                         padding: "4px",
                         overflowY: "auto",
+                        overscrollBehavior: "contain",
                         backgroundColor: surface.panel,
                         backdropFilter: "blur(20px)",
                         WebkitBackdropFilter: "blur(20px)",

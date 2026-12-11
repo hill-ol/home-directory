@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import MenuBar, { MobileNav } from "@/components/MenuBar";
 import TakeWhatYouNeed from "@/components/TakeWhatYouNeed";
 import MotionProvider from "@/components/MotionProvider";
 import { siteUrl } from "@/lib/site";
+import { color } from "@/lib/theme";
 import { getSiteContent } from "@/lib/site-content";
 import { ContentProvider } from "@/components/ContentProvider";
 import "./globals.css";
@@ -26,6 +27,10 @@ const dmSans = DM_Sans({
  * description and OG alt all read bio atoms that now live in the database.
  * getSiteContent is request-cached, so this does not cost a second query.
  */
+export const viewport: Viewport = {
+    themeColor: color.cream,
+};
+
 export async function generateMetadata(): Promise<Metadata> {
     const { bio, introWithClass, metaDescription } = await getSiteContent();
 

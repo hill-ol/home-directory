@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { projectVariants, type ProjectVariant } from "./variants";
-import { color, font, onAccent } from "@/lib/theme";
+import { color, font } from "@/lib/theme";
 
 interface ProjectHeaderProps {
     filename: string;
@@ -37,7 +37,7 @@ export default function ProjectHeader({
             <div
                 style={{
                     marginBottom: "8px",
-                    color: onAccent.muted,
+                    color: color.pinkText,
                     fontFamily:
                         font.system,
                     fontSize: "11px",
@@ -51,7 +51,7 @@ export default function ProjectHeader({
                 id={titleId}
                 style={{
                     margin: 0,
-                    color: "white",
+                    color: color.ink,
                     fontFamily: font.display,
                     fontSize: titleSize,
                     fontWeight: 400,

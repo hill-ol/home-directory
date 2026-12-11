@@ -163,7 +163,7 @@ export default function AddProjectForm() {
 
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                         <Button type="submit" disabled={pending}>
-                            {pending ? "ADDING" : "ADD PROJECT"}
+                            {pending ? "ADDING…" : "ADD PROJECT"}
                         </Button>
 
                         <Button type="button" variant="quiet" disabled={pending} onClick={close}>

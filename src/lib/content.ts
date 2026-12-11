@@ -55,3 +55,10 @@ export async function getContent<K extends ContentKey>(
 ): Promise<ContentMap[K]> {
     return (await getAllContent())[key];
 }
+
+// For read-modify-write: uncached, and throws rather than writing the seed back over the database.
+export async function getContentForWrite<K extends ContentKey>(
+    key: K,
+): Promise<ContentMap[K]> {
+    return (await fetchAll())[key];
+}

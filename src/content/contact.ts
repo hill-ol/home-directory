@@ -39,7 +39,6 @@ export const contact = {
         display: "resume_2026.pdf",
         icon: null,
         external: true,
-        desktop: { top: "15%", left: "47%" },
     },
 } satisfies Record<string, ContactLink>;
 

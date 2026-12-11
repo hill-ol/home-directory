@@ -143,6 +143,7 @@ export default function Modal({
                             <div style={{
                                 padding: "28px",
                                 overflowY: "auto",
+                                overscrollBehavior: "contain",
                                 display: "flex",
                                 flexDirection: "column",
                                 gap: "16px",

@@ -19,6 +19,7 @@ export default function PdfGlyph({
 }: PdfGlyphProps) {
     return (
         <svg
+            aria-hidden="true"
             width="44"
             height="52"
             viewBox="0 0 44 52"

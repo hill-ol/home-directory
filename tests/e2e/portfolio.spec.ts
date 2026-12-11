@@ -22,6 +22,37 @@ test("opens and closes a project through browser history", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
+test("reach out opens, reports its state, and closes on Escape", async ({ page }) => {
+    await page.goto("/work");
+    const button = page.getByRole("button", { name: "reach out" });
+    const linkedin = page.locator("#reach-out-links").getByRole("link", { name: "LinkedIn" });
+
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(linkedin).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await expect(button).toBeFocused();
+});
+
+test("an open coursework semester has no automated violations", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/coursework", { waitUntil: "networkidle" });
+
+    const semester = page.getByRole("button", { name: "Spring 2025", exact: true }).locator("visible=true");
+    await semester.click();
+    await expect(semester).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(800);
+
+    const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+    expect(results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.html) }))).toEqual([]);
+});
+
 test("a direct project URL renders a full page", async ({ page }) => {
     await page.goto("/projects/styleboard");
 
@@ -129,26 +160,11 @@ test.describe("accessibility", () => {
     ];
 
     /*
-     * Three open contrast issues, tracked here rather than hidden, because
-     * each needs a design decision about how far to push the brand pink:
-     *
-     *   /projects/*   ProjectHeader puts white Playfair on the pink at 1.87:1
-     *                 against a 3:1 large-text floor, and its filename eyebrow
-     *                 at 1.56:1 against 4.5:1. The homepage overlay shares it.
-     *   /coursework   the five desktop spine tabs put each semester's dark
-     *                 shade on its own 70% alpha fill: 1.88:1 to 2.90:1.
-     *   /readme       the four mobile passport stamp seasons put inkSecondary
-     *                 on the pastel stamp fills: 3.06:1 to 3.73:1.
-     *
-     * Each is breakpoint specific, hence the project names. test.fail inverts
-     * the assertion, so any of these turning green makes the suite red, which
-     * is the prompt to delete that entry.
+     * Open issues, keyed by route, with the project names they fail on.
+     * test.fail inverts the assertion, so a fix turns the suite red until
+     * the entry is deleted.
      */
-    const knownFailures: Record<string, string[]> = {
-        "/projects/styleboard": ["chromium", "mobile-chrome"],
-        "/coursework": ["chromium"],
-        "/readme": ["mobile-chrome"],
-    };
+    const knownFailures: Record<string, string[]> = {};
 
     for (const route of routes) {
         test(`${route} has no automated violations`, async ({
@@ -229,6 +245,8 @@ test.describe("accessibility", () => {
                     "wcag2aa",
                     "wcag21a",
                     "wcag21aa",
+                    "wcag22aa",
+                    "best-practice",
                 ])
                 .analyze();
 

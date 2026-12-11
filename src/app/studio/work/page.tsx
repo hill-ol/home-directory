@@ -15,6 +15,7 @@ import { color } from "@/lib/theme";
  * and carries none of this code.
  */
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Edit work" };
 
 export default async function StudioWorkPage() {
     /*

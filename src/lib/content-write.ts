@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth/server";
 import {
     CONTENT_TAG,
-    getContent,
+    getContentForWrite,
     type ContentKey,
     type ContentMap,
 } from "@/lib/content";
@@ -26,7 +26,7 @@ export async function assertReferencesHold<K extends ContentKey>(
     if (key !== "projects") return;
 
     const projects = data as ContentMap["projects"];
-    const research = await getContent("research");
+    const research = await getContentForWrite("research");
     const slugs = new Set(projects.map((project) => project.slug));
 
     const orphaned = research

@@ -161,7 +161,7 @@ export default function ProjectOverlay({
                                         justifyContent: "center",
                                         padding: 0,
                                         cursor: "pointer",
-                                        color: "white",
+                                        color: color.ink,
                                         backgroundColor:
                                             onAccent.scrim,
                                         border: "none",
@@ -181,6 +181,7 @@ export default function ProjectOverlay({
                                     maxHeight: "calc(90vh - 140px)",
                                     padding: "32px",
                                     overflowY: "auto",
+                                    overscrollBehavior: "contain",
                                 }}
                             >
                                 <p style={projectTaglineStyle("overlay")}>

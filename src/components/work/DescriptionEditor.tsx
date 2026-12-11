@@ -5,6 +5,7 @@ import { saveProjectDescription } from "@/app/studio/work/actions";
 import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
 import StatusText from "@/components/ui/StatusText";
+import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
 
 /**
  * The description field on one row of `/studio/work`.
@@ -32,6 +33,7 @@ export default function DescriptionEditor({
     const [pending, startTransition] = useTransition();
 
     const dirty = value !== saved;
+    useUnsavedWarning(dirty);
 
     function onSave() {
         setError(null);
@@ -63,7 +65,7 @@ export default function DescriptionEditor({
 
             <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                 <Button type="button" onClick={onSave} disabled={!dirty || pending}>
-                    {pending ? "SAVING" : "SAVE"}
+                    {pending ? "SAVING…" : "SAVE"}
                 </Button>
 
                 <Button

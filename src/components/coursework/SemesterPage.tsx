@@ -130,7 +130,7 @@ export default function SemesterPage({
                         style={{
                             marginRight:
                                 variant === "desktop" ? "10px" : "8px",
-                            color: semester.darkColor,
+                            color: color.ink,
                             fontFamily: font.display,
                             fontSize: labelSize,
                             fontStyle: "italic",

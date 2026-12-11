@@ -1,5 +1,5 @@
 import { bio as seedBio, tagline as seedTagline } from "@/content/bio";
-import { contact as seedContact } from "@/content/contact";
+import { contact as seedContact, type ContactLink } from "@/content/contact";
 import { semesters as seedSemesters } from "@/content/coursework";
 import { orgs as seedOrgs } from "@/content/orgs";
 import { projects as seedProjects } from "@/content/projects";
@@ -51,7 +51,7 @@ export type ContentMap = {
     projects: typeof seedProjects;
     stack: StoredStackItem[];
     orgs: typeof seedOrgs;
-    contact: typeof seedContact;
+    contact: Record<keyof typeof seedContact, ContactLink>;
     coursework: typeof seedSemesters;
     stamps: typeof seedStamps;
     readme: {

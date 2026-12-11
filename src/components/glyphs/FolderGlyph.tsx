@@ -33,6 +33,7 @@ export default function FolderGlyph({
 
     return (
         <svg
+            aria-hidden="true"
             width={width}
             height={height}
             viewBox="0 0 96 78"

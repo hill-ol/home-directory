@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
 import FolderIcon from "@/components/FolderIcon";
 import HoverLabel from "@/components/HoverLabel";
 import IconTile from "@/components/IconTile";
+import OrgTile from "@/components/OrgTile";
+import ResumeIcon from "@/components/ResumeIcon";
 import SectionLabel from "@/components/SectionLabel";
-import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import StackGlyph from "@/components/glyphs/StackGlyph";
 import { useContent } from "@/components/ContentProvider";
 import { color, font } from "@/lib/theme";
@@ -40,7 +40,7 @@ interface Props {
 }
 
 export default function MobileHome({ onFolderClick }: Props) {
-    const { bio, intro, contact, orgs, projects, stack } = useContent();
+    const { bio, intro, orgs, projects, stack } = useContent();
     return (
         <main style={{
             minHeight: "100vh",
@@ -97,11 +97,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                             />
                         ))}
 
-                        {/* Resume */}
-                        <a href={contact.resume.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", textDecoration: "none" }}>
-                            <PdfGlyph />
-                            <span style={{ fontFamily: font.system, fontSize: "10px", color: color.inkSecondary, textAlign: "center" }}>{contact.resume.display}</span>
-                        </a>
+                        <ResumeIcon variant="mobile" />
                     </div>
                 </div>
 
@@ -120,12 +116,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                     <SectionLabel style={{ marginBottom: "16px" }}>experience</SectionLabel>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px" }}>
                         {orgs.map(org => (
-                            <div key={org.label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
-                                <IconTile>
-                                    <Image src={org.src} alt={org.label} fill sizes="44px" style={{ objectFit: "contain" }}/>
-                                </IconTile>
-                                <HoverLabel size="9px" wrap>{org.label}</HoverLabel>
-                            </div>
+                            <OrgTile key={org.label} label={org.label} src={org.src} variant="mobile" />
                         ))}
                     </div>
                 </div>

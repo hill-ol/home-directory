@@ -1,7 +1,7 @@
 "use server";
 
 import { ZodError } from "zod";
-import { getContent } from "@/lib/content";
+import { getContentForWrite } from "@/lib/content";
 import { setContent } from "@/lib/content-write";
 import { layoutItems, placeMissing, type Position } from "@/lib/desktop-layout";
 
@@ -33,7 +33,7 @@ export async function saveProjectDescription(
     description: string,
 ): Promise<SaveResult> {
     try {
-        const projects = await getContent("projects");
+        const projects = await getContentForWrite("projects");
 
         if (!projects.some((project) => project.slug === slug)) {
             return { ok: false, error: `No project with slug "${slug}".` };
@@ -80,7 +80,7 @@ export type NewProject = {
  */
 export async function addProject(input: NewProject): Promise<SaveResult> {
     try {
-        const projects = await getContent("projects");
+        const projects = await getContentForWrite("projects");
 
         if (projects.some((project) => project.slug === input.slug)) {
             return {
@@ -90,10 +90,10 @@ export async function addProject(input: NewProject): Promise<SaveResult> {
         }
 
         const [stack, orgs, contact, bio] = await Promise.all([
-            getContent("stack"),
-            getContent("orgs"),
-            getContent("contact"),
-            getContent("bio"),
+            getContentForWrite("stack"),
+            getContentForWrite("orgs"),
+            getContentForWrite("contact"),
+            getContentForWrite("bio"),
         ]);
         const items = layoutItems({
             projects: [input, ...projects],
@@ -123,10 +123,10 @@ export async function saveDesktopLayout(
 
     try {
         const [projects, stack, orgs, contact] = await Promise.all([
-            getContent("projects"),
-            getContent("stack"),
-            getContent("orgs"),
-            getContent("contact"),
+            getContentForWrite("projects"),
+            getContentForWrite("stack"),
+            getContentForWrite("orgs"),
+            getContentForWrite("contact"),
         ]);
 
         if (projects.some((p) => moved(`project:${p.slug}`))) {

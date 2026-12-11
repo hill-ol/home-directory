@@ -66,6 +66,7 @@ export default function CourseworkPage() {
                                     return (
                                         <button
                                             key={sem.id}
+                                            aria-pressed={isActive}
                                             onClick={() => go(idx)}
                                             style={{
                                                 flexShrink: 0,
@@ -76,9 +77,9 @@ export default function CourseworkPage() {
                                                 fontFamily: isActive ? font.display : font.system,
                                                 fontStyle: isActive ? "italic" : "normal",
                                                 fontSize: "12px",
-                                                color: isActive ? sem.darkColor : color.inkSecondary,
+                                                color: isActive ? color.ink : color.inkSecondary,
                                                 cursor: "pointer",
-                                                transition: "all 0.2s ease",
+                                                transition: "background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease",
                                                 whiteSpace: "nowrap",
                                             }}
                                         >{sem.label}</button>
@@ -175,6 +176,7 @@ export default function CourseworkPage() {
                                             return (
                                                 <div key={sem.id} style={{ marginTop: idx === 0 ? 0 : `-${TO}px`, zIndex: isActive ? 20 : semesters.length - idx, position: "relative" }}>
                                                     <button
+                                                        aria-pressed={isActive}
                                                         onClick={() => go(idx)}
                                                         style={{
                                                             width: `${TW}px`, height: `${TH}px`,
@@ -187,7 +189,7 @@ export default function CourseworkPage() {
                                                             borderRadius: "0 6px 6px 0",
                                                             cursor: "pointer",
                                                             display: "flex", alignItems: "center", justifyContent: "center",
-                                                            transition: "all .2s ease",
+                                                            transition: "background-color .2s ease, border-color .2s ease, box-shadow .2s ease",
                                                             boxShadow: isActive ? `2px 0 10px ${sem.color}50` : "1px 0 4px rgba(28,25,23,.06)",
                                                         }}
                                                         {...(isActive
@@ -198,10 +200,10 @@ export default function CourseworkPage() {
                                                             ))}
                                                     >
                             <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                              <span style={{ fontFamily: font.system, fontSize: "10px", fontWeight: 300, color: sem.darkColor, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", letterSpacing: "0.04em", whiteSpace: "nowrap", position: "absolute", opacity: isActive ? 0 : 1, transition: "opacity 0.4s ease" }}>
+                              <span style={{ fontFamily: font.system, fontSize: "10px", fontWeight: 300, color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", letterSpacing: "0.04em", whiteSpace: "nowrap", position: "absolute", opacity: isActive ? 0 : 1, transition: "opacity 0.4s ease" }}>
                                 {sem.label}
                               </span>
-                              <span style={{ fontFamily: font.display, fontStyle: "italic", fontSize: "10px", fontWeight: 400, color: sem.darkColor, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", letterSpacing: "0.04em", whiteSpace: "nowrap", opacity: isActive ? 1 : 0, transition: "opacity 0.4s ease" }}>
+                              <span aria-hidden="true" style={{ fontFamily: font.display, fontStyle: "italic", fontSize: "10px", fontWeight: 400, color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", letterSpacing: "0.04em", whiteSpace: "nowrap", opacity: isActive ? 1 : 0, transition: "opacity 0.4s ease" }}>
                                 {sem.label}
                               </span>
                             </span>

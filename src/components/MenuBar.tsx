@@ -63,6 +63,7 @@ function MenuClock() {
                     font.system,
                 fontSize: "11px",
                 letterSpacing: "0.01em",
+                fontVariantNumeric: "tabular-nums",
             }}
         >
             {time}
@@ -110,6 +111,8 @@ export default function MenuBar() {
                         style={{
                             display: "flex",
                             alignItems: "center",
+                            padding: "15px",
+                            margin: "-15px",
                             color: color.inkSecondary,
                             textDecoration: "none",
                             transition: "color 0.2s ease",
@@ -125,6 +128,8 @@ export default function MenuBar() {
                             pathname === "/" ? "page" : undefined
                         }
                         style={{
+                            padding: "12px 0",
+                            margin: "-12px 0",
                             color: color.ink,
                             fontFamily: font.body,
                             fontSize: "13px",
@@ -369,7 +374,7 @@ export function MobileNav() {
                                         fontFamily: isActive
                                             ? font.display
                                             : font.system,
-                                        fontSize: "9px",
+                                        fontSize: "10px",
                                         letterSpacing: "0.03em",
                                     }}
                                 >

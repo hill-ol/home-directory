@@ -103,7 +103,7 @@ export default function SignInPage() {
                     size="md"
                     disabled={pending}
                     style={{ width: "100%" }}
-                >{pending ? "SIGNING IN" : "SIGN IN"}</Button>
+                >{pending ? "SIGNING IN…" : "SIGN IN"}</Button>
             </form>
         </Page>
     );
