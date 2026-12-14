@@ -12,17 +12,12 @@ import {
     projectTaglineStyle,
 } from "@/components/project/variants";
 import type { Project } from "@/content/projects";
+import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { hoverSwap } from "@/lib/hover";
-import { color, onAccent } from "@/lib/theme";
+import { color, shade } from "@/lib/theme";
 
 const START_SCALE = 0.2;
 const ESTIMATED_HEIGHT = 520;
-
-const closeButtonHover =hoverSwap<HTMLButtonElement>(
-    { backgroundColor: onAccent.scrimHover },
-    { backgroundColor: onAccent.scrim },
-);
 
 interface ProjectOverlayProps {
     project: Project | null;
@@ -84,7 +79,7 @@ export default function ProjectOverlay({
                             position: "fixed",
                             inset: 0,
                             zIndex: 100,
-                            backgroundColor: "rgba(28, 25, 23, 0.45)",
+                            backgroundColor: shade.light,
                         }}
                     />
 
@@ -146,33 +141,14 @@ export default function ProjectOverlay({
                                 variant="overlay"
                                 titleId={`project-title-${project.slug}`}
                             >
-                                <button
-                                    type="button"
+                                <IconButton
+                                    icon={X}
+                                    label={`Close ${project.title}`}
                                     onClick={onClose}
-                                    aria-label={`Close ${project.title}`}
-                                    style={{
-                                        position: "absolute",
-                                        top: "14px",
-                                        right: "14px",
-                                        width: "28px",
-                                        height: "28px",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        padding: 0,
-                                        cursor: "pointer",
-                                        color: color.ink,
-                                        backgroundColor:
-                                            onAccent.scrim,
-                                        border: "none",
-                                        borderRadius: "50%",
-                                        transition:
-                                            "background-color 0.2s ease",
-                                    }}
-                                    {...closeButtonHover}
-                                >
-                                    <X aria-hidden="true" size={16} strokeWidth={1.5} absoluteStrokeWidth />
-                                </button>
+                                    size="sm"
+                                    tone="accent"
+                                    style={{ position: "absolute", top: "14px", right: "14px" }}
+                                />
                             </ProjectHeader>
 
                             {/* Scrollable dialog content */}

@@ -66,6 +66,9 @@ ones in `hairline()` for the standard `0.5px solid`.
 a backdrop blur: `panel` (0.92) for menus, chips, and buttons, `bar` (0.95) for
 the nav bars, and `scrim` / `scrimClear` for the reach-out backdrop fade.
 
+`shade.*` is the ink at alpha behind dialogs: `light` (0.45) for the project
+overlay and postcard, `heavy` (0.88) for the poster viewer and `Modal`.
+
 `onAccent.*` is white at alpha on the pink: `muted` (0.7) for the 404 glyph,
 `scrim` / `scrimHover` behind the overlay close button. Text on the pink is
 `ink`, with `pinkText` for the filename eyebrow: white fails contrast there.
@@ -155,7 +158,7 @@ free CSS transition for a render on every pointer move.
 
 ### Shared chrome lives in src/components/ui
 `Page`, `PageHeader`, `BackLink`, `PillLink`, `Button`, `Field`, `Modal`,
-`StatusText`, `TextIcon`.
+`StatusText`, `TextIcon`, `IconButton`.
 
 They exist because the same markup was being retyped per page and drifting
 one page at a time. Three copies of the field style had already picked 13px
@@ -184,6 +187,8 @@ avoid.
 - `StatusText` picks the ARIA role from the tone, so an error is announced
   assertively and a neutral update is not. It renders nothing for empty
   children, which is why callers pass `""` rather than guarding.
+- `IconButton` is the round icon-only button (close buttons, gallery arrows).
+  `tone="accent"` sits on the pink and owns its hover.
 
 These are plain components that spread style objects, exactly as `Pill` and
 `IconTile` already do. **Not a third-party kit.** The inline-style approach is
@@ -322,7 +327,7 @@ scale stays with each parent.
 | `project/*` | Header, metadata row, and link pills shared by the two above |
 | `glyphs/*` | `FolderGlyph` and `PdfGlyph` — the two reused SVG shapes |
 | `ContextMenu` | Right-click menu on desktop canvas only — shows bio info + quick links |
-| `ui/*` | `Page`, `PageHeader`, `BackLink`, `PillLink`, `Button`, `Field`, `Modal`, `StatusText`, `TextIcon` |
+| `ui/*` | `Page`, `PageHeader`, `BackLink`, `PillLink`, `Button`, `Field`, `Modal`, `StatusText`, `TextIcon`, `IconButton` |
 | `DesktopCanvas` | The desktop homepage shell, shared with `/studio/desktop` so the editor matches what it arranges |
 | `ContentProvider` | Carries the fetched content down the tree; `useContent()` reads it |
 | `useRestoreFocus` | Focus a transient surface on open, put focus back on close |

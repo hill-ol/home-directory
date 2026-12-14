@@ -47,6 +47,11 @@ export const surface = {
     scrimClear: "rgba(242,237,228,0)",
 } as const;
 
+export const shade = {
+    light: "rgba(28,25,23,0.45)",
+    heavy: "rgba(28,25,23,0.88)",
+} as const;
+
 export const onAccent = {
     muted: "rgba(255,255,255,0.7)",
     scrim: "rgba(255,255,255,0.25)",

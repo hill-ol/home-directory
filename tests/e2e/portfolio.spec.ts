@@ -89,12 +89,8 @@ test("metadata routes are available", async ({ request }) => {
 test("the reach-out folder is not in the tab order while closed", async ({
     page,
 }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-
-    // Icons fade in on first load, so wait for that before judging visibility.
-    await page.waitForFunction(() =>
-        document.getAnimations().every((a) => a.playState === "finished"),
-    );
 
     /*
      * Walk the real tab sequence rather than counting links by role: the

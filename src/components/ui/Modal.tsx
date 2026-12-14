@@ -3,8 +3,9 @@
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useRef } from "react";
+import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { color, font, hairline, line, surface } from "@/lib/theme";
+import { color, font, hairline, line, shade } from "@/lib/theme";
 
 /*
  * The plain dialog shell: scrim, centred panel, close button, title.
@@ -59,7 +60,7 @@ export default function Modal({
                             position: "fixed",
                             inset: 0,
                             zIndex: 200,
-                            backgroundColor: "rgba(28,25,23,0.88)",
+                            backgroundColor: shade.heavy,
                             backdropFilter: "blur(10px)",
                             WebkitBackdropFilter: "blur(10px)",
                         }}
@@ -114,31 +115,12 @@ export default function Modal({
                               * Pinned to the panel, not to the scrolling
                               * body, so it stays reachable in a long form.
                               */}
-                            <button
-                                type="button"
-                                aria-label={closeLabel}
+                            <IconButton
+                                icon={X}
+                                label={closeLabel}
                                 onClick={onClose}
-                                style={{
-                                    position: "absolute",
-                                    top: "14px",
-                                    right: "14px",
-                                    zIndex: 4,
-                                    width: "32px",
-                                    height: "32px",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    padding: 0,
-                                    cursor: "pointer",
-                                    color: color.ink,
-                                    backgroundColor: surface.panel,
-                                    border: "none",
-                                    borderRadius: "50%",
-                                    fontFamily: font.system,
-                                    fontSize: "14px",
-                                    lineHeight: 1,
-                                }}
-                            ><X aria-hidden="true" size={16} strokeWidth={1.5} absoluteStrokeWidth /></button>
+                                style={{ position: "absolute", top: "14px", right: "14px", zIndex: 4 }}
+                            />
 
                             <div style={{
                                 padding: "28px",

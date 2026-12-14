@@ -46,8 +46,8 @@ export default function MobileHome({ onFolderClick }: Props) {
     const nameEnter = useEntrance(ENTER.name);
     const introEnter = useEntrance(ENTER.intro);
     const projectsEnter = useEntrance(ENTER.icons);
-    const stackEnter = useEntrance(ENTER.icons + 0.15);
-    const orgsEnter = useEntrance(ENTER.icons + 0.3);
+    const stackEnter = useEntrance(ENTER.stack);
+    const orgsEnter = useEntrance(ENTER.orgs);
     return (
         <main style={{
             minHeight: "100vh",

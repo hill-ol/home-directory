@@ -10,10 +10,11 @@ import {
     useState,
 } from "react";
 
+import IconButton from "@/components/ui/IconButton";
 import type { ResearchEntry } from "@/content/research";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { color, hairline, line, surface } from "@/lib/theme";
+import { color, hairline, line, shade, surface } from "@/lib/theme";
 
 function ClosePosterButton({
     onClose,
@@ -21,33 +22,16 @@ function ClosePosterButton({
     onClose: () => void;
 }) {
     return (
-        <button
-            type="button"
-            aria-label="Close poster viewer"
+        <IconButton
+            icon={X}
+            label="Close poster viewer"
             onClick={(event) => {
                 event.stopPropagation();
                 onClose();
             }}
-            style={{
-                position: "absolute",
-                top: "14px",
-                right: "14px",
-                zIndex: 4,
-                width: "32px",
-                height: "32px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 0,
-                cursor: "pointer",
-                color: color.ink,
-                backgroundColor: surface.panel,
-                border: "none",
-                borderRadius: "50%",
-            }}
-        >
-            <X aria-hidden="true" size={20} strokeWidth={1.5} absoluteStrokeWidth />
-        </button>
+            iconSize={20}
+            style={{ position: "absolute", top: "14px", right: "14px", zIndex: 4 }}
+        />
     );
 }
 
@@ -245,7 +229,7 @@ export default function PosterImage({
                                 inset: 0,
                                 zIndex: 200,
                                 backgroundColor:
-                                    "rgba(28,25,23,0.88)",
+                                    shade.heavy,
                                 backdropFilter: "blur(10px)",
                                 WebkitBackdropFilter:
                                     "blur(10px)",

@@ -2,9 +2,9 @@
 
 import { ArrowRight } from "lucide-react";
 import TextIcon from "@/components/ui/TextIcon";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import PassportStamps from "@/components/PassportStamps";
 import SectionLabel from "@/components/SectionLabel";
@@ -38,31 +38,27 @@ function UptimeCounter() {
     return <span>{uptime}</span>;
 }
 
+// Screen readers get the whole string at once. The typing is visual only, and skipped under reduced motion.
+const TYPE_INTERVAL = 55;
+
 function TypewriterText({ text, delay = 800 }: { text: string; delay?: number }) {
-    const [displayed, setDisplayed] = useState("");
-    const [done, setDone] = useState(false);
-    const indexRef = useRef(0);
+    const [count, setCount] = useState(0);
+    const reduce = useReducedMotion();
 
     useEffect(() => {
-        const timeout = setTimeout(() => {
-            const interval = setInterval(() => {
-                if (indexRef.current < text.length) {
-                    setDisplayed(text.slice(0, indexRef.current + 1));
-                    indexRef.current++;
-                } else {
-                    setDone(true);
-                    clearInterval(interval);
-                }
-            }, 55);
-            return () => clearInterval(interval);
-        }, delay);
+        if (reduce || count >= text.length) return;
+        const timeout = setTimeout(() => setCount((c) => c + 1), count === 0 ? delay : TYPE_INTERVAL);
         return () => clearTimeout(timeout);
-    }, [text, delay]);
+    }, [count, text, delay, reduce]);
+
+    const shown = reduce ? text.length : count;
 
     return (
         <span>
-            {displayed}
-            {!done && (
+            <span className="sr-only">{text}</span>
+            <span aria-hidden="true">
+            {text.slice(0, shown)}
+            {shown < text.length && (
                 <span style={{
                     display: "inline-block",
                     width: "1px",
@@ -73,12 +69,13 @@ function TypewriterText({ text, delay = 800 }: { text: string; delay?: number })
                     animation: "blink 1s step-end infinite",
                 }}/>
             )}
+            </span>
         </span>
     );
 }
 
 export default function ReadmePage() {
-    const { contactLinks, readme, stamps, readmeHeading: heading } = useContent();
+    const { contactLinks, readme, readmeHeading: heading } = useContent();
     const { bioParagraphs, currently, neofetch, lastModified } = readme;
     return (
         <motion.div
@@ -150,21 +147,14 @@ export default function ReadmePage() {
 
                             {/* Passport stamps — desktop only */}
                             <div className="hidden md:block" style={{ paddingTop: "40px" }}>
-                                <PassportStamps />
+                                <PassportStamps variant="desktop" />
                             </div>
                         </div>
 
                         {/* Passport stamps — mobile */}
                         <div className="block md:hidden">
                             <SectionLabel style={{ marginBottom: "16px", marginTop: "8px" }}>global scholar</SectionLabel>
-                            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
-                                {stamps.map(stamp => (
-                                    <div key={stamp.city} style={{ backgroundColor: stamp.color, borderRadius: "6px", padding: "12px", display: "flex", flexDirection: "column", gap: "2px" }}>
-                                        <div style={{ fontFamily: font.display, fontStyle: "italic", fontSize: "14px", color: color.ink }}>{stamp.city}</div>
-                                        <div style={{ fontFamily: font.system, fontSize: "10px", color: color.ink }}>{stamp.season}</div>
-                                    </div>
-                                ))}
-                            </div>
+                            <PassportStamps variant="mobile" />
                         </div>
                     </div>
                 </div>
