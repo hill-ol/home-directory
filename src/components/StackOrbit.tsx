@@ -6,7 +6,74 @@ import HoverLabel from "@/components/HoverLabel";
 import IconTile from "@/components/IconTile";
 import StackGlyph from "@/components/glyphs/StackGlyph";
 import { useContent } from "@/components/ContentProvider";
+import { useEntrance } from "@/components/HomeEntrance";
 import type { Position } from "@/lib/desktop-layout";
+import { iconDelay } from "@/lib/entrance";
+
+function OrbitIcon({
+    path,
+    hex,
+    label,
+    at,
+    hovered,
+    onHover,
+}: {
+    path: string;
+    hex: string;
+    label: string;
+    at: Position;
+    hovered: boolean;
+    onHover: (label: string | null) => void;
+}) {
+    const enter = useEntrance(iconDelay(at));
+
+    return (
+        <div
+            className={enter.className}
+            onPointerEnter={() => onHover(label)}
+            onPointerLeave={() => onHover(null)}
+            style={{
+                position: "absolute",
+                top: at.top,
+                left: at.left,
+                zIndex: 5,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "5px",
+                padding: "10px",
+                margin: "-10px",
+                cursor: "default",
+                ...enter.style,
+            }}
+        >
+            {/*
+             * Only the tile scales, not the label. The org tiles
+             * on this same canvas scale the whole group instead.
+             */}
+            <div
+                style={{
+                    transform: hovered
+                        ? "scale(1.1)"
+                        : "scale(1)",
+                    transition: "transform 0.25s ease",
+                }}
+            >
+                <IconTile active={hovered}>
+                    <StackGlyph
+                        path={path}
+                        hex={hex}
+                        active={hovered}
+                    />
+                </IconTile>
+            </div>
+
+            <HoverLabel active={hovered}>
+                {label}
+            </HoverLabel>
+        </div>
+    );
+}
 
 // `positions` (by label) overrides the stored ones, for /studio/desktop.
 export default function StackOrbit({ positions }: { positions?: Record<string, Position> }) {
@@ -15,55 +82,17 @@ export default function StackOrbit({ positions }: { positions?: Record<string, P
 
     return (
         <>
-            {stack.map(({ path, hex, label, desktop }) => {
-                const isHovered = hovered === label;
-
-                return (
-                    <div
-                        key={label}
-                        onPointerEnter={() => setHovered(label)}
-                        onPointerLeave={() => setHovered(null)}
-                        style={{
-                            position: "absolute",
-                            top: (positions?.[label] ?? desktop).top,
-                            left: (positions?.[label] ?? desktop).left,
-                            zIndex: 5,
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            gap: "5px",
-                            padding: "10px",
-                            margin: "-10px",
-                            cursor: "default",
-                        }}
-                    >
-                        {/*
-                         * Only the tile scales, not the label. The org tiles
-                         * on this same canvas scale the whole group instead.
-                         */}
-                        <div
-                            style={{
-                                transform: isHovered
-                                    ? "scale(1.1)"
-                                    : "scale(1)",
-                                transition: "transform 0.25s ease",
-                            }}
-                        >
-                            <IconTile active={isHovered}>
-                                <StackGlyph
-                                    path={path}
-                                    hex={hex}
-                                    active={isHovered}
-                                />
-                            </IconTile>
-                        </div>
-
-                        <HoverLabel active={isHovered}>
-                            {label}
-                        </HoverLabel>
-                    </div>
-                );
-            })}
+            {stack.map(({ path, hex, label, desktop }) => (
+                <OrbitIcon
+                    key={label}
+                    path={path}
+                    hex={hex}
+                    label={label}
+                    at={positions?.[label] ?? desktop}
+                    hovered={hovered === label}
+                    onHover={setHovered}
+                />
+            ))}
         </>
     );
 }

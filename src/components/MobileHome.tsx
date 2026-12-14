@@ -11,6 +11,8 @@ import ResumeIcon from "@/components/ResumeIcon";
 import SectionLabel from "@/components/SectionLabel";
 import StackGlyph from "@/components/glyphs/StackGlyph";
 import { useContent } from "@/components/ContentProvider";
+import { useEntrance } from "@/components/HomeEntrance";
+import { ENTER } from "@/lib/entrance";
 import { color, font } from "@/lib/theme";
 
 function MobileStackIcon({ path, hex, label }: { path: string; hex: string; label: string }) {
@@ -41,6 +43,11 @@ interface Props {
 
 export default function MobileHome({ onFolderClick }: Props) {
     const { bio, intro, orgs, projects, stack } = useContent();
+    const nameEnter = useEntrance(ENTER.name);
+    const introEnter = useEntrance(ENTER.intro);
+    const projectsEnter = useEntrance(ENTER.icons);
+    const stackEnter = useEntrance(ENTER.icons + 0.15);
+    const orgsEnter = useEntrance(ENTER.icons + 0.3);
     return (
         <main style={{
             minHeight: "100vh",
@@ -60,7 +67,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                 }}>
                     {/* Name + bio */}
                     <div style={{ textAlign: "center" }}>
-                        <h1 style={{
+                        <h1 className={nameEnter.className} style={{
                             fontFamily: font.display,
                             fontSize: "42px",
                             fontWeight: 400,
@@ -68,8 +75,9 @@ export default function MobileHome({ onFolderClick }: Props) {
                             lineHeight: 1.0,
                             letterSpacing: "-0.02em",
                             margin: "0 0 10px 0",
+                            ...nameEnter.style,
                         }}>{bio.name}</h1>
-                        <p style={{
+                        <p className={introEnter.className} style={{
                             fontFamily: font.body,
                             fontSize: "13px",
                             fontWeight: 300,
@@ -77,6 +85,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                             lineHeight: 1.7,
                             margin: 0,
                             maxWidth: "280px",
+                            ...introEnter.style,
                         }}>
                             {intro}
                         </p>
@@ -84,7 +93,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                 </div>
 
                 {/* Projects */}
-                <div>
+                <div {...projectsEnter}>
                     <SectionLabel style={{ marginBottom: "16px" }}>projects</SectionLabel>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "20px" }}>
                         {projects.map(project => (
@@ -102,7 +111,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                 </div>
 
                 {/* Stack */}
-                <div>
+                <div {...stackEnter}>
                     <SectionLabel style={{ marginBottom: "16px" }}>stack</SectionLabel>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px" }}>
                         {stack.map(({ path, hex, label }) => (
@@ -112,7 +121,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                 </div>
 
                 {/* Orgs */}
-                <div>
+                <div {...orgsEnter}>
                     <SectionLabel style={{ marginBottom: "16px" }}>experience</SectionLabel>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px" }}>
                         {orgs.map(org => (

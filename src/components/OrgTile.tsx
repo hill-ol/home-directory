@@ -5,6 +5,8 @@ import { useState } from "react";
 
 import HoverLabel from "@/components/HoverLabel";
 import IconTile from "@/components/IconTile";
+import { useEntrance } from "@/components/HomeEntrance";
+import { iconDelay } from "@/lib/entrance";
 import type { Position } from "@/lib/desktop-layout";
 
 export default function OrgTile({
@@ -20,9 +22,11 @@ export default function OrgTile({
 }) {
     const [hovered, setHovered] = useState(false);
     const desktop = variant === "desktop";
+    const enter = useEntrance(desktop && position ? iconDelay(position) : null);
 
     return (
         <div
+            className={enter.className}
             {...(desktop && {
                 onPointerEnter: () => setHovered(true),
                 onPointerLeave: () => setHovered(false),
@@ -43,6 +47,7 @@ export default function OrgTile({
                 flexDirection: "column",
                 alignItems: "center",
                 gap: desktop ? "5px" : "4px",
+                ...enter.style,
             }}
         >
             <IconTile active={hovered}>

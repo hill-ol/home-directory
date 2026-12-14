@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 import FolderGlyph from "@/components/glyphs/FolderGlyph";
+import { useEntrance } from "@/components/HomeEntrance";
+import { iconDelay } from "@/lib/entrance";
 import { color, font } from "@/lib/theme";
 
 export type FolderVariant = "desktop" | "mobile";
@@ -63,11 +65,13 @@ export default function FolderIcon({
 
     const { width, height, labelSize, letterSpacing, tapScale, zIndex } =
         variants[variant];
+    const enter = useEntrance(position ? iconDelay(position) : null);
 
     const Tag = onClick ? "button" : "div";
 
     return (
         <Tag
+            className={enter.className}
             onClick={onClick && ((event) => {
                 const rect =
                     event.currentTarget.getBoundingClientRect();
@@ -93,6 +97,7 @@ export default function FolderIcon({
                 cursor: onClick ? "pointer" : "default",
                 background: "none",
                 border: "none",
+                ...enter.style,
             }}
         >
             <motion.div

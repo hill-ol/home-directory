@@ -91,6 +91,11 @@ test("the reach-out folder is not in the tab order while closed", async ({
 }) => {
     await page.goto("/");
 
+    // Icons fade in on first load, so wait for that before judging visibility.
+    await page.waitForFunction(() =>
+        document.getAnimations().every((a) => a.playState === "finished"),
+    );
+
     /*
      * Walk the real tab sequence rather than counting links by role: the
      * folder hides with opacity so it can fade, and neither opacity 0 nor

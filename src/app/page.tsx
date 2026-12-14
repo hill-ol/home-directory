@@ -13,6 +13,7 @@ import ContextMenu from "@/components/ContextMenu";
 import type { Project } from "@/content/projects";
 import DesktopCanvas from "@/components/DesktopCanvas";
 import DesktopHero from "@/components/DesktopHero";
+import HomeEntrance from "@/components/HomeEntrance";
 
 const PROJECT_HISTORY_KEY = "portfolioProjectSlug";
 
@@ -65,30 +66,32 @@ export default function Home() {
 
     return (
         <>
-            {/* Desktop */}
-            <DesktopCanvas after={<ContextMenu />}>
-                <StackOrbit />
-                <OrgIcons />
-                <ResumeIcon />
+            <HomeEntrance>
+                {/* Desktop */}
+                <DesktopCanvas after={<ContextMenu />}>
+                    <StackOrbit />
+                    <OrgIcons />
+                    <ResumeIcon />
 
-                {desktopProjects.map((project) => (
-                    <FolderIcon
-                        key={project.slug}
-                        label={project.filename}
-                        slug={project.slug}
-                        variant="desktop"
-                        position={project.home}
-                        onClick={openProject}
-                    />
-                ))}
+                    {desktopProjects.map((project) => (
+                        <FolderIcon
+                            key={project.slug}
+                            label={project.filename}
+                            slug={project.slug}
+                            variant="desktop"
+                            position={project.home}
+                            onClick={openProject}
+                        />
+                    ))}
 
-                <DesktopHero />
-            </DesktopCanvas>
+                    <DesktopHero />
+                </DesktopCanvas>
 
-            {/* Mobile */}
-            <div className="block md:hidden">
-                <MobileHome onFolderClick={openProject} />
-            </div>
+                {/* Mobile */}
+                <div className="block md:hidden">
+                    <MobileHome onFolderClick={openProject} />
+                </div>
+            </HomeEntrance>
 
             <ProjectOverlay project={activeProject} folderRect={folderRect} onClose={closeProject} />
         </>

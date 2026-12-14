@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/ContentProvider";
+import { useEntrance } from "@/components/HomeEntrance";
+import { iconDelay } from "@/lib/entrance";
 import { RESUME_DEFAULT, type Position } from "@/lib/desktop-layout";
 import { color, font } from "@/lib/theme";
 
@@ -18,9 +20,11 @@ export default function ResumeIcon({
     const [hovered, setHovered] = useState(false);
     const desktop = variant === "desktop";
     const position = at ?? contact.resume.desktop ?? RESUME_DEFAULT;
+    const enter = useEntrance(desktop ? iconDelay(position) : null);
 
     return (
         <a
+            className={enter.className}
             href={contact.resume.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -38,6 +42,7 @@ export default function ResumeIcon({
                 cursor: "pointer",
                 transform: desktop && hovered ? "scale(1.06)" : "scale(1)",
                 transition: "transform 0.2s ease",
+                ...enter.style,
             }}
         >
             {/*
