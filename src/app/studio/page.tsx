@@ -14,7 +14,7 @@ export default async function StudioPage() {
 
     return (
         <Page>
-            <PageHeader eyebrow="studio/" title="Studio">
+            <PageHeader title="Studio">
                 Signed in as {user.email}.{" "}
                 <Link href="/studio/work" style={{ color: color.pinkText }}>
                     Edit projects

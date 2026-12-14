@@ -7,7 +7,7 @@ import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
 import Page from "@/components/ui/Page";
 import StatusText from "@/components/ui/StatusText";
-import { color, font } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 /*
  * A plain form rather than Better Auth UI. That package wants shadcn/ui and
@@ -67,12 +67,10 @@ export default function SignInPage() {
                 }}
             >
                 <h1 style={{
-                    fontFamily: font.display,
-                    fontSize: "32px",
-                    fontWeight: 400,
+                    ...text.heading,
+                    fontSize: "36px",
                     color: color.ink,
                     lineHeight: 1.1,
-                    letterSpacing: "-0.02em",
                     margin: "0 0 8px 0",
                 }}>Sign in</h1>
 

@@ -79,7 +79,7 @@ function LandmarkShapes({ city, fill, bg }: { city: string; fill: string; bg: st
         <>
             <rect x="36" y="6" width="20" height="22" fill={fill} opacity="0.15" stroke={fill} strokeWidth="1.2" style={FADE}/>
             <polygon points="46,10 40,20 52,20" fill={fill} style={FADE}/>
-            <text x="46" y="26" textAnchor="middle" fontFamily="monospace" fontSize="5" fill={fill} fontWeight="bold" style={FADE}>CITGO</text>
+            <text x="46" y="26" textAnchor="middle" fontFamily={font.body} fontSize="5" fill={fill} style={FADE}>CITGO</text>
             <rect x="44" y="28" width="3" height="22" fill={fill} style={FADE}/>
             <rect x="0" y="50" width="92" height="2" fill={fill} opacity="0.3" style={FADE}/>
         </>
@@ -121,11 +121,11 @@ function StampFace({
                     </g>
                 )}
 
-                <text x={W / 2} y="90" textAnchor="middle" fontFamily={`${font.display}, Georgia, serif`} fontStyle="italic" fontSize="14" fill={color.ink}>{city}</text>
-                <text x={W / 2} y="102" textAnchor="middle" fontFamily={font.system} fontSize="7" letterSpacing="0.08em" fill={text} style={FADE}>{country.toUpperCase()}</text>
+                <text x={W / 2} y="90" textAnchor="middle" fontFamily={font.display} fontSize="14" fill={color.ink}>{city}</text>
+                <text x={W / 2} y="102" textAnchor="middle" fontFamily={font.body} fontSize="7" letterSpacing="0.08em" fill={text} style={FADE}>{country.toUpperCase()}</text>
                 <rect x="20" y="108" width={W - 40} height="0.5" fill={accent} opacity="0.6"/>
-                <text x={W / 2} y="120" textAnchor="middle" fontFamily={font.system} fontSize="7.5" fill={text} style={FADE}>{detail}</text>
-                <text x={W / 2} y="132" textAnchor="middle" fontFamily={font.system} fontSize="7" fill={text} style={FADE}>{season}</text>
+                <text x={W / 2} y="120" textAnchor="middle" fontFamily={font.body} fontSize="7.5" fill={text} style={FADE}>{detail}</text>
+                <text x={W / 2} y="132" textAnchor="middle" fontFamily={font.body} fontSize="7" fill={text} style={FADE}>{season}</text>
             </svg>
 
             {cover && (

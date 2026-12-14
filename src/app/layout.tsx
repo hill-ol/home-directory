@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import MenuBar, { MobileNav } from "@/components/MenuBar";
 import TakeWhatYouNeed from "@/components/TakeWhatYouNeed";
 import MotionProvider from "@/components/MotionProvider";
@@ -9,17 +9,20 @@ import { getSiteContent } from "@/lib/site-content";
 import { ContentProvider } from "@/components/ContentProvider";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-    subsets: ["latin"],
-    variable: "--font-playfair",
+const heading = localFont({
+    src: "../fonts/Gloock-Regular.woff2",
+    weight: "400",
+    variable: "--font-heading",
     display: "swap",
+    adjustFontFallback: false,
 });
 
-const dmSans = DM_Sans({
-    subsets: ["latin"],
-    weight: ["300", "400"],
-    variable: "--font-dm-sans",
+const body = localFont({
+    src: "../fonts/PublicSans-Regular.woff2",
+    weight: "400",
+    variable: "--font-body",
     display: "swap",
+    adjustFontFallback: false,
 });
 
 /*
@@ -37,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
         title: {
             default: bio.name,
-            template: `%s · ${bio.name}`,
+            template: `%s | ${bio.name}`,
         },
         description: metaDescription,
         keywords: [
@@ -96,7 +99,7 @@ export default async function RootLayout({
     const content = await getSiteContent();
 
     return (
-        <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
+        <html lang="en" className={`${heading.variable} ${body.variable}`}>
         <body>
             <a className="skip-link" href="#main-content">
                 Skip to main content

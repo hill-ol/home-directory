@@ -16,7 +16,7 @@ Built as a macOS desktop metaphor: project folders, scattered app icons, a pinne
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 (CSS-first config) |
 | Animation | Framer Motion |
-| Fonts | Playfair Display · DM Sans (via `next/font`) |
+| Fonts | Gloock, Public Sans (self-hosted via `next/font/local`) |
 | Icons | simple-icons |
 | Deployment | Vercel |
 
@@ -90,7 +90,7 @@ public/
 
 **Why a desktop metaphor?** I wanted my portfolio to have personality and allow me to experiment with design. The desktop gives every element a reason to exist on screen: folders are navigational, icons are informational, the Polaroid is personal. The metaphor also happens to be native language for any engineer who opens it.
 
-**Why Playfair + DM Sans?** Playfair's high-contrast thick-thin strokes give the site editorial presence without being heavy. DM Sans keeps the body copy friendly and readable. The Playfair italic on nav hover is the signature interaction.
+**Why Gloock + Public Sans?** Gloock is a high-contrast display serif with a lot of personality, so the headings carry the voice of the site on their own, set apart by size rather than weight. Public Sans keeps the body copy plain, steady and easy to read. Two families, one weight each, both self-hosted.
 
 **Why all pink folders?** One cohesive color for all five project folders reads as a system rather than arbitrary decoration. The specific pink is deliberate. It is warm, confident, and my favorite color.
 

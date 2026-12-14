@@ -30,7 +30,6 @@ const variants: Record<
         labelSize: string;
         vibeSize: string;
         courseSize: string;
-        tracking?: string;
         stagger: number;
         duration: number;
     }
@@ -39,19 +38,18 @@ const variants: Record<
         ruleAlpha: "0.05",
         marginLeft: "36px",
         contentPadding: `0 20px ${LINE_HEIGHT}px 48px`,
-        labelSize: "16px",
-        vibeSize: "9px",
-        courseSize: "12px",
+        labelSize: "18px",
+        vibeSize: "11px",
+        courseSize: "13px",
         stagger: 0.06,
         duration: 0.2,
     },
     desktop: {
         ruleAlpha: "0.06",
         marginLeft: "40px",
-        labelSize: "20px",
-        vibeSize: "10px",
-        courseSize: "13px",
-        tracking: "0.04em",
+        labelSize: "22px",
+        vibeSize: "12px",
+        courseSize: "14px",
         stagger: 0.07,
         duration: 0.22,
     },
@@ -80,7 +78,6 @@ export default function SemesterPage({
         labelSize,
         vibeSize,
         courseSize,
-        tracking,
         stagger,
         duration,
     } = variants[variant];
@@ -133,7 +130,7 @@ export default function SemesterPage({
                             color: color.ink,
                             fontFamily: font.display,
                             fontSize: labelSize,
-                            fontStyle: "italic",
+                            letterSpacing: "-0.01em",
                         }}
                     >
                         {semester.label}
@@ -142,12 +139,11 @@ export default function SemesterPage({
                     <span
                         style={{
                             color: color.inkSecondary,
-                            fontFamily: font.system,
+                            fontFamily: font.body,
                             fontSize: vibeSize,
-                            letterSpacing: tracking,
                         }}
                     >
-                        {semester.vibe} · {semester.location}
+                        {semester.vibe}, {semester.location}
                     </span>
                 </div>
 
@@ -179,9 +175,8 @@ export default function SemesterPage({
                             style={{
                                 ...row,
                                 color: color.inkSecondary,
-                                fontFamily: font.display,
-                                fontSize: "11px",
-                                fontStyle: "italic",
+                                fontFamily: font.body,
+                                fontSize: "12px",
                             }}
                         >
                             {course.note}
@@ -201,9 +196,8 @@ export default function SemesterPage({
                     <span
                         style={{
                             color: color.inkSecondary,
-                            fontFamily: font.system,
-                            fontSize: "10px",
-                            letterSpacing: tracking,
+                            fontFamily: font.body,
+                            fontSize: "12px",
                         }}
                     >
                         {semester.courses.length} courses

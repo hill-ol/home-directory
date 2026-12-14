@@ -1,4 +1,4 @@
-import { color } from "@/lib/theme";
+import { color, font } from "@/lib/theme";
 
 interface CourseworkEmblemProps {
     width: number;
@@ -48,10 +48,10 @@ export default function CourseworkEmblem({
                     <circle cx="52" cy="30" r="2" fill={color.pink}/>
                     <circle cx="52" cy="70" r="2" fill={color.pink}/>
                     <circle cx="76" cy="50" r="2" fill={color.pink}/>
-                    <text x="14" y="22" fontFamily="monospace" fontSize="8" fill={color.rule}>01</text>
-                    <text x="72" y="22" fontFamily="monospace" fontSize="8" fill={color.rule}>10</text>
-                    <text x="14" y="82" fontFamily="monospace" fontSize="8" fill={color.rule}>11</text>
-                    <text x="72" y="82" fontFamily="monospace" fontSize="8" fill={color.rule}>00</text>
+                    <text x="14" y="22" fontFamily={font.body} fontSize="8" fill={color.rule}>01</text>
+                    <text x="72" y="22" fontFamily={font.body} fontSize="8" fill={color.rule}>10</text>
+                    <text x="14" y="82" fontFamily={font.body} fontSize="8" fill={color.rule}>11</text>
+                    <text x="72" y="82" fontFamily={font.body} fontSize="8" fill={color.rule}>00</text>
                 </>
             )}
 
@@ -61,11 +61,11 @@ export default function CourseworkEmblem({
 
             {detail && (
                 <>
-                    <text x="114" y="22" fontFamily="Georgia,serif" fontStyle="italic" fontSize="12" fill={color.rule}>∫</text>
-                    <text x="128" y="22" fontFamily="Georgia,serif" fontStyle="italic" fontSize="12" fill={color.rule}>∂</text>
-                    <text x="143" y="22" fontFamily="Georgia,serif" fontStyle="italic" fontSize="12" fill={color.rule}>∑</text>
-                    <text x="158" y="22" fontFamily="Georgia,serif" fontStyle="italic" fontSize="12" fill={color.rule}>π</text>
-                    <text x="135" y="88" fontFamily="Georgia,serif" fontStyle="italic" fontSize="10" fill={color.inkSecondary}>f(x) = sin(x)</text>
+                    <text x="114" y="22" fontFamily={font.display} fontSize="12" fill={color.rule}>∫</text>
+                    <text x="128" y="22" fontFamily={font.display} fontSize="12" fill={color.rule}>∂</text>
+                    <text x="143" y="22" fontFamily={font.display} fontSize="12" fill={color.rule}>∑</text>
+                    <text x="158" y="22" fontFamily={font.display} fontSize="12" fill={color.rule}>π</text>
+                    <text x="135" y="88" fontFamily={font.display} fontSize="10" fill={color.inkSecondary}>f(x) = sin(x)</text>
                 </>
             )}
         </svg>

@@ -16,7 +16,7 @@ export const tagline =
 
 export const intro = `${bio.study}. ${tagline}`;
 
-export const introInline = `${bio.study} · ${tagline}`;
+export const introInline = `${bio.study}, ${tagline}`;
 
 export const introWithClass = `${bio.study}, ${bio.gradClass}. ${tagline}`;
 

@@ -39,7 +39,7 @@ export default function ProjectMetaRow({
                         style={{
                             color: color.ink,
                             fontFamily: font.body,
-                            fontSize: "13px",
+                            fontSize: "15px",
                         }}
                     >
                         {value}
@@ -55,13 +55,12 @@ export default function ProjectMetaRow({
                 <div
                     style={{
                         color: color.inkSecondary,
-                        fontFamily:
-                            font.system,
-                        fontSize: "12px",
-                        lineHeight: 1.7,
+                        fontFamily: font.body,
+                        fontSize: "15px",
+                        lineHeight: 1.5,
                     }}
                 >
-                    {project.stack.join(" · ")}
+                    {project.stack.join(", ")}
                 </div>
             </div>
         </div>

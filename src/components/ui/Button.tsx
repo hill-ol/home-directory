@@ -15,8 +15,8 @@ type Size = "sm" | "md";
  * warns about for ProjectOverlay and ProjectContent.
  */
 const SIZES: Record<Size, { fontSize: string; padding: string }> = {
-    sm: { fontSize: "10px", padding: "9px 14px" },
-    md: { fontSize: "11px", padding: "11px 16px" },
+    sm: { fontSize: "13px", padding: "8px 14px" },
+    md: { fontSize: "14px", padding: "10px 16px" },
 };
 
 export default function Button({
@@ -48,9 +48,8 @@ export default function Button({
         <button
             disabled={disabled}
             style={{
-                fontFamily: font.system,
+                fontFamily: font.body,
                 fontSize,
-                letterSpacing: "0.04em",
                 borderRadius: "2px",
                 padding,
                 /*

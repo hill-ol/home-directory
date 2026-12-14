@@ -29,7 +29,7 @@ export default async function StudioWorkPage() {
 
     return (
         <Page>
-            <PageHeader eyebrow="studio/work/" title="Edit projects">
+            <PageHeader title="Edit projects">
                 Signed in as {user.email}. Saving republishes immediately,
                 so check it on{" "}
                 <Link href="/work" style={{ color: color.pinkText }}>work</Link>{" "}

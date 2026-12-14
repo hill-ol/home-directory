@@ -153,8 +153,8 @@ export default function AddProjectForm() {
                         onChange={(v) => set("description", v)} />
 
                     <p style={{
-                        fontFamily: font.body, fontSize: "12px", fontWeight: 300,
-                        color: color.inkSecondary, margin: 0, lineHeight: 1.6,
+                        fontFamily: font.body, fontSize: "14px",
+                        color: color.inkSecondary, margin: 0, lineHeight: 1.5,
                     }}>
                         Goes to the top of the list, so it leads work, the mobile
                         grid and the sitemap. It will not appear on the desktop

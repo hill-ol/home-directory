@@ -10,7 +10,7 @@ import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
 import PillLink from "@/components/ui/PillLink";
 import { useContent } from "@/components/ContentProvider";
-import { color, font, line } from "@/lib/theme";
+import { color, font, line, text } from "@/lib/theme";
 
 export default function ResearchPage() {
     const { research } = useContent();
@@ -23,7 +23,7 @@ export default function ResearchPage() {
             <Page>
                 <BackLink href="/">back to desktop</BackLink>
 
-                <PageHeader eyebrow="research/" title="Research">
+                <PageHeader title="Research">
                     Undergraduate and pre-collegiate research across quantum
                     computing, database systems, and environmental chemistry.
                 </PageHeader>
@@ -31,7 +31,7 @@ export default function ResearchPage() {
 
                     {research.map((entry, index) => (
                         <motion.article
-                            key={entry.number}
+                            key={entry.title}
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{
@@ -58,17 +58,6 @@ export default function ResearchPage() {
                                     marginBottom: "28px",
                                 }}
                             >
-                                <span
-                                    style={{
-                                        color: color.pinkText,
-                                        fontFamily: "monospace",
-                                        fontSize: "11px",
-                                        letterSpacing: "0.04em",
-                                    }}
-                                >
-                                    {entry.number} ·
-                                </span>
-
                                 <div
                                     style={{
                                         flex: 1,
@@ -76,10 +65,6 @@ export default function ResearchPage() {
                                         backgroundColor: line.card,
                                     }}
                                 />
-
-                                <Pill padding="2px 8px">
-                                    [ status: completed ]
-                                </Pill>
                             </div>
 
                             <PosterImage entry={entry} />
@@ -88,8 +73,8 @@ export default function ResearchPage() {
                                 style={{
                                     marginBottom: "28px",
                                     color: color.inkSecondary,
-                                    fontFamily: font.system,
-                                    fontSize: "10px",
+                                    fontFamily: font.body,
+                                    fontSize: "13px",
                                 }}
                             >
                                 {entry.credit}
@@ -102,23 +87,32 @@ export default function ResearchPage() {
                                     gap: "14px",
                                 }}
                             >
-                                <SectionLabel mono>
-                                    {entry.institution}
-                                </SectionLabel>
-
                                 <h2
                                     style={{
+                                        ...text.heading,
                                         margin: 0,
                                         color: color.ink,
-                                        fontFamily: font.display,
                                         fontSize:
-                                            "clamp(18px, 3vw, 22px)",
-                                        fontWeight: 400,
-                                        lineHeight: 1.25,
+                                            "clamp(24px, 3vw, 30px)",
+                                        lineHeight: 1.2,
                                     }}
                                 >
                                     {entry.title}
                                 </h2>
+
+                                <SectionLabel>
+                                    {entry.institution}
+                                </SectionLabel>
+
+                                <p
+                                    style={{
+                                        margin: 0,
+                                        ...text.body,
+                                        color: color.inkSecondary,
+                                    }}
+                                >
+                                    {entry.tagline}
+                                </p>
 
                                 <p
                                     style={{
@@ -126,62 +120,10 @@ export default function ResearchPage() {
                                         color: color.inkSecondary,
                                         fontFamily: font.body,
                                         fontSize: "14px",
-                                        fontStyle: "italic",
-                                        fontWeight: 300,
-                                        lineHeight: 1.6,
                                     }}
                                 >
-                                    {entry.tagline}
+                                    {entry.meta.join(", ")}
                                 </p>
-
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        flexWrap: "wrap",
-                                        gap: "8px",
-                                    }}
-                                >
-                                    {entry.meta.map(
-                                        (metadata, metaIndex) => (
-                                            <span
-                                                key={metadata}
-                                                style={{
-                                                    display: "flex",
-                                                    alignItems:
-                                                        "center",
-                                                    gap: "8px",
-                                                }}
-                                            >
-                                                <span
-                                                    style={{
-                                                        color: color.inkSecondary,
-                                                        fontFamily:
-                                                            font.body,
-                                                        fontSize:
-                                                            "11px",
-                                                    }}
-                                                >
-                                                    {metadata}
-                                                </span>
-
-                                                {metaIndex <
-                                                    entry.meta
-                                                        .length -
-                                                        1 && (
-                                                    <span
-                                                        aria-hidden="true"
-                                                        style={{
-                                                            color: color.rule,
-                                                        }}
-                                                    >
-                                                        ·
-                                                    </span>
-                                                )}
-                                            </span>
-                                        ),
-                                    )}
-                                </div>
 
                                 <div
                                     aria-hidden="true"
@@ -194,11 +136,8 @@ export default function ResearchPage() {
                                 <p
                                     style={{
                                         margin: 0,
+                                        ...text.body,
                                         color: color.inkSecondary,
-                                        fontFamily: font.body,
-                                        fontSize: "13px",
-                                        fontWeight: 300,
-                                        lineHeight: 1.8,
                                     }}
                                 >
                                     {entry.abstract}

@@ -133,8 +133,10 @@ Three categories deliberately keep literal colors:
    a border role it is interpolated anyway, as in `SemesterPage`'s dashed footer
    rule, which `hairline()` could not express.
 
-**Fonts:** `font.display` (Playfair Display) + `font.body` (DM Sans) +
-`font.system` for filenames and monospace labels.
+**Fonts:** `font.display` (Gloock, `--font-heading`) + `font.body` (Public
+Sans, `--font-body`), self-hosted from `src/fonts` through `next/font/local`.
+`text.heading` and `text.body` in `theme.ts` carry the full styles. The OG
+route loads the `.ttf` copies directly, since satori cannot read `var()`.
 
 ### Hover styles
 Because everything is styled with inline `style` objects, there is no `:hover`
@@ -171,7 +173,7 @@ avoid.
   reading column under the fixed menu bar, with the 80px top padding that
   clears it; `centered` is a single block in the middle of the viewport.
   `maxWidth` defaults to 900px, and `/coursework` passes 760px.
-- `PageHeader` is the eyebrow, the display heading and the lead paragraph.
+- `PageHeader` is the display heading and the lead paragraph.
 - `BackLink` owns the arrow, so it cannot be a hyphen on one page and an
   arrow on another.
 - `PillLink` is the outlined pill link (research, project links, the 404
@@ -633,9 +635,11 @@ from the seed.
 
 - **No em dashes anywhere** — use colons or commas instead
 - Filenames use real extensions that match the project type (`.jsx`, `.py`, `.ts`, `.sql`)
-- All copy uses DM Sans at `fontWeight: 300`
-- Playfair italic is used for active/hover states and display headings only
-- Stack pills come from the `Pill` component: `monospace` at `fontSize: "10px"`, `padding: "2px 10px"`. Do not hand-roll one
+- Two families only: Gloock for headings, Public Sans for everything else, both at weight 400 with no fallback family. Headings use `-0.01em` tracking and are set apart by size
+- Body text is 17px, line-height 1.5, at most 75ch per line (`text.body`)
+- No italics, no monospace, and no uppercase label or 01/02/03 numbering above a heading. Numbers use `tabular-nums`, set globally on `body`
+- Separate metadata with commas, not middle dots, and put no arrow after a link label
+- Stack pills come from the `Pill` component. Do not hand-roll one
 - UI icons come from `lucide-react` at `strokeWidth={1.5}` (the poster's 11px zoom badge uses 2 to stay legible). An icon inside text, such as a link arrow, uses `ui/TextIcon`; do not type a `→` or `×` character. Brand logos, the folder, the PDF glyph and the illustrations stay custom SVG
 
 ## Metadata

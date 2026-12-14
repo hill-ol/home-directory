@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import TextIcon from "@/components/ui/TextIcon";
 import CourseworkEmblem from "@/components/coursework/CourseworkEmblem";
 import { useContent } from "@/components/ContentProvider";
 import { color, font } from "@/lib/theme";
@@ -25,8 +23,8 @@ export default function CourseworkCover({
                 marginBottom: isDesktop ? "10px" : undefined,
                 color: color.ink,
                 fontFamily: font.display,
-                fontSize: isDesktop ? "28px" : "20px",
-                fontWeight: isDesktop ? 400 : undefined,
+                fontSize: isDesktop ? "30px" : "24px",
+                letterSpacing: "-0.01em",
             }}
         >
             {bio.name}
@@ -37,10 +35,9 @@ export default function CourseworkCover({
         <div
             style={{
                 color: color.inkSecondary,
-                fontFamily: font.system,
-                fontSize: isDesktop ? "12px" : "11px",
-                letterSpacing: isDesktop ? "0.04em" : undefined,
-                lineHeight: 2,
+                fontFamily: font.body,
+                fontSize: isDesktop ? "14px" : "13px",
+                lineHeight: 1.8,
             }}
         >
             {/*
@@ -56,7 +53,7 @@ export default function CourseworkCover({
                 ))
             ) : (
                 <>
-                    {bio.majors.join(" · ")}
+                    {bio.majors.join(" and ")}
                     <br />
                 </>
             )}
@@ -92,13 +89,12 @@ export default function CourseworkCover({
             <div
                 style={{
                     color: color.inkSecondary,
-                    fontFamily: font.system,
-                    fontSize: "10px",
-                    letterSpacing: isDesktop ? "0.05em" : undefined,
+                    fontFamily: font.body,
+                    fontSize: "13px",
                 }}
             >
                 {isDesktop ? (
-                    <>select a semester<TextIcon icon={ArrowRight} side="after" /></>
+                    "select a semester"
                 ) : (
                     "select a semester above"
                 )}

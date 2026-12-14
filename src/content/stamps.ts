@@ -34,6 +34,7 @@ export type Stamp = {
     // The first photo is the one on the stamp. Without photos it keeps the illustration.
     photos?: StampPhoto[];
     note?: string;
+    link?: { label: string; href: string };
 };
 
 export const stamps: Stamp[] = [
@@ -76,7 +77,7 @@ export const stamps: Stamp[] = [
     {
         city: "Budapest",
         country: "Hungary",
-        detail: "Summer Program",
+        detail: "Dialogue of Civilizations",
         season: "Summer 2025",
         rotation: "-4deg",
         top: "200px",
@@ -90,6 +91,10 @@ export const stamps: Stamp[] = [
             photo("budapest", "courtyard", "A sunlit courtyard café with yellow doors, vines and hanging lanterns"),
             photo("budapest", "shop", "Olivia trying on a pink scarf in a shop full of colourful clothes"),
         ],
+        link: {
+            label: "Read the story",
+            href: "https://news.northeastern.edu/2025/08/08/math-heritage-hungary-northeastern-dialogue/",
+        },
     },
     {
         city: "Boston",

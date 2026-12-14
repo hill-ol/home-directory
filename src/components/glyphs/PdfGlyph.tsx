@@ -1,5 +1,5 @@
 
-import { color, line } from "@/lib/theme";
+import { color, font, line } from "@/lib/theme";
 /*
  * The resume document icon: a page with a folded corner, two ruled lines, and
  * a PDF wordmark. Previously drawn three separate ways, which had already
@@ -67,8 +67,7 @@ export default function PdfGlyph({
                 y="34"
                 textAnchor="middle"
                 fontSize="9"
-                fontWeight="600"
-                fontFamily="Arial, sans-serif"
+                fontFamily={font.body}
                 fill={labelColor}
             >
                 PDF

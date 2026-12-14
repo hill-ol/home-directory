@@ -13,7 +13,7 @@ import StackGlyph from "@/components/glyphs/StackGlyph";
 import { useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";
 import { ENTER } from "@/lib/entrance";
-import { color, font } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 function MobileStackIcon({ path, hex, label }: { path: string; hex: string; label: string }) {
     const [active, setActive] = useState(false);
@@ -32,7 +32,7 @@ function MobileStackIcon({ path, hex, label }: { path: string; hex: string; labe
                     <StackGlyph path={path} hex={hex} active={active}/>
                 </IconTile>
             </motion.div>
-            <HoverLabel active={active} size="9px">{label}</HoverLabel>
+            <HoverLabel active={active} size="10px">{label}</HoverLabel>
         </motion.div>
     );
 }
@@ -68,23 +68,18 @@ export default function MobileHome({ onFolderClick }: Props) {
                     {/* Name + bio */}
                     <div style={{ textAlign: "center" }}>
                         <h1 className={nameEnter.className} style={{
-                            fontFamily: font.display,
-                            fontSize: "42px",
-                            fontWeight: 400,
+                            ...text.heading,
+                            fontSize: "44px",
                             color: color.ink,
                             lineHeight: 1.0,
-                            letterSpacing: "-0.02em",
                             margin: "0 0 10px 0",
                             ...nameEnter.style,
                         }}>{bio.name}</h1>
                         <p className={introEnter.className} style={{
-                            fontFamily: font.body,
-                            fontSize: "13px",
-                            fontWeight: 300,
+                            ...text.body,
                             color: color.inkSecondary,
-                            lineHeight: 1.7,
                             margin: 0,
-                            maxWidth: "280px",
+                            maxWidth: "320px",
                             ...introEnter.style,
                         }}>
                             {intro}

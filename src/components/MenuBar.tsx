@@ -59,11 +59,8 @@ function MenuClock() {
         <span
             style={{
                 color: color.inkSecondary,
-                fontFamily:
-                    font.system,
-                fontSize: "11px",
-                letterSpacing: "0.01em",
-                fontVariantNumeric: "tabular-nums",
+                fontFamily: font.body,
+                fontSize: "13px",
             }}
         >
             {time}
@@ -132,8 +129,7 @@ export default function MenuBar() {
                             margin: "-12px 0",
                             color: color.ink,
                             fontFamily: font.body,
-                            fontSize: "13px",
-                            letterSpacing: "0.02em",
+                            fontSize: "14px",
                             textDecoration: "none",
                         }}
                     >
@@ -185,7 +181,7 @@ export default function MenuBar() {
                                 {/*
                                  * Both labels remain in the accessibility
                                  * tree if they are only visually hidden with
-                                 * opacity. Mark the decorative italic version
+                                 * opacity. Mark the accent-coloured copy
                                  * as hidden so the link name is not repeated.
                                  */}
                                 <span
@@ -193,10 +189,8 @@ export default function MenuBar() {
                                     style={{
                                         display: "block",
                                         color: color.pinkText,
-                                        fontFamily:
-                                            font.display,
-                                        fontSize: "13px",
-                                        fontStyle: "italic",
+                                        fontFamily: font.body,
+                                        fontSize: "14px",
                                         opacity: isHighlighted ? 1 : 0,
                                         transition:
                                             "opacity 0.35s ease",
@@ -212,9 +206,8 @@ export default function MenuBar() {
                                         right: 0,
                                         left: 0,
                                         color: color.inkSecondary,
-                                        fontFamily:
-                                            font.body,
-                                        fontSize: "13px",
+                                        fontFamily: font.body,
+                                        fontSize: "14px",
                                         opacity: isHighlighted ? 0 : 1,
                                         whiteSpace: "nowrap",
                                         transition:
@@ -263,13 +256,11 @@ export default function MenuBar() {
                     <span
                         style={{
                             color: color.inkSecondary,
-                            fontFamily:
-                                font.system,
-                            fontSize: "11px",
-                            letterSpacing: "0.01em",
+                            fontFamily: font.body,
+                            fontSize: "13px",
                         }}
                     >
-                        {`${bio.location} · available ${bio.availableFrom}`}
+                        {`${bio.location}, available ${bio.availableFrom}`}
                     </span>
 
                     <MenuClock />
@@ -365,17 +356,11 @@ export function MobileNav() {
                                         color: isActive
                                             ? color.pinkText
                                             : color.inkSecondary,
-                                        fontStyle: isActive
-                                            ? "italic"
-                                            : "normal",
                                     }}
                                     transition={{ duration: 0.2 }}
                                     style={{
-                                        fontFamily: isActive
-                                            ? font.display
-                                            : font.system,
-                                        fontSize: "10px",
-                                        letterSpacing: "0.03em",
+                                        fontFamily: font.body,
+                                        fontSize: "11px",
                                     }}
                                 >
                                     {link.label}

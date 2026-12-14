@@ -2,10 +2,9 @@
 
 import { motion } from "framer-motion";
 
-import SectionLabel from "@/components/SectionLabel";
 import FolderGlyph from "@/components/glyphs/FolderGlyph";
 import PillLink from "@/components/ui/PillLink";
-import { color, font, onAccent } from "@/lib/theme";
+import { color, font, onAccent, text } from "@/lib/theme";
 
 export default function NotFound() {
     return (
@@ -37,36 +36,29 @@ export default function NotFound() {
                         x="48"
                         y="56"
                         textAnchor="middle"
-                        fontFamily="Georgia, serif"
+                        fontFamily={font.display}
                         fontSize="28"
-                        fontStyle="italic"
                         fill={onAccent.muted}
                     >?</text>
                 </FolderGlyph>
             </motion.div>
 
-            {/* Error code */}
-            <SectionLabel tone="accent" size="11px" style={{ marginBottom: "12px" }}>
-                error 404
-            </SectionLabel>
-
             {/* Heading */}
             <h1 style={{
-                fontFamily: font.display,
-                fontSize: "clamp(28px, 5vw, 42px)",
-                fontWeight: 400, color: color.ink,
-                lineHeight: 1.1, letterSpacing: "-0.02em",
+                ...text.heading,
+                fontSize: "clamp(32px, 5vw, 48px)",
+                color: color.ink,
+                lineHeight: 1.1,
                 margin: "0 0 16px 0",
             }}>this file doesn&apos;t exist</h1>
 
             {/* Subtext */}
             <p style={{
-                fontFamily: font.body,
-                fontSize: "14px", fontWeight: 300,
-                color: color.inkSecondary, lineHeight: 1.7,
-                margin: "0 0 40px 0", maxWidth: "340px",
+                ...text.body,
+                color: color.inkSecondary,
+                margin: "0 0 40px 0", maxWidth: "380px",
             }}>
-                looks like this folder was moved, renamed,
+                Error 404. Looks like this folder was moved, renamed,
                 or never existed in the first place.
             </p>
 

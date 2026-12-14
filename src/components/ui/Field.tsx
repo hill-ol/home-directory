@@ -27,7 +27,7 @@ export default function Field({
     autoComplete,
 }: {
     name: string;
-    /** Defaults to the name, uppercased. */
+    /** Defaults to the name, capitalized. */
     label?: string;
     hint?: string;
     value: string;
@@ -44,8 +44,8 @@ export default function Field({
 
     const controlStyle: React.CSSProperties = {
         fontFamily: font.body,
-        fontWeight: 300,
-        lineHeight: multiline ? 1.6 : undefined,
+        fontWeight: 400,
+        lineHeight: multiline ? 1.5 : undefined,
         color: color.ink,
         backgroundColor: color.cream,
         border: hairline(line.card),
@@ -60,15 +60,14 @@ export default function Field({
             <label
                 htmlFor={id}
                 style={{
-                    fontFamily: font.system,
-                    fontSize: "10px",
-                    letterSpacing: "0.04em",
+                    fontFamily: font.body,
+                    fontSize: "13px",
                     color: color.inkSecondary,
                     display: "block",
                     marginBottom: "6px",
                 }}
             >
-                {label ?? name.toUpperCase()}{hint ? ` · ${hint}` : ""}
+                {label ?? name.charAt(0).toUpperCase() + name.slice(1)}{hint ? ` (${hint})` : ""}
             </label>
 
             {multiline ? (
@@ -79,7 +78,7 @@ export default function Field({
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
                     // 16px on phones, or iOS zooms the page when the field is focused.
-                    className="text-base md:text-[13px] md:leading-normal"
+                    className="text-base md:text-[15px]"
                     style={controlStyle}
                 />
             ) : (
@@ -90,7 +89,7 @@ export default function Field({
                     autoComplete={autoComplete}
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
-                    className="text-base md:text-[13px] md:leading-normal"
+                    className="text-base md:text-[15px] md:leading-normal"
                     style={controlStyle}
                 />
             )}

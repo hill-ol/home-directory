@@ -134,8 +134,8 @@ export default function TakeWhatYouNeed() {
                                 {/* Label above icon */}
                                 <span
                                     style={{
-                                        fontFamily: font.system,
-                                        fontSize: "10px",
+                                        fontFamily: font.body,
+                                        fontSize: "12px",
                                         color: color.inkSecondary,
                                         whiteSpace: "nowrap",
                                     }}
@@ -185,8 +185,7 @@ export default function TakeWhatYouNeed() {
                         x="170" y="192"
                         textAnchor="middle"
                         fontSize="24"
-                        fontFamily="Georgia, serif"
-                        fontStyle="italic"
+                        fontFamily={font.display}
                         fill={color.ink}
                     >
                         Reach Out!
@@ -214,9 +213,7 @@ export default function TakeWhatYouNeed() {
                     padding: "8px 16px",
                     cursor: "pointer",
                     fontFamily: font.body,
-                    fontSize: "12px",
-                    fontWeight: 300,
-                    letterSpacing: "0.01em",
+                    fontSize: "13px",
                     transition: "transform 0.2s ease",
                     transform: open ? "scale(0.97)" : "scale(1)",
                 }}

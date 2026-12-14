@@ -42,8 +42,8 @@ export default function CourseworkPage() {
             <Page maxWidth="760px">
                 <BackLink href="/readme">back to readme</BackLink>
 
-                <PageHeader eyebrow="coursework/" title="Coursework">
-                    {`${bio.majors.join(" and ")} combined major · ${bio.school} · ${bio.gradClass}`}
+                <PageHeader title="Coursework">
+                    {`${bio.majors.join(" and ")} combined major, ${bio.school}, ${bio.gradClass}`}
                 </PageHeader>
 
                     {/* ── MOBILE ── */}
@@ -74,9 +74,8 @@ export default function CourseworkPage() {
                                                 borderRadius: "20px",
                                                 border: hairline(isActive ? sem.darkColor : line.card),
                                                 backgroundColor: isActive ? sem.color : "transparent",
-                                                fontFamily: isActive ? font.display : font.system,
-                                                fontStyle: isActive ? "italic" : "normal",
-                                                fontSize: "12px",
+                                                fontFamily: isActive ? font.display : font.body,
+                                                fontSize: "13px",
                                                 color: isActive ? color.ink : color.inkSecondary,
                                                 cursor: "pointer",
                                                 transition: "background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease",
@@ -200,10 +199,10 @@ export default function CourseworkPage() {
                                                             ))}
                                                     >
                             <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                              <span style={{ fontFamily: font.system, fontSize: "10px", fontWeight: 300, color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", letterSpacing: "0.04em", whiteSpace: "nowrap", position: "absolute", opacity: isActive ? 0 : 1, transition: "opacity 0.4s ease" }}>
+                              <span style={{ fontFamily: font.body, fontSize: "11px", color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", whiteSpace: "nowrap", position: "absolute", opacity: isActive ? 0 : 1, transition: "opacity 0.4s ease" }}>
                                 {sem.label}
                               </span>
-                              <span aria-hidden="true" style={{ fontFamily: font.display, fontStyle: "italic", fontSize: "10px", fontWeight: 400, color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", letterSpacing: "0.04em", whiteSpace: "nowrap", opacity: isActive ? 1 : 0, transition: "opacity 0.4s ease" }}>
+                              <span aria-hidden="true" style={{ fontFamily: font.display, fontSize: "12px", color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", whiteSpace: "nowrap", opacity: isActive ? 1 : 0, transition: "opacity 0.4s ease" }}>
                                 {sem.label}
                               </span>
                             </span>

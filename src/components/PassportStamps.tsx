@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 
@@ -8,7 +7,6 @@ import { useContent } from "@/components/ContentProvider";
 import Postcard, { type PostcardOrigin } from "@/components/stamps/Postcard";
 import StampFace from "@/components/stamps/StampFace";
 import { buttonReset, stampShadow } from "@/components/stamps/styles";
-import TextIcon from "@/components/ui/TextIcon";
 import type { Stamp } from "@/content/stamps";
 import { color, font } from "@/lib/theme";
 
@@ -17,8 +15,8 @@ const LIFT = "rotate(0deg) scale(1.05)";
 
 function Hint({ style }: { style?: CSSProperties }) {
     return (
-        <p style={{ fontFamily: font.system, fontSize: "11px", color: color.inkSecondary, margin: 0, ...style }}>
-            open a postcard<TextIcon icon={ArrowDown} side="after" />
+        <p style={{ fontFamily: font.body, fontSize: "13px", color: color.inkSecondary, margin: 0, ...style }}>
+            open a postcard
         </p>
     );
 }
@@ -81,8 +79,8 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                                     <Image src={stamp.photos[0].src} alt="" fill sizes="45vw" style={{ objectFit: "cover" }} />
                                 </div>
                             )}
-                            <span style={{ fontFamily: font.display, fontStyle: "italic", fontSize: "14px", color: color.ink, padding: "0 4px" }}>{stamp.city}</span>
-                            <span style={{ fontFamily: font.system, fontSize: "10px", color: color.ink, padding: "0 4px" }}>{stamp.season}</span>
+                            <span style={{ fontFamily: font.display, fontSize: "16px", color: color.ink, padding: "0 4px" }}>{stamp.city}</span>
+                            <span style={{ fontFamily: font.body, fontSize: "12px", color: color.ink, padding: "0 4px" }}>{stamp.season}</span>
                         </button>
                     ))}
                 </div>

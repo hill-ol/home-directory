@@ -13,7 +13,11 @@ export async function GET() {
      * it takes the one key it needs and the plain text helper, not the whole
      * composed layer with its icon resolution.
      */
-    const bio = await getContent("bio");
+    const [bio, gloock, publicSans] = await Promise.all([
+        getContent("bio"),
+        fetch(new URL("../../fonts/Gloock-Regular.ttf", import.meta.url)).then(res => res.arrayBuffer()),
+        fetch(new URL("../../fonts/PublicSans-Regular.ttf", import.meta.url)).then(res => res.arrayBuffer()),
+    ]);
 
     return new ImageResponse(
         (
@@ -76,9 +80,9 @@ export async function GET() {
                         fontWeight: 400,
                         color: color.ink,
                         lineHeight: 1,
-                        letterSpacing: "-4px",
+                        letterSpacing: "-1px",
                         marginBottom: "24px",
-                        fontFamily: "Georgia, 'Times New Roman', serif",
+                        fontFamily: "Gloock",
                     }}>
                         {bio.name}
                     </div>
@@ -88,8 +92,8 @@ export async function GET() {
                         fontSize: "28px",
                         color: color.inkSecondary,
                         lineHeight: 1.4,
-                        fontFamily: "'Helvetica Neue', Arial, sans-serif",
-                        fontWeight: 300,
+                        fontFamily: "Public Sans",
+                        fontWeight: 400,
                         marginBottom: "40px",
                     }}>
                         {introInline(bio)}
@@ -104,7 +108,7 @@ export async function GET() {
                                 border: "1.5px solid rgba(28,25,23,0.14)",
                                 borderRadius: "40px",
                                 padding: "6px 18px",
-                                fontFamily: "monospace",
+                                fontFamily: "Public Sans",
                             }}>
                                 {tag}
                             </div>
@@ -117,6 +121,10 @@ export async function GET() {
         {
             width: 1200,
             height: 630,
+            fonts: [
+                { name: "Gloock", data: gloock, weight: 400, style: "normal" },
+                { name: "Public Sans", data: publicSans, weight: 400, style: "normal" },
+            ],
         }
     );
 }

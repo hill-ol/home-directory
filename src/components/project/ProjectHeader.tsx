@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { projectVariants, type ProjectVariant } from "./variants";
-import { color, font } from "@/lib/theme";
+import { color, font, text } from "@/lib/theme";
 
 interface ProjectHeaderProps {
     filename: string;
@@ -38,10 +38,8 @@ export default function ProjectHeader({
                 style={{
                     marginBottom: "8px",
                     color: color.pinkText,
-                    fontFamily:
-                        font.system,
-                    fontSize: "11px",
-                    letterSpacing: "0.06em",
+                    fontFamily: font.body,
+                    fontSize: "14px",
                 }}
             >
                 {filename}
@@ -50,13 +48,11 @@ export default function ProjectHeader({
             <h1
                 id={titleId}
                 style={{
+                    ...text.heading,
                     margin: 0,
                     color: color.ink,
-                    fontFamily: font.display,
                     fontSize: titleSize,
-                    fontWeight: 400,
                     lineHeight: 1.1,
-                    letterSpacing: "-0.02em",
                 }}
             >
                 {title}

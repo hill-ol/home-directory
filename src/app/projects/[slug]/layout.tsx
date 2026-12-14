@@ -16,13 +16,13 @@ export async function generateMetadata({
         title: project.title,
         description: project.tagline,
         openGraph: {
-            title: `${project.title} · ${bio.name}`,
+            title: `${project.title} | ${bio.name}`,
             description: project.tagline,
             images: [{ url: "/og", width: 1200, height: 630 }],
         },
         twitter: {
             card: "summary_large_image",
-            title: `${project.title} · ${bio.name}`,
+            title: `${project.title} | ${bio.name}`,
             description: project.tagline,
             images: ["/og"],
         },

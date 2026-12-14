@@ -16,9 +16,10 @@ import Gallery from "@/components/stamps/Gallery";
 import StampFace from "@/components/stamps/StampFace";
 import { hideBackface, stampShadow } from "@/components/stamps/styles";
 import IconButton from "@/components/ui/IconButton";
+import PillLink from "@/components/ui/PillLink";
 import type { Stamp } from "@/content/stamps";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { color, font, hairline, line, shade } from "@/lib/theme";
+import { color, font, hairline, line, shade, text } from "@/lib/theme";
 
 export type PostcardOrigin = { x: number; y: number; width: number; height: number };
 
@@ -41,9 +42,8 @@ const REDUCED = { duration: 0.2 };
 
 const rowStyle = {
     fontFamily: font.body,
-    fontWeight: 300,
-    fontSize: "13px",
-    lineHeight: 1.6,
+    fontSize: "15px",
+    lineHeight: 1.5,
     color: color.inkSecondary,
     borderBottom: hairline(line.card),
     padding: "8px 0",
@@ -68,10 +68,10 @@ function Postmark({ stamp }: { stamp: Stamp }) {
             ))}
             <circle cx="66" cy="32" r="27" stroke={ink} strokeWidth="1.5" fill="none" />
             <circle cx="66" cy="32" r="21" stroke={ink} strokeWidth="0.8" fill="none" />
-            <text x="66" y="30" textAnchor="middle" fontFamily={font.system} fontSize="7" letterSpacing="0.08em" fill={ink}>
+            <text x="66" y="30" textAnchor="middle" fontFamily={font.body} fontSize="7" letterSpacing="0.08em" fill={ink}>
                 {stamp.city.toUpperCase()}
             </text>
-            <text x="66" y="40" textAnchor="middle" fontFamily={font.system} fontSize="5.5" fill={ink}>
+            <text x="66" y="40" textAnchor="middle" fontFamily={font.body} fontSize="5.5" fill={ink}>
                 {stamp.season.split(" ").slice(-1)[0]}
             </text>
         </svg>
@@ -88,24 +88,25 @@ function WritingSide({ stamp, titleId, index, total }: { stamp: Stamp; titleId: 
                 </div>
             </div>
 
-            <div>
-                <p style={{ fontFamily: font.system, fontSize: "10px", letterSpacing: "0.08em", color: color.inkSecondary, margin: "0 0 4px" }}>
-                    GREETINGS FROM
-                </p>
-                <h2 id={titleId} style={{ fontFamily: font.display, fontStyle: "italic", fontWeight: 400, fontSize: "36px", lineHeight: 1.1, color: color.ink, margin: 0 }}>
-                    {stamp.city}
-                </h2>
-            </div>
+            <h2 id={titleId} style={{ ...text.heading, fontSize: "36px", lineHeight: 1.1, color: color.ink, margin: 0 }}>
+                Greetings from {stamp.city}
+            </h2>
 
             <div>
-                {[stamp.country, stamp.detail, stamp.season].map((text) => (
-                    <p key={text} style={rowStyle}>{text}</p>
+                {[stamp.country, stamp.detail, stamp.season].map((row) => (
+                    <p key={row} style={rowStyle}>{row}</p>
                 ))}
                 {stamp.note && <p style={{ ...rowStyle, color: color.ink }}>{stamp.note}</p>}
             </div>
 
+            {stamp.link && (
+                <PillLink href={stamp.link.href} external>
+                    {stamp.link.label}
+                </PillLink>
+            )}
+
             {total > 1 && (
-                <p aria-live="polite" style={{ fontFamily: font.system, fontSize: "11px", color: color.inkSecondary, margin: "auto 0 0" }}>
+                <p aria-live="polite" style={{ fontFamily: font.body, fontSize: "13px", color: color.inkSecondary, margin: "auto 0 0" }}>
                     {index + 1} / {total}
                 </p>
             )}

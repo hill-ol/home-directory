@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import TextIcon from "@/components/ui/TextIcon";
 import { AnimatePresence, motion } from "framer-motion";
 import {
     type KeyboardEvent as ReactKeyboardEvent,
@@ -88,7 +86,7 @@ function buildItems(
             dividerAfter: true,
         },
         { label: `Uptime: ${calculateUptime(bio.uptimeStart)}` },
-        { label: "Build: Next.js 16 · Vercel" },
+        { label: "Build: Next.js 16 on Vercel" },
     ];
 }
 
@@ -115,32 +113,20 @@ function ActionRow({
                 width: "100%",
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "space-between",
                 padding: "6px 12px",
                 cursor: "pointer",
                 color: color.ink,
                 backgroundColor: "transparent",
                 border: "none",
                 borderRadius: "6px",
-                fontFamily: font.system,
-                fontSize: "12px",
-                fontWeight: 300,
+                fontFamily: font.body,
+                fontSize: "13px",
                 textAlign: "left",
                 transition: "background-color 0.1s ease",
                 userSelect: "none",
             }}
         >
             <span>{label}</span>
-
-            <span
-                aria-hidden="true"
-                style={{
-                    color: color.inkSecondary,
-                    fontSize: "10px",
-                }}
-            >
-                <TextIcon icon={ArrowUpRight} />
-            </span>
         </button>
     );
 }
@@ -160,12 +146,10 @@ function InfoRow({
                 alignItems: "center",
                 justifyContent: "space-between",
                 padding: "6px 12px",
-                color: color.inkSecondary,
                 borderRadius: "6px",
-                fontFamily: heading ? font.display : font.system,
-                fontSize: heading ? "13px" : "12px",
-                fontStyle: heading ? "italic" : "normal",
-                fontWeight: heading ? 400 : 300,
+                fontFamily: heading ? font.display : font.body,
+                fontSize: heading ? "16px" : "13px",
+                color: heading ? color.ink : color.inkSecondary,
                 userSelect: "none",
             }}
         >

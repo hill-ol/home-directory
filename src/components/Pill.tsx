@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { color, hairline, line } from "@/lib/theme";
+import { color, font, hairline, line } from "@/lib/theme";
 
 interface PillProps {
     padding?: string;
@@ -26,8 +26,8 @@ export default function Pill({
                  */
                 border: hairline(line.tile),
                 borderRadius: "20px",
-                fontFamily: "monospace",
-                fontSize: "10px",
+                fontFamily: font.body,
+                fontSize: "12px",
                 whiteSpace: "nowrap",
             }}
         >

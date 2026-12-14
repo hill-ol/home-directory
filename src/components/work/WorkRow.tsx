@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import Pill from "@/components/Pill";
 import type { Project } from "@/content/projects";
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, font, hairline, line, text } from "@/lib/theme";
 
 /**
  * One project row, shared by the public `/work` list and the editor at
@@ -51,13 +51,13 @@ export default function WorkRow({
                             animate={{ color: active ? color.ink : color.pinkText }}
                             transition={{ duration: 0.2 }}
                             style={{
-                                fontFamily: font.system,
-                                fontSize: "10px", letterSpacing: "0.04em",
+                                fontFamily: font.body,
+                                fontSize: "13px",
                             }}
                         >{project.filename}</motion.span>
                         <span style={{
-                            fontFamily: font.system,
-                            fontSize: "10px", color: color.inkSecondary,
+                            fontFamily: font.body,
+                            fontSize: "13px", color: color.inkSecondary,
                         }}>{project.period}</span>
                     </div>
 
@@ -67,15 +67,15 @@ export default function WorkRow({
                         transition={{ duration: 0.2 }}
                         style={{
                             fontFamily: font.display,
-                            fontSize: "clamp(18px, 3vw, 22px)",
-                            fontWeight: 400, lineHeight: 1.2,
+                            fontSize: "clamp(24px, 3vw, 28px)",
+                            fontWeight: 400, lineHeight: 1.2, letterSpacing: "-0.01em",
                         }}
                     >{project.title}</motion.div>
 
                     {/* Tagline */}
                     <div style={{
-                        fontFamily: font.body, fontSize: "13px",
-                        fontWeight: 300, color: color.inkSecondary, lineHeight: 1.5,
+                        ...text.body,
+                        color: color.inkSecondary,
                     }}>{project.tagline}</div>
 
                     {children}

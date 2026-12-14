@@ -65,9 +65,8 @@ export default function ProjectContent({
                         color: color.inkSecondary,
                         background: "none",
                         border: "none",
-                        fontFamily:
-                            font.system,
-                        fontSize: "12px",
+                        fontFamily: font.body,
+                        fontSize: "14px",
                         transition: "color 0.2s ease",
                     }}
                     {...accentText}

@@ -21,7 +21,6 @@ const variants: Record<
         width: number;
         height: number;
         labelSize: string;
-        letterSpacing?: string;
         tapScale?: number;
         zIndex?: number;
     }
@@ -29,14 +28,13 @@ const variants: Record<
     desktop: {
         width: 96,
         height: 78,
-        labelSize: "11px",
-        letterSpacing: "0.01em",
+        labelSize: "12px",
         zIndex: 6,
     },
     mobile: {
         width: 64,
         height: 52,
-        labelSize: "10px",
+        labelSize: "11px",
         tapScale: 0.95,
     },
 };
@@ -63,7 +61,7 @@ export default function FolderIcon({
 }: FolderIconProps) {
     const [hovered, setHovered] = useState(false);
 
-    const { width, height, labelSize, letterSpacing, tapScale, zIndex } =
+    const { width, height, labelSize, tapScale, zIndex } =
         variants[variant];
     const enter = useEntrance(position ? iconDelay(position) : null);
 
@@ -115,10 +113,8 @@ export default function FolderIcon({
             <span
                 style={{
                     color: hovered ? color.ink : color.inkSecondary,
-                    fontFamily:
-                        font.system,
+                    fontFamily: font.body,
                     fontSize: labelSize,
-                    letterSpacing,
                     whiteSpace: "nowrap",
                     transition: "color 0.2s ease",
                 }}

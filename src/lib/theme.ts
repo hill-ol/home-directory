@@ -63,7 +63,21 @@ export function hairline(lineColor: string): string {
 }
 
 export const font = {
-    system: "-apple-system, BlinkMacSystemFont, system-ui",
-    display: "var(--font-playfair)",
-    body: "var(--font-dm-sans)",
+    display: "var(--font-heading)",
+    body: "var(--font-body)",
+} as const;
+
+export const text = {
+    heading: {
+        fontFamily: font.display,
+        fontWeight: 400,
+        letterSpacing: "-0.01em",
+    },
+    body: {
+        fontFamily: font.body,
+        fontWeight: 400,
+        fontSize: "17px",
+        lineHeight: 1.5,
+        maxWidth: "75ch",
+    },
 } as const;

@@ -161,7 +161,7 @@ export default function DesktopArranger() {
             }}
         >
             <BackLink href="/studio" style={{ margin: "-13px 0" }}>studio</BackLink>
-            <span style={{ fontFamily: font.body, fontWeight: 300, fontSize: "12px", color: color.inkSecondary, whiteSpace: "nowrap" }}>
+            <span style={{ fontFamily: font.body, fontSize: "13px", color: color.inkSecondary, whiteSpace: "nowrap" }}>
                 {changed.length === 0 ? "Drag an icon, or click it then click a spot." : `${changed.length} unsaved`}
             </span>
             <StatusText tone={status?.tone}>{status?.text ?? ""}</StatusText>
@@ -177,7 +177,7 @@ export default function DesktopArranger() {
 
     return (
         <>
-            <p className="md:hidden" style={{ padding: "96px 24px", fontFamily: font.body, fontWeight: 300, color: color.inkSecondary }}>
+            <p className="md:hidden" style={{ padding: "96px 24px", fontFamily: font.body, color: color.inkSecondary }}>
                 The desktop layout only shows on wider screens. Open this page on a laptop to arrange it.
             </p>
 
@@ -194,7 +194,7 @@ export default function DesktopArranger() {
                                 <FolderIcon
                                     key={project.slug}
                                     slug={project.slug}
-                                    label={project.home ? project.filename : `${project.filename} · new`}
+                                    label={project.home ? project.filename : `${project.filename} (new)`}
                                     variant="desktop"
                                     position={at}
                                 />

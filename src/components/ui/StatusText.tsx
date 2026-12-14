@@ -29,10 +29,9 @@ export default function StatusText({
         <span
             role={isError ? "alert" : "status"}
             style={{
-                fontFamily: size === "md" ? font.body : font.system,
-                fontSize: size === "md" ? "13px" : "10px",
-                fontWeight: size === "md" ? 300 : undefined,
-                lineHeight: size === "md" ? 1.5 : undefined,
+                fontFamily: font.body,
+                fontSize: size === "md" ? "15px" : "13px",
+                lineHeight: 1.5,
                 color: isError ? color.pinkText : color.inkSecondary,
             }}
         >

@@ -11,7 +11,7 @@ interface HoverLabelProps {
 
 export default function HoverLabel({
     active = false,
-    size = "10px",
+    size = "11px",
     wrap = false,
     style,
     children,
@@ -20,8 +20,7 @@ export default function HoverLabel({
         <span
             style={{
                 color: active ? color.ink : color.inkSecondary,
-                fontFamily:
-                    font.system,
+                fontFamily: font.body,
                 fontSize: size,
                 lineHeight: wrap ? 1.3 : undefined,
                 textAlign: wrap ? "center" : undefined,

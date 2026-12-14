@@ -14,7 +14,7 @@ import IconButton from "@/components/ui/IconButton";
 import type { ResearchEntry } from "@/content/research";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { color, hairline, line, shade, surface } from "@/lib/theme";
+import { color, font, hairline, line, shade, surface } from "@/lib/theme";
 
 function ClosePosterButton({
     onClose,
@@ -165,8 +165,8 @@ export default function PosterImage({
                     <span
                         style={{
                             color: color.inkSecondary,
-                            fontFamily: "monospace",
-                            fontSize: "9px",
+                            fontFamily: font.body,
+                            fontSize: "11px",
                             whiteSpace: "nowrap",
                         }}
                     >
@@ -185,8 +185,8 @@ export default function PosterImage({
                         color: color.pinkText,
                         backgroundColor: color.pink,
                         borderRadius: "3px",
-                        fontFamily: "monospace",
-                        fontSize: "9px",
+                        fontFamily: font.body,
+                        fontSize: "11px",
                     }}
                 >
                     {entry.posterLabel}
@@ -204,8 +204,8 @@ export default function PosterImage({
                             color: "#633806",
                             backgroundColor: "#FAC775",
                             borderRadius: "3px",
-                            fontFamily: "monospace",
-                            fontSize: "9px",
+                            fontFamily: font.body,
+                            fontSize: "11px",
                         }}
                     >
                         {entry.award}
@@ -313,8 +313,8 @@ export default function PosterImage({
                                         backgroundColor:
                                             surface.panel,
                                         borderRadius: "20px",
-                                        fontFamily: "monospace",
-                                        fontSize: "10px",
+                                        fontFamily: font.body,
+                                        fontSize: "12px",
                                         transform:
                                             "translateX(-50%)",
                                         whiteSpace: "nowrap",
@@ -404,12 +404,12 @@ export default function PosterImage({
                                         backgroundColor:
                                             surface.panel,
                                         borderRadius: "20px",
-                                        fontFamily: "monospace",
-                                        fontSize: "9px",
+                                        fontFamily: font.body,
+                                        fontSize: "11px",
                                         pointerEvents: "none",
                                     }}
                                 >
-                                    move to pan · click to close
+                                    move to pan, click to close
                                 </div>
                             </motion.div>
                         )}

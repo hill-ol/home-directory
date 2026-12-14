@@ -54,8 +54,8 @@ export default function ResumeIcon({
 
             <span
                 style={{
-                    fontFamily: font.system,
-                    fontSize: desktop ? "11px" : "10px",
+                    fontFamily: font.body,
+                    fontSize: desktop ? "12px" : "11px",
                     color: hovered ? color.ink : color.inkSecondary,
                     transition: "color 0.2s ease",
                     whiteSpace: "nowrap",

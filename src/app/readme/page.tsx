@@ -1,16 +1,13 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import TextIcon from "@/components/ui/TextIcon";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import PassportStamps from "@/components/PassportStamps";
-import SectionLabel from "@/components/SectionLabel";
 import { useContent } from "@/components/ContentProvider";
 import { accentText, hoverSwapChild } from "@/lib/hover";
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, font, hairline, line, text } from "@/lib/theme";
 
 
 /*
@@ -133,16 +130,15 @@ export default function ReadmePage() {
                         <div className="grid md:grid-cols-2" style={{ gap: "48px", alignItems: "start" }}>
                             {/* Bio */}
                             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                                <SectionLabel tone="accent">readme.md</SectionLabel>
-                                <h1 style={{ fontFamily: font.display, fontSize: "clamp(32px, 4vw, 52px)", fontWeight: 400, color: color.ink, lineHeight: 1.05, letterSpacing: "-0.02em", margin: 0 }}>{heading}</h1>
+                                <h1 style={{ ...text.heading, fontSize: "clamp(36px, 4vw, 56px)", color: color.ink, lineHeight: 1.05, margin: 0 }}>{heading}</h1>
                                 {bioParagraphs.map(paragraph => (
-                                    <p key={paragraph.slice(0, 24)} style={{ fontFamily: font.body, fontSize: "13px", fontWeight: 300, color: color.inkSecondary, lineHeight: 1.8, margin: 0 }}>
+                                    <p key={paragraph.slice(0, 24)} style={{ ...text.body, color: color.inkSecondary, margin: 0 }}>
                                         {paragraph}
                                     </p>
                                 ))}
-                                <Link href="/coursework" style={{ display: "inline-block", alignSelf: "flex-start", padding: "13px 0", margin: "-9px 0 -13px", fontFamily: font.system, fontSize: "11px", color: color.inkSecondary, textDecoration: "none", transition: "color 0.2s ease" }}
+                                <Link href="/coursework" style={{ display: "inline-block", alignSelf: "flex-start", padding: "13px 0", margin: "-9px 0 -13px", fontFamily: font.body, fontSize: "14px", color: color.inkSecondary, textDecoration: "none", transition: "color 0.2s ease" }}
                                       {...accentText}
-                                >view coursework<TextIcon icon={ArrowRight} side="after" /></Link>
+                                >view coursework</Link>
                             </div>
 
                             {/* Passport stamps — desktop only */}
@@ -153,7 +149,7 @@ export default function ReadmePage() {
 
                         {/* Passport stamps — mobile */}
                         <div className="block md:hidden">
-                            <SectionLabel style={{ marginBottom: "16px", marginTop: "8px" }}>global scholar</SectionLabel>
+                            <h2 style={{ ...text.heading, fontSize: "28px", lineHeight: 1.2, color: color.ink, margin: "8px 0 16px" }}>Global Scholar</h2>
                             <PassportStamps variant="mobile" />
                         </div>
                     </div>
@@ -172,15 +168,15 @@ export default function ReadmePage() {
                                 {["#FF5F57","#FEBC2E","#28C840"].map(c => (
                                     <div key={c} style={{ width: "10px", height: "10px", borderRadius: "50%", backgroundColor: c, opacity: 0.85 }}/>
                                 ))}
-                                <span style={{ fontFamily: "monospace", fontSize: "10px", color: "rgba(255,255,255,0.6)", marginLeft: "8px" }}>
+                                <span style={{ fontFamily: font.body, fontSize: "12px", color: "rgba(255,255,255,0.6)", marginLeft: "8px" }}>
                                     olivia@northeastern ~ neofetch
                                 </span>
                             </div>
                             <div className="grid md:grid-cols-2" style={{ padding: "20px 24px", gap: "5px 40px" }}>
                                 {neofetch.map(({ key, value, kind }) => (
-                                    <div key={key} style={{ fontFamily: "monospace", fontSize: "12px", color: "rgba(255,255,255,0.9)", display: "flex", gap: "8px" }}>
+                                    <div key={key} style={{ fontFamily: font.body, fontSize: "14px", color: "rgba(255,255,255,0.9)", display: "flex", gap: "8px" }}>
                                         {/* 0.65 is the dimmest this can go and still clear 4.5:1. */}
-                                        <span style={{ minWidth: "80px", color: "rgba(255,255,255,0.65)" }}>{key}</span>
+                                        <span style={{ minWidth: "88px", color: "rgba(255,255,255,0.65)" }}>{key}</span>
                                         {kind === "uptime" ? (
                                             <UptimeCounter />
                                         ) : kind === "typewriter" ? (
@@ -198,12 +194,12 @@ export default function ReadmePage() {
                 {/* CURRENTLY */}
                 <div style={{ padding: "0 0 64px" }}>
                     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px" }}>
-                        <SectionLabel size="13px" style={{ marginBottom: "24px" }}>currently</SectionLabel>
+                        <h2 style={{ ...text.heading, fontSize: "28px", lineHeight: 1.2, color: color.ink, margin: "0 0 24px" }}>Currently</h2>
                         <div className="grid grid-cols-2 md:grid-cols-3" style={{ border: hairline(line.tile), borderRadius: "8px", overflow: "hidden" }}>
                             {currently.map(({ field, value }) => (
                                 <div key={field} style={{ padding: "20px 22px", borderRight: hairline(line.tile), borderBottom: hairline(line.tile), backgroundColor: color.cream }}>
-                                    <div style={{ fontFamily: "monospace", fontSize: "10px", color: color.pinkText, letterSpacing: "0.04em", marginBottom: "6px" }}>{field}</div>
-                                    <div style={{ fontFamily: font.body, fontSize: "13px", fontWeight: 300, color: color.ink, lineHeight: 1.4 }}>
+                                    <div style={{ fontFamily: font.body, fontSize: "13px", color: color.pinkText, marginBottom: "6px" }}>{field}</div>
+                                    <div style={{ fontFamily: font.body, fontSize: "15px", color: color.ink, lineHeight: 1.4 }}>
                                         {value}
                                         {field === "building" && (
                                             <span style={{
@@ -226,16 +222,16 @@ export default function ReadmePage() {
                 {/* CONTACT */}
                 <div style={{ borderTop: hairline(line.divider), padding: "48px 0 64px" }}>
                     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px" }}>
-                        <SectionLabel size="13px" style={{ marginBottom: "24px" }}>contact</SectionLabel>
+                        <h2 style={{ ...text.heading, fontSize: "28px", lineHeight: 1.2, color: color.ink, margin: "0 0 24px" }}>Contact</h2>
                         <div style={{ display: "flex", flexDirection: "column" }}>
                             {contactLinks.map(({ label, href, display, external }) => (
                                 <a key={label} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}
                                    style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 0", borderBottom: hairline(line.divider), textDecoration: "none" }}
                                    {...hoverSwapChild(".cv", { color: color.ink }, { color: color.pinkText })}
                                 >
-                                    <span style={{ fontFamily: "monospace", fontSize: "11px", color: color.inkSecondary, minWidth: "80px" }}>{label}</span>
-                                    <span className="cv" style={{ fontFamily: font.system, fontSize: "12px", color: color.pinkText, transition: "color 0.2s ease" }}>
-                                        {display}<TextIcon icon={ArrowRight} side="after" />
+                                    <span style={{ fontFamily: font.body, fontSize: "14px", color: color.inkSecondary, minWidth: "80px" }}>{label}</span>
+                                    <span className="cv" style={{ fontFamily: font.body, fontSize: "14px", color: color.pinkText, transition: "color 0.2s ease" }}>
+                                        {display}
                                     </span>
                                 </a>
                             ))}
@@ -246,8 +242,8 @@ export default function ReadmePage() {
                 {/* FOOTER */}
                 <div style={{ borderTop: hairline(line.divider), padding: "16px 0" }}>
                     <div className="flex-col items-start gap-1 md:flex-row md:items-center" style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px", display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ fontFamily: "monospace", fontSize: "10px", color: color.inkSecondary }}>last modified: {lastModified}</span>
-                        <span style={{ fontFamily: "monospace", fontSize: "10px", color: color.inkSecondary }}>uptime: <UptimeCounter /></span>
+                        <span style={{ fontFamily: font.body, fontSize: "12px", color: color.inkSecondary }}>last modified: {lastModified}</span>
+                        <span style={{ fontFamily: font.body, fontSize: "12px", color: color.inkSecondary }}>uptime: <UptimeCounter /></span>
                     </div>
                 </div>
                 <div aria-hidden="true" className="h-20 md:hidden" />

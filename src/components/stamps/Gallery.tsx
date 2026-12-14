@@ -125,8 +125,7 @@ export default function Gallery({
                             transition={{ duration: 0.18 }}
                             style={{
                                 fontFamily: font.body,
-                                fontWeight: 300,
-                                fontSize: "13px",
+                                fontSize: "15px",
                                 lineHeight: 1.5,
                                 color: color.inkSecondary,
                                 textAlign: "center",

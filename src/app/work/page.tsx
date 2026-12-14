@@ -17,7 +17,7 @@ export default function WorkPage() {
             transition={{ duration: 0.4, ease: "easeOut" }}
         >
             <Page>
-                <PageHeader eyebrow="work/" title="Projects">
+                <PageHeader title="Projects">
                     A selection of things I&apos;ve built: full-stack products,
                     research tools, and everything in between.
                 </PageHeader>

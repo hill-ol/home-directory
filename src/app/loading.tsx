@@ -13,9 +13,8 @@ export default function Loading() {
                     <FolderGlyph width={64} height={52} opacity={0.5} />
                 </div>
                 <div style={{
-                    fontFamily: font.system,
-                    fontSize: "11px", color: color.inkSecondary,
-                    letterSpacing: "0.06em",
+                    fontFamily: font.body,
+                    fontSize: "13px", color: color.inkSecondary,
                     animation: "pulse 1.6s ease-in-out infinite",
                 }}>loading</div>
             </div>

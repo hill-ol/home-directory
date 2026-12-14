@@ -1,19 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import TextIcon from "@/components/ui/TextIcon";
 import { accentPill } from "@/lib/hover";
 import { color, font, hairline, line } from "@/lib/theme";
 
 const SIZES = {
-    sm: { fontSize: "12px", padding: "6px 16px" },
-    md: { fontSize: "13px", padding: "8px 24px" },
+    sm: { fontSize: "13px", padding: "6px 16px" },
+    md: { fontSize: "15px", padding: "8px 24px" },
 };
 
 /*
  * The outlined pill link: project links, the research link, the 404 way home.
- * `back` puts a left arrow before the label; otherwise a right arrow follows it.
+ * `back` puts a left arrow before the label. Nothing follows a label.
  * External links open in a new tab.
  */
 export default function PillLink({
@@ -36,7 +36,7 @@ export default function PillLink({
         gap: "6px",
         ...SIZES[size],
         color: color.ink,
-        fontFamily: font.system,
+        fontFamily: font.body,
         textDecoration: "none",
         border: hairline(line.pill),
         borderRadius: "20px",
@@ -45,9 +45,7 @@ export default function PillLink({
 
     const content = back ? (
         <><TextIcon icon={ArrowLeft} />{children}</>
-    ) : (
-        <>{children}<TextIcon icon={ArrowRight} /></>
-    );
+    ) : children;
 
     return external ? (
         <a href={href} target="_blank" rel="noopener noreferrer" style={style} {...accentPill}>

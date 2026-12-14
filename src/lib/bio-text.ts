@@ -16,7 +16,7 @@ export function intro(bio: Bio): string {
 }
 
 export function introInline(bio: Bio): string {
-    return `${bio.study} · ${bio.tagline}`;
+    return `${bio.study}, ${bio.tagline}`;
 }
 
 export function introWithClass(bio: Bio): string {
