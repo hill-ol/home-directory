@@ -322,7 +322,7 @@ scale stays with each parent.
 | `OrgTile` | One org logo and label for both layouts, switched by `variant` |
 | `ResumeIcon` | The résumé link for both layouts, switched by `variant` |
 | `HoverLabel` | Small caption that darkens when its parent is hovered |
-| `Pill` | Outlined tag for stack entries and the research status badge |
+| `Pill` | Outlined tag for stack entries |
 | `MobileHome` | Mobile homepage — grid of folders, stack icons, org icons |
 | `ProjectOverlay` | Full-screen overlay panel — animates from folder position using DOMRect offset |
 | `ProjectContent` | Standalone `/projects/<slug>` body — same content, staggered fade-in |
@@ -354,6 +354,11 @@ Read it through `src/lib/content.ts`:
   to the committed copy, and an unreachable database falls back entirely, which
   on the Free plan includes a compute suspended over quota. The fallback is
   caught outside `unstable_cache`, so a failed query is never cached.
+- The cache also expires after a day. That is a backstop, not the refresh
+  path: a change that bypasses `setContent()`, such as SQL in the Neon console,
+  never calls `updateTag()`, and on Vercel the cache survives deploys, so it
+  would otherwise stay hidden indefinitely. Prerendered pages inherit the same
+  period.
 - The root `layout.tsx` awaits it once and hands the whole set to
   `ContentProvider`. Client components call `useContent()`. They cannot import
   `src/content` for live data any more, because a client component cannot await
@@ -369,15 +374,21 @@ claims is not evidence. The order is `requireSession()`, then the shape, then
 the rules that span rows, then the write, then `updateTag()`.
 
 `src/lib/schemas.ts` holds the Zod schemas and **fails closed**: a key with no
-schema cannot be written at all. An editor for a key arrives together with its
-schema, never before it. `projects`, `stack`, `orgs` and `contact` have one;
-the last three are only written by the desktop layout editor.
+schema cannot be written at all. Every key now has one. The schemas added for
+the JSON editor use `z.strictObject`, so a misspelt field is refused rather
+than silently dropped.
+
+`/studio/content` edits any key as JSON, one row at a time, through the
+`saveContent` Server Action. It reads the row uncached and sends back the JSON
+it opened with; a save is refused if the stored row has changed since, because
+a save replaces the whole row. Use it instead of SQL: a SQL edit skips the
+schema and the cache refresh.
 
 `assertReferencesHold()` covers what a schema cannot see, because it spans two
-rows. `research.ts` resolves against projects and used to throw at module load
-on an unknown slug, which failed the build. Nothing fails a build any more, so
-deleting or renaming a project that a research entry names is refused at the
-write boundary instead.
+rows. A research entry that names a project resolves against it at render
+time, so the link is checked from both sides: a projects write may not remove
+a slug research still names, and a research write may not name a slug that
+does not exist.
 
 
 ### The editor lives at /studio, not on the public page
@@ -458,7 +469,7 @@ defined.
 | `coursework.ts` | 5 semesters, their courses, and their palette | `/coursework` |
 | `bio.ts` | Identity facts, composed intros, the uptime epoch | `layout.tsx`, `/og`, homepage, `MenuBar`, `ContextMenu`, `/readme`, `/coursework` |
 | `readme.ts` | Bio prose, the currently grid, the neofetch rows | `/readme` |
-| `stamps.ts` | 4 Global Scholar cities + desktop scatter positions | `PassportStamps`, `/readme` |
+| `stamps.ts` | 4 Global Scholar cities, their photos and links | `PassportStamps`, `/readme` |
 
 Each project entry:
 ```ts
@@ -508,7 +519,7 @@ sentence was written six times in four different phrasings:
 | Export | Used by | Shape |
 |---|---|---|
 | `intro` | Homepage hero, desktop and mobile | `study. tagline` |
-| `introInline` | OG image, where a middot keeps it on one line | `study · tagline` |
+| `introInline` | OG image, where a comma keeps it on one line | `study, tagline` |
 | `introWithClass` | openGraph and twitter descriptions | `study, gradClass. tagline` |
 | `metaDescription` | Root search description | adds co-op and scholar cities |
 
@@ -531,10 +542,11 @@ Before this, two roughly 800 character abstracts were duplicated verbatim
 between `/research` and `projects/index.ts`. Editing one silently left the
 other stale, with no broken link to give it away.
 
-A `project` slug that matches nothing throws at module load, which fails the
-build rather than rendering a blank entry. Add poster-specific fields
-(`poster`, `posterLabel`, `institution`, `meta`, `award`, `credit`, `link`) to
-`research.ts`; add prose to `projects/index.ts`.
+A `project` slug that matches nothing is refused when either row is saved.
+An entry carries a `project` or its own prose, never both: the schema refuses
+an entry with a `project` and an `abstract`. Poster-specific fields
+(`poster`, `posterLabel`, `institution`, `meta`, `award`, `credit`, `link`)
+belong on the research entry; prose belongs on the project.
 
 ### The readme page
 Its copy lives in `readme.ts`: the three bio paragraphs, the currently grid,
@@ -550,10 +562,12 @@ months and days in the readme terminal against months and days in the context
 menu, but they measure from the same date, which used to be hardcoded twice.
 
 ### The passport stamps
-`stamps.ts` is the single source. `PassportStamps` draws the desktop scatter
-using `rotation`, `top`, and `left`; `/readme` renders the same array as a
-mobile grid and ignores those fields, the same split as `stack.ts` and
-`orgs.ts`.
+`stamps.ts` is the single source for the words and photos. Where each stamp
+sits is not content: `STAMP_LAYOUT` in `src/components/stamps/layout.ts` holds
+`top`, `left` and `rotation` per city, so the editor cannot move a stamp. The
+schema ties the stamps to that map, so a stamp cannot be added, removed or
+renamed without a code change either. `/readme` renders the same array as a
+mobile grid and ignores the layout.
 
 These were separate arrays until they drifted: the mobile copy still said
 Boston was `"Fall 2025"` after the desktop one had been updated to
@@ -627,9 +641,8 @@ image until the TTL expires.
 from `src/lib/content-seed.ts` into the branch in `.env.local`, in one
 statement, skipping keys that already have a row. It is a script, not a route,
 so it is unreachable over HTTP. Seeding a key makes the database its source:
-later edits to that `src/content` module stop showing, and keys without a
-schema can then only be changed with SQL. The report flags rows that differ
-from the seed.
+later edits to that `src/content` module stop showing, so change the row at
+`/studio/content` instead. The report flags rows that differ from the seed.
 
 ## Writing conventions
 
@@ -665,6 +678,7 @@ Page descriptions come from `src/content/bio.ts`. The per-route
 - Content lives in the `content` table and is read through `src/lib/content.ts`: do not import `src/content` for live data in a component, and do not re-declare project, stack, org, contact, or bio data inside one
 - `requireSession()` is called in exactly one place, `setContent()`: there is no row-level security behind it, so do not add a second session check elsewhere
 - `src/lib/schemas.ts` fails closed: do not make an unknown key fall through unvalidated, and do not write a key before its schema exists
+- Stamp positions live in `STAMP_LAYOUT`, in code: do not move `top`, `left` or `rotation` back into the stamps content
 - `/work` must stay statically rendered and free of editor code: the editor lives at `/studio/work`, which is already dynamic and already gated
 - Shared chrome comes from `src/components/ui`: do not hand-roll another page shell, heading, back link, input, button or status line, and do not bring in a component kit, since inline styles are what `hover.ts` and satori both depend on
 - `src/lib/stack-icons.ts` must stay server-side: a dynamic index into `simple-icons` cannot be tree-shaken, so resolving in a client component ships the whole icon set

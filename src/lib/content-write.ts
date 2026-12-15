@@ -10,36 +10,61 @@ import {
 } from "@/lib/content";
 import { validateContent } from "@/lib/schemas";
 
+function orphanedSlugs(
+    research: ContentMap["research"],
+    projects: ContentMap["projects"],
+): string[] {
+    const slugs = new Set(projects.map((project) => project.slug));
+
+    return research
+        .filter((source) => "project" in source && !slugs.has(source.project))
+        .map((source) => ("project" in source ? source.project : ""));
+}
+
+function quoted(slugs: string[]): string {
+    return slugs.map((slug) => `"${slug}"`).join(", ");
+}
+
 /*
  * Rules that span two rows, so a schema cannot express them.
  *
- * research.ts resolves its entries against projects and throws at module
- * load on a slug that matches nothing, which used to fail the build. Nothing
- * fails a build any more, so the same rule has to be enforced here: deleting
- * or renaming a project that a research entry names would otherwise take
- * /research down at request time.
+ * A research entry that names a project resolves against it at render time,
+ * and a slug that matches nothing takes /research down. The rule is checked
+ * from both sides: a projects write may not remove a slug research still
+ * names, and a research write may not name a slug that does not exist. Each
+ * side reads the other row uncached, so the check runs against what is stored.
  */
 export async function assertReferencesHold<K extends ContentKey>(
     key: K,
     data: ContentMap[K],
 ): Promise<void> {
-    if (key !== "projects") return;
-
-    const projects = data as ContentMap["projects"];
-    const research = await getContentForWrite("research");
-    const slugs = new Set(projects.map((project) => project.slug));
-
-    const orphaned = research
-        .filter((source) => "project" in source && !slugs.has(source.project))
-        .map((source) => ("project" in source ? source.project : ""));
-
-    if (orphaned.length > 0) {
-        throw new Error(
-            `Refusing the write: research ${
-                orphaned.length === 1 ? "entry still references" : "entries still reference"
-            } ${orphaned.map((s) => `"${s}"`).join(", ")}. ` +
-            `Update src/content/research.ts, or keep the slug.`,
+    if (key === "projects") {
+        const orphaned = orphanedSlugs(
+            await getContentForWrite("research"),
+            data as ContentMap["projects"],
         );
+
+        if (orphaned.length > 0) {
+            throw new Error(
+                `Refusing the write: research ${
+                    orphaned.length === 1 ? "entry still references" : "entries still reference"
+                } ${quoted(orphaned)}. Edit the research entry first, or keep the slug.`,
+            );
+        }
+    }
+
+    if (key === "research") {
+        const orphaned = orphanedSlugs(
+            data as ContentMap["research"],
+            await getContentForWrite("projects"),
+        );
+
+        if (orphaned.length > 0) {
+            throw new Error(
+                `Refusing the write: no project has the slug ${quoted(orphaned)}. ` +
+                `Add the project first, or fix the slug.`,
+            );
+        }
     }
 }
 

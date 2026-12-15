@@ -9,6 +9,7 @@ import StampFace from "@/components/stamps/StampFace";
 import { buttonReset, stampShadow } from "@/components/stamps/styles";
 import type { Stamp } from "@/content/stamps";
 import { color, font } from "@/lib/theme";
+import {placementOf} from "@/components/stamps/layout";
 
 const SCATTER = { width: "320px", height: "440px" } as const;
 const LIFT = "rotate(0deg) scale(1.05)";
@@ -91,10 +92,11 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
 
     return (
         <>
-            <Hint style={{ paddingLeft: stamps[0]?.left, marginBottom: "16px" }} />
+            <Hint style={{ paddingLeft: stamps[0] && placementOf(stamps[0].city).left, marginBottom: "16px" }} />
             <div style={{ position: "relative", ...SCATTER }}>
                 {stamps.map((stamp) => {
                     const isActive = active === stamp.city;
+                    const at = placementOf(stamp.city);
                     return (
                         <button
                             key={stamp.city}
@@ -108,9 +110,9 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                             style={{
                                 ...buttonReset,
                                 position: "absolute",
-                                top: stamp.top,
-                                left: stamp.left,
-                                transform: isActive ? LIFT : `rotate(${stamp.rotation})`,
+                                top: at.top,
+                                left: at.left,
+                                transform: isActive ? LIFT : `rotate(${at.rotation})`,
                                 transition: "transform 0.25s ease, filter 0.25s ease",
                                 filter: isActive ? stampShadow.lifted : stampShadow.rest,
                                 zIndex: isActive ? 10 : 1,

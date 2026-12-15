@@ -2,7 +2,7 @@
 // npm run db:seed -- --replace <key> overwrites that one row with the seed.
 import { db } from "@/lib/db";
 import { seed, type ContentKey } from "@/lib/content-seed";
-import { hasSchema, validateContent } from "@/lib/schemas";
+import { isWritableKey, validateContent } from "@/lib/schemas";
 
 async function replace(key: string) {
     if (!(key in seed)) throw new Error(`Unknown key "${key}"`);
@@ -16,7 +16,7 @@ async function replace(key: string) {
 
 async function main() {
     for (const key of Object.keys(seed) as ContentKey[]) {
-        if (hasSchema(key)) validateContent(key, seed[key]);
+        if (isWritableKey(key)) validateContent(key, seed[key]);
     }
 
     const url = process.env.DATABASE_URL;

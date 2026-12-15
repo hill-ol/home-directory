@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ContentKey, ContentMap } from "@/lib/content";
+import {STAMP_LAYOUT} from "@/components/stamps/layout";
 
 /*
  * What stops a bad shape reaching the database.
@@ -94,11 +95,170 @@ export const contactSchema = z.object({
 });
 
 /*
+ * Six-digit hex, the only form the stamp palettes use!
+ */
+const hex = z
+    .string()
+    .regex(/^#[0-9A-Fa-f]{6}$/, 'must be a hex colour such as "#A8D4C8"');
+
+const stampPhotoSchema = z.strictObject({
+    src: z.string().startsWith("/stamps/", 'must start with "/stamps/"'),
+    alt: nonEmpty,
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    caption: nonEmpty.optional(),
+});
+
+const stampSchema = z.strictObject({
+    city: nonEmpty,
+    country: nonEmpty,
+    detail: nonEmpty,
+    season: nonEmpty,
+    color: hex,
+    darkColor: hex,
+    photos: z.array(stampPhotoSchema).min(1).optional(),
+    note: nonEmpty.optional(),
+    link: z.strictObject({ label: nonEmpty, href: z.url("must be a valid URL") }).optional(),
+});
+
+export const stampsSchema = z.array(stampSchema).superRefine((list, ctx) => {
+    const placed = Object.keys(STAMP_LAYOUT);
+    const seen = new Set<string>();
+
+    list.forEach((stamp, index) => {
+        if (!placed.includes(stamp.city)) {
+            ctx.addIssue({
+                code: "custom",
+                path: [index, "city"],
+                message: `"${stamp.city}" has no position in STAMP_LAYOUT`,
+            });
+        }
+        if (seen.has(stamp.city)) {
+            ctx.addIssue({
+                code: "custom",
+                path: [index, "city"],
+                message: `duplicate city "${stamp.city}"`,
+            });
+        }
+        seen.add(stamp.city);
+    });
+
+    placed
+        .filter((city) => !seen.has(city))
+        .forEach((city) =>
+            ctx.addIssue({
+                code: "custom",
+                path: [],
+                message: `missing the ${city} stamp`,
+            }),
+        );
+});
+
+export const bioSchema = z.strictObject({
+    name: nonEmpty,
+    study: nonEmpty,
+    school: nonEmpty,
+    majors: z.array(nonEmpty).min(1),
+    gradClass: nonEmpty,
+    coop: nonEmpty,
+    location: nonEmpty,
+    availableFrom: nonEmpty,
+    scholarCities: z.array(nonEmpty),
+    uptimeStart: z.iso.date('must be a date such as "2024-09-01"'),
+    tagline: nonEmpty,
+});
+
+/*
+ * The uptime row is filled in live from bio.uptimeStart, so its stored value
+ * is always empty. Every other row must say something.
+ */
+const neofetchRowSchema = z.discriminatedUnion("kind", [
+    z.strictObject({ key: nonEmpty, value: nonEmpty, kind: z.literal("text") }),
+    z.strictObject({ key: nonEmpty, value: nonEmpty, kind: z.literal("typewriter") }),
+    z.strictObject({ key: nonEmpty, value: z.literal(""), kind: z.literal("uptime") }),
+]);
+
+export const readmeSchema = z.strictObject({
+    bioParagraphs: z.array(nonEmpty).min(1),
+    currently: z.array(z.strictObject({ field: nonEmpty, value: nonEmpty })),
+    neofetch: z.array(neofetchRowSchema),
+    lastModified: nonEmpty,
+});
+
+const courseSchema = z.strictObject({ name: nonEmpty, note: nonEmpty });
+
+/* The id keys each semester tab, so two semesters must never share one. */
+export const courseworkSchema = z
+    .array(
+        z.strictObject({
+            id: z.string().regex(/^[a-z]+\d{4}$/, 'must look like "fall2024"'),
+            label: nonEmpty,
+            vibe: nonEmpty,
+            location: nonEmpty,
+            color: hex,
+            darkColor: hex,
+            courses: z.array(courseSchema).min(1),
+        }),
+    )
+    .min(1)
+    .superRefine((list, ctx) => {
+        const seen = new Set<string>();
+        list.forEach((semester, index) => {
+            if (seen.has(semester.id)) {
+                ctx.addIssue({
+                    code: "custom",
+                    path: [index, "id"],
+                    message: `duplicate id "${semester.id}"`,
+                });
+            }
+            seen.add(semester.id);
+        });
+    });
+
+const presentation = {
+    number: nonEmpty,
+    poster: z.string().startsWith("/research/", 'must start with "/research/"'),
+    posterWidth: z.number().int().positive(),
+    posterHeight: z.number().int().positive(),
+    posterLabel: nonEmpty,
+    institution: nonEmpty,
+    meta: z.array(nonEmpty),
+    award: nonEmpty.nullable(),
+    credit: nonEmpty,
+    link: z.strictObject({ href: z.url("must be a valid URL"), label: nonEmpty }).nullable(),
+};
+
+/*
+ * An entry either names a project and borrows its prose, or carries its own.
+ * Both shapes are strict, so an entry with a project and an abstract matches
+ * neither and is refused: the two copies of an abstract cannot drift again.
+ */
+const linkedEntry = z.strictObject({
+    ...presentation,
+    project: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a project slug"),
+});
+
+const standaloneEntry = z.strictObject({
+    ...presentation,
+    title: nonEmpty,
+    tagline: nonEmpty,
+    abstract: nonEmpty,
+    stack: z.array(nonEmpty),
+});
+
+export const researchSchema = z.array(z.union([linkedEntry, standaloneEntry])).min(1);
+
+/*
  * Fails closed. A key with no schema cannot be written at all, rather than
  * being waved through unchecked: an editor for a key arrives together with
  * its schema, never before it.
  */
 const schemas: Partial<Record<ContentKey, z.ZodType>> = {
+    bio: bioSchema,
+    readme: readmeSchema,
+    research: researchSchema,
+    coursework: courseworkSchema,
+    stamps: stampsSchema,
     projects: projectsSchema,
     stack: stackSchema,
     orgs: orgsSchema,
@@ -121,6 +281,13 @@ export function validateContent<K extends ContentKey>(
     return schema.parse(data) as ContentMap[K];
 }
 
-export function hasSchema(key: ContentKey): boolean {
-    return key in schemas;
+/* Every key that can be written, in the order the content editor lists them. */
+export const WRITABLE_KEYS = Object.keys(schemas) as ContentKey[];
+
+/*
+ * For a key that arrives as a string from the browser. Object.hasOwn, not
+ * `in`, so "toString" and the rest of the prototype are not mistaken for keys.
+ */
+export function isWritableKey(key: string): key is ContentKey {
+    return Object.hasOwn(schemas, key);
 }

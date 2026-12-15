@@ -11,11 +11,20 @@ export type {
 } from "@/lib/content-seed";
 
 /*
- * Every write to the content table calls revalidateTag(CONTENT_TAG), which is
+ * Every write through setContent() calls updateTag(CONTENT_TAG), which is
  * what lets the public pages stay statically rendered and still show an edit
- * immediately. Without it a save would not appear until the next deploy.
+ * immediately. On Vercel the cache survives deploys, so without it a save
+ * would never appear.
  */
 export const CONTENT_TAG = "content";
+
+/*
+ * A backstop, not the refresh path. A change that bypasses setContent, such
+ * as SQL in the Neon console, never calls updateTag, so it would stay hidden
+ * indefinitely. With this it shows within a day. Statically rendered pages
+ * inherit the same period, so they regenerate at most once a day too.
+ */
+const BACKSTOP_SECONDS = 60 * 60 * 24;
 
 async function fetchAll(): Promise<ContentMap> {
     const rows = await db()`select key, data from content`;
@@ -38,6 +47,7 @@ async function fetchAll(): Promise<ContentMap> {
 
 const cached = unstable_cache(fetchAll, ["site-content"], {
     tags: [CONTENT_TAG],
+    revalidate: BACKSTOP_SECONDS,
 });
 
 // Fallback outside the cache, so a failed query is never stored.

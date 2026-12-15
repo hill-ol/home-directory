@@ -1,27 +1,9 @@
 "use server";
 
-import { ZodError } from "zod";
 import { getContentForWrite } from "@/lib/content";
 import { setContent } from "@/lib/content-write";
 import { layoutItems, placeMissing, type Position } from "@/lib/desktop-layout";
-
-export type SaveResult = { ok: true } | { ok: false; error: string };
-
-function describe(error: unknown): string {
-    if (error instanceof Response) {
-        return error.status === 401
-            ? "Your session has expired. Sign in again."
-            : `Request refused (${error.status}).`;
-    }
-
-    if (error instanceof ZodError) {
-        const issue = error.issues[0];
-        const where = issue.path.length > 0 ? `${issue.path.join(".")}: ` : "";
-        return `${where}${issue.message}`;
-    }
-
-    return error instanceof Error ? error.message : "Something went wrong.";
-}
+import { describeSaveError as describe, type SaveResult } from "@/lib/save-result";
 
 /*
  * A save rewrites the whole projects array, since the row holds the array as

@@ -20,6 +20,7 @@ import PillLink from "@/components/ui/PillLink";
 import type { Stamp } from "@/content/stamps";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { color, font, hairline, line, shade, text } from "@/lib/theme";
+import {placementOf} from "@/components/stamps/layout";
 
 export type PostcardOrigin = { x: number; y: number; width: number; height: number };
 
@@ -82,7 +83,7 @@ function WritingSide({ stamp, titleId, index, total }: { stamp: Stamp; titleId: 
     return (
         <div style={{ padding: "48px 24px 24px", display: "flex", flexDirection: "column", gap: "20px" }}>
             <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                <div style={{ position: "relative", transform: `rotate(${stamp.rotation})` }}>
+                <div style={{ position: "relative", transform: `rotate(${placementOf(stamp.city).rotation})` }}>
                     <StampFace stamp={stamp} active width={CORNER_STAMP_WIDTH} />
                     <Postmark stamp={stamp} />
                 </div>
@@ -158,7 +159,7 @@ function PostcardLayer({
             animate(place, { opacity: [0, 1] }, REDUCED);
             return;
         }
-        shut.current = shutPlace(place, origin, stamp.rotation);
+        shut.current = shutPlace(place, origin, placementOf(stamp.city).rotation);
         place.style.transform = shut.current;
         flip.style.transform = SHUT_FLIP;
         animate(place, { transform: [shut.current, OPEN_PLACE] }, OPEN.place);
