@@ -227,7 +227,7 @@ Closing reverses the animation and calls `window.history.pushState` back to `/`.
 **Do not use `router.push` for opening/closing overlays** — it causes a full page navigation which unmounts the homepage and breaks the animation. Always use `window.history.pushState`.
 
 ### Project fallback pages
-`src/app/projects/[slug]/page.tsx` exists as a fallback for direct URL access and SEO. It renders `ProjectContent` with a plain fade-in, no overlay animation. The back button uses `router.push("/")`.
+`src/app/projects/[slug]/page.tsx` exists for direct URL access and SEO, and holds the case study. It renders `ProjectContent` with a staggered fade-in, no overlay animation. The back button uses `router.push("/work")`.
 
 ### Shared project presentation
 `ProjectOverlay` and `ProjectContent` show the same project at two densities:
@@ -243,6 +243,17 @@ them in with `motion.p`, the overlay renders a plain `p`.
 `ProjectHeader` takes the close button as `children` (only the overlay passes
 one) and an optional `titleId` so the overlay can point `aria-labelledby` at the
 project title.
+
+#### The case study
+The case-study fields are optional, and `ProjectContent` renders each section
+from `project/CaseStudy.tsx` only when its field is set. The overlay stays the
+summary and links to the page once any of them exist.
+
+- `problem` and `solution` replace `description` on the page only as a pair.
+- Gallery images without a `title` form the hero, titled ones are the steps.
+  Layout follows each image's shape, which is why `width` and `height` are
+  required.
+- `stackGroups` is page only. `stack` still drives the overlay and `/work`.
 
 ### Shared SVG glyphs
 The folder shape and the resume document icon live in
@@ -326,7 +337,7 @@ scale stays with each parent.
 | `MobileHome` | Mobile homepage — grid of folders, stack icons, org icons |
 | `ProjectOverlay` | Full-screen overlay panel — animates from folder position using DOMRect offset |
 | `ProjectContent` | Standalone `/projects/<slug>` body — same content, staggered fade-in |
-| `project/*` | Header, metadata row, and link pills shared by the two above |
+| `project/*` | Header, metadata row, link pills, and the case-study sections |
 | `glyphs/*` | `FolderGlyph` and `PdfGlyph` — the two reused SVG shapes |
 | `ContextMenu` | Right-click menu on desktop canvas only — shows bio info + quick links |
 | `ui/*` | `Page`, `PageHeader`, `BackLink`, `PillLink`, `Button`, `Field`, `Modal`, `StatusText`, `TextIcon`, `IconButton` |
@@ -382,7 +393,8 @@ than silently dropped.
 `saveContent` Server Action. It reads the row uncached and sends back the JSON
 it opened with; a save is refused if the stored row has changed since, because
 a save replaces the whole row. Use it instead of SQL: a SQL edit skips the
-schema and the cache refresh.
+schema and the cache refresh. Saving a row unchanged republishes it, which is
+the way to surface a change made outside the editor.
 
 `assertReferencesHold()` covers what a schema cannot see, because it spans two
 rows. A research entry that names a project resolves against it at render
@@ -476,7 +488,11 @@ Each project entry:
 {
   slug, filename, title, tagline, description,
   role, period, stack, github?, live?,
-  home?: { top, left }
+  home?: { top, left },
+  problem?, solution?, client?: { name, href? }, team?,
+  contributions?: { title, body, tags }[],
+  gallery?: { src, alt, width, height, title?, caption? }[],
+  stackGroups?: { group, items: { name, why }[] }[]
 }
 ```
 
@@ -653,7 +669,7 @@ later edits to that `src/content` module stop showing, so change the row at
 - No italics, no monospace, and no uppercase label or 01/02/03 numbering above a heading. Numbers use `tabular-nums`, set globally on `body`
 - Separate metadata with commas, not middle dots, and put no arrow after a link label
 - Stack pills come from the `Pill` component. Do not hand-roll one
-- UI icons come from `lucide-react` at `strokeWidth={1.5}` (the poster's 11px zoom badge uses 2 to stay legible). An icon inside text, such as a link arrow, uses `ui/TextIcon`; do not type a `→` or `×` character. Brand logos, the folder, the PDF glyph and the illustrations stay custom SVG
+- UI icons come from Phosphor (`@phosphor-icons/react/ssr`, which works in server and client components) at `weight="light"`. Two exceptions: the active mobile nav icon is `weight="fill"`, so state reads by shape and not only colour, and the poster's 11px zoom badge is `"regular"` to stay legible. An icon inside text, such as a link arrow, uses `ui/TextIcon`; do not type a `→` or `×` character. Brand logos, the folder, the PDF glyph and the illustrations stay custom SVG
 
 ## Metadata
 

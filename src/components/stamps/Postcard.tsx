@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, AnimatePresence, motion, usePresence, useReducedMotion } from "framer-motion";
-import { X } from "lucide-react";
+import { X } from "@phosphor-icons/react/ssr";
 import {
     useEffect,
     useId,

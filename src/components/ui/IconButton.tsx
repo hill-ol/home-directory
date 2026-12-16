@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import type { CSSProperties, MouseEventHandler } from "react";
 
 import { hoverSwap } from "@/lib/hover";
@@ -26,7 +26,7 @@ export default function IconButton({
     iconSize = 16,
     style,
 }: {
-    icon: LucideIcon;
+    icon: PhosphorIcon;
     label: string;
     onClick: MouseEventHandler<HTMLButtonElement>;
     size?: keyof typeof SIZE;
@@ -57,7 +57,7 @@ export default function IconButton({
             }}
             {...(tone === "accent" && accentHover)}
         >
-            <Icon aria-hidden="true" size={iconSize} strokeWidth={1.5} absoluteStrokeWidth />
+            <Icon aria-hidden="true" size={iconSize} weight="light" />
         </button>
     );
 }

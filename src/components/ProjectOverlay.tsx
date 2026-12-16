@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { X } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef } from "react";
 
@@ -177,7 +177,7 @@ export default function ProjectOverlay({
                                     {project.description}
                                 </p>
 
-                                <ProjectLinks project={project} />
+                                <ProjectLinks project={project} variant="overlay" />
                             </div>
                         </motion.div>
                     </div>

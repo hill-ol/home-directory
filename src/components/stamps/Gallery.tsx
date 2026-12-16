@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 
 import { buttonReset } from "@/components/stamps/styles";
 import IconButton from "@/components/ui/IconButton";
@@ -102,8 +102,8 @@ export default function Gallery({
 
                 {many && (
                     <>
-                        <IconButton icon={ChevronLeft} label="Previous photo" onClick={() => onStep(-1)} outlined style={{ ...arrowPlace, left: 0 }} />
-                        <IconButton icon={ChevronRight} label="Next photo" onClick={() => onStep(1)} outlined style={{ ...arrowPlace, right: 0 }} />
+                        <IconButton icon={CaretLeft} label="Previous photo" onClick={() => onStep(-1)} outlined style={{ ...arrowPlace, left: 0 }} />
+                        <IconButton icon={CaretRight} label="Next photo" onClick={() => onStep(1)} outlined style={{ ...arrowPlace, right: 0 }} />
                     </>
                 )}
             </div>

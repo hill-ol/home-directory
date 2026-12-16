@@ -116,7 +116,7 @@ export default function MenuBar() {
                         }}
                         {...accentText}
                     >
-                        <homeLink.icon aria-hidden="true" size={14} strokeWidth={1.5} />
+                        <homeLink.icon aria-hidden="true" size={14} weight="light" />
                     </Link>
 
                     <Link
@@ -332,12 +332,15 @@ export function MobileNav() {
                                 >
                                     <link.icon
                                         size={20}
-                                        strokeWidth={1.5}
                                         /*
-                                         * The active icon marks state, so it
-                                         * needs the 3:1 non-text contrast the
-                                         * brand pink cannot reach on cream.
+                                         * The active icon marks state by shape
+                                         * as well as colour, so it reads
+                                         * without relying on hue. Its colour
+                                         * still needs the 3:1 non-text
+                                         * contrast the brand pink cannot
+                                         * reach on cream.
                                          */
+                                        weight={isActive ? "fill" : "light"}
                                         color={
                                             isActive
                                                 ? color.pinkText
@@ -346,7 +349,7 @@ export function MobileNav() {
                                         style={{
                                             display: "block",
                                             transition:
-                                                "stroke 0.2s ease",
+                                                "fill 0.2s ease",
                                         }}
                                     />
                                 </motion.div>

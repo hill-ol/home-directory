@@ -1,10 +1,19 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
-import TextIcon from "@/components/ui/TextIcon";
+import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 
+import TextIcon from "@/components/ui/TextIcon";
+import {
+    CaseSection,
+    Contributions,
+    ProblemSolution,
+    ShotStrip,
+    StackGroups,
+    Walkthrough,
+} from "@/components/project/CaseStudy";
 import ProjectHeader from "@/components/project/ProjectHeader";
 import ProjectLinks from "@/components/project/ProjectLinks";
 import ProjectMetaRow from "@/components/project/ProjectMetaRow";
@@ -29,12 +38,28 @@ const enter = (step: number) => ({
     ease: "easeOut" as const,
 });
 
+function Reveal({ children }: { children: ReactNode }) {
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+        >
+            {children}
+        </motion.div>
+    );
+}
+
 export default function ProjectContent({
-    project,
-}: {
+                                           project,
+                                       }: {
     project: Project;
 }) {
     const router = useRouter();
+    const shots = project.gallery ?? [];
+    const hero = shots.filter((shot) => !shot.title);
+    const steps = shots.filter((shot) => shot.title);
 
     return (
         <main
@@ -99,27 +124,56 @@ export default function ProjectContent({
                     {project.tagline}
                 </motion.p>
 
-                <motion.div
-                    {...fadeUp}
-                    transition={enter(2)}
-                >
+                {hero.length > 0 && (
+                    <motion.div {...fadeUp} transition={enter(2)}>
+                        <ShotStrip shots={hero} />
+                    </motion.div>
+                )}
+
+                <motion.div {...fadeUp} transition={enter(3)}>
                     <ProjectMetaRow project={project} variant="page" />
                 </motion.div>
 
-                <motion.p
-                    {...fadeUp}
-                    transition={enter(3)}
-                    style={projectDescriptionStyle("page")}
-                >
-                    {project.description}
-                </motion.p>
+                <Reveal>
+                    {project.problem && project.solution ? (
+                        <ProblemSolution
+                            problem={project.problem}
+                            solution={project.solution}
+                        />
+                    ) : (
+                        <p style={projectDescriptionStyle("page")}>
+                            {project.description}
+                        </p>
+                    )}
+                </Reveal>
 
-                <motion.div
-                    {...fadeUp}
-                    transition={enter(4)}
-                >
-                    <ProjectLinks project={project} />
-                </motion.div>
+                {project.contributions && project.contributions.length > 0 && (
+                    <Reveal>
+                        <CaseSection title="What I built">
+                            <Contributions items={project.contributions} />
+                        </CaseSection>
+                    </Reveal>
+                )}
+
+                {steps.length > 0 && (
+                    <Reveal>
+                        <CaseSection title="How it works">
+                            <Walkthrough steps={steps} />
+                        </CaseSection>
+                    </Reveal>
+                )}
+
+                {project.stackGroups && project.stackGroups.length > 0 && (
+                    <Reveal>
+                        <CaseSection title="Stack">
+                            <StackGroups groups={project.stackGroups} />
+                        </CaseSection>
+                    </Reveal>
+                )}
+
+                <Reveal>
+                    <ProjectLinks project={project} variant="page" />
+                </Reveal>
             </div>
         </main>
     );

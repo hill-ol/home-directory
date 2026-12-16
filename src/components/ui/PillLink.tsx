@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import TextIcon from "@/components/ui/TextIcon";
 import { accentPill } from "@/lib/hover";
 import { color, font, hairline, line } from "@/lib/theme";

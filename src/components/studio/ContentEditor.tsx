@@ -99,7 +99,7 @@ export default function ContentEditor({
             />
 
             <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                <Button type="button" onClick={onSave} disabled={!dirty || pending}>
+                <Button type="button" onClick={onSave} disabled={pending}>
                     {pending ? "Saving…" : "Save"}
                 </Button>
 

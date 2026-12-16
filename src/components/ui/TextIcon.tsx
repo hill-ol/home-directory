@@ -1,18 +1,18 @@
-import type { LucideIcon } from "lucide-react";
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 
-// A Lucide icon sized and aligned to the text around it, such as the arrow on a link.
+// A Phosphor icon sized and aligned to the text around it, such as the arrow on a link.
 export default function TextIcon({
     icon: Icon,
     side,
 }: {
-    icon: LucideIcon;
+    icon: PhosphorIcon;
     side?: "before" | "after";
 }) {
     return (
         <Icon
             aria-hidden="true"
             size="1em"
-            strokeWidth={1.5}
+            weight="light"
             style={{
                 // Tailwind's preflight makes every svg a block, which drops the icon onto its own line.
                 display: "inline-block",

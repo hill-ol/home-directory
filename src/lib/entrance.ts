@@ -3,10 +3,10 @@ import type { Position } from "@/lib/desktop-layout";
 // Seconds. The hero goes first, and the icons wait for it to settle.
 export const ENTER = {
     name: 0,
-    intro: 0.15,
-    icons: 0.45,
-    stack: 0.6,
-    orgs: 0.75,
+    intro: 0.55,
+    icons: 0.65,
+    stack: 0.7,
+    orgs: 0.85,
 } as const;
 
 const RIPPLE = 1.5;

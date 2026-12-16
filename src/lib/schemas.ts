@@ -25,7 +25,25 @@ const percent = z
  */
 const optionalUrl = z.union([z.literal(""), z.url("must be a valid URL")]);
 
-export const projectSchema = z.object({
+/*
+ * A screenshot is either a file under public/ or an object in the project-media
+ * bucket, the only remote host next.config.ts lets next/image load. The size is
+ * required so the page reserves the space and can tell a phone screen from a
+ * browser window.
+ */
+const shotSchema = z.strictObject({
+    src: z.union([
+        z.string().regex(/^\/[^/]/, "must be a path under public/, such as /projects/toggo/1.png"),
+        z.url({ protocol: /^https$/, hostname: /\.storage\.[a-z0-9.-]+\.neon\.tech$/ }),
+    ]),
+    alt: nonEmpty,
+    width: z.int().positive(),
+    height: z.int().positive(),
+    title: nonEmpty.optional(),
+    caption: nonEmpty.optional(),
+});
+
+export const projectSchema = z.strictObject({
     slug: z
         .string()
         .regex(
@@ -42,6 +60,22 @@ export const projectSchema = z.object({
     period: nonEmpty,
     role: nonEmpty,
     home: z.object({ top: percent, left: percent }).optional(),
+    problem: nonEmpty.optional(),
+    solution: nonEmpty.optional(),
+    client: z.strictObject({ name: nonEmpty, href: z.url().optional() }).optional(),
+    team: nonEmpty.optional(),
+    contributions: z
+        .array(z.strictObject({ title: nonEmpty, body: nonEmpty, tags: z.array(nonEmpty) }))
+        .optional(),
+    gallery: z.array(shotSchema).optional(),
+    stackGroups: z
+        .array(
+            z.strictObject({
+                group: nonEmpty,
+                items: z.array(z.strictObject({ name: nonEmpty, why: nonEmpty })).min(1),
+            }),
+        )
+        .optional(),
 });
 
 /*

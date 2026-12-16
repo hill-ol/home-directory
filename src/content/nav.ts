@@ -1,10 +1,11 @@
-import { BookOpen, Briefcase, FlaskConical, House, PenLine, type LucideIcon } from "lucide-react";
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { BookOpen, Briefcase, Flask, House, PencilLine } from "@phosphor-icons/react/ssr";
 
 export interface NavLink {
     href: string;
     label: string;
-    /** Lucide icon for the nav bars. */
-    icon: LucideIcon;
+    /** Phosphor icon for the nav bars. */
+    icon: PhosphorIcon;
     /** Present on the entries the desktop menu bar lists. */
     desktop?: true;
 }
@@ -29,13 +30,13 @@ export const navLinks: NavLink[] = [
     {
         href: "/readme",
         label: "readme",
-        icon: PenLine,
+        icon: PencilLine,
         desktop: true,
     },
     {
         href: "/research",
         label: "research",
-        icon: FlaskConical,
+        icon: Flask,
         desktop: true,
     },
     {

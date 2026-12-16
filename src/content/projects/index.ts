@@ -10,7 +10,27 @@ export type Project = {
     period: string;
     role: string;
     home?: { top: string; left: string };
+    problem?: string;
+    solution?: string;
+    client?: { name: string; href?: string };
+    team?: string;
+    contributions?: Contribution[];
+    gallery?: Shot[];
+    stackGroups?: StackGroup[];
 };
+
+export type Contribution = { title: string; body: string; tags: string[] };
+
+export type Shot = {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    title?: string;
+    caption?: string;
+};
+
+export type StackGroup = { group: string; items: { name: string; why: string }[] };
 
 export const projects: Project[] = [
     {
@@ -40,6 +60,11 @@ export const projects: Project[] = [
         period: "Spring 2026",
         role: "Software Engineer - Generate",
         home: { top: "78%", left: "43%" },
+        gallery: [
+            { src: "/projects/toggo/toggo1.webp", width: 444, height: 926, alt: "Adding a pitch for Tokyo, with the option to record an audio pitch" },
+            { src: "/projects/toggo/toggo2.webp", width: 443, height: 926, alt: "The Japan Trip 2026 page, showing a new poll and a new pitch" },
+            { src: "/projects/toggo/toggo3.webp", width: 446, height: 932, alt: "Sharing an Instagram reel to Toggo from the share sheet" },
+        ],
     },
     {
         slug: "coopscout",

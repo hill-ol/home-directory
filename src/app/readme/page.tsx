@@ -2,9 +2,11 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/ssr";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import PassportStamps from "@/components/PassportStamps";
+import TextIcon from "@/components/ui/TextIcon";
 import { useContent } from "@/components/ContentProvider";
 import { accentText, hoverSwapChild } from "@/lib/hover";
 import { color, font, hairline, line, text } from "@/lib/theme";
@@ -138,7 +140,7 @@ export default function ReadmePage() {
                                 ))}
                                 <Link href="/coursework" style={{ display: "inline-block", alignSelf: "flex-start", padding: "13px 0", margin: "-9px 0 -13px", fontFamily: font.body, fontSize: "14px", color: color.inkSecondary, textDecoration: "none", transition: "color 0.2s ease" }}
                                       {...accentText}
-                                >view coursework</Link>
+                                >view coursework<TextIcon icon={ArrowRight} side="after" /></Link>
                             </div>
 
                             {/* Passport stamps — desktop only */}

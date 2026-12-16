@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { X } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useRef } from "react";
 import IconButton from "@/components/ui/IconButton";

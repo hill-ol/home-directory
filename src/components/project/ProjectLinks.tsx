@@ -3,7 +3,26 @@
 import PillLink from "@/components/ui/PillLink";
 import type { Project } from "@/content/projects";
 
-export default function ProjectLinks({ project }: { project: Project }) {
+import type { ProjectVariant } from "./variants";
+
+function hasCaseStudy(project: Project) {
+    return Boolean(
+        (project.problem && project.solution) ||
+        project.contributions?.length ||
+        project.gallery?.length ||
+        project.stackGroups?.length,
+    );
+}
+
+export default function ProjectLinks({
+                                         project,
+                                         variant,
+                                     }: {
+    project: Project;
+    variant: ProjectVariant;
+}) {
+    const caseStudy = variant === "overlay" && hasCaseStudy(project);
+
     return (
         <div
             style={{
@@ -12,6 +31,12 @@ export default function ProjectLinks({ project }: { project: Project }) {
                 gap: "12px",
             }}
         >
+            {caseStudy && (
+                <PillLink href={`/projects/${project.slug}`}>
+                    Read the case study
+                </PillLink>
+            )}
+
             {project.github && (
                 <PillLink href={project.github} external>GitHub</PillLink>
             )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { X, ZoomIn } from "lucide-react";
+import { MagnifyingGlassPlus, X } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import {
@@ -160,7 +160,7 @@ export default function PosterImage({
                             "opacity 0.15s ease, transform 0.15s ease",
                     }}
                 >
-                    <ZoomIn aria-hidden="true" size={11} color={color.inkMuted} strokeWidth={2} />
+                    <MagnifyingGlassPlus aria-hidden="true" size={11} color={color.inkMuted} weight="regular" />
 
                     <span
                         style={{
