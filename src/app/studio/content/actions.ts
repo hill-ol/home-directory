@@ -2,7 +2,7 @@
 
 import { getContentForWrite } from "@/lib/content";
 import { setContent } from "@/lib/content-write";
-import { describeSaveError } from "@/lib/save-result";
+import { describeSaveError, saveIssues, type SaveIssue } from "@/lib/save-result";
 import { isWritableKey } from "@/lib/schemas";
 
 /*
@@ -24,7 +24,7 @@ import { isWritableKey } from "@/lib/schemas";
  */
 export type ContentSaveResult =
     | { ok: true; base: string }
-    | { ok: false; error: string };
+    | { ok: false; error: string; issues?: SaveIssue[] };
 
 export async function saveContent(
     key: string,
@@ -58,6 +58,6 @@ export async function saveContent(
         await setContent(key, data);
         return { ok: true, base: JSON.stringify(await getContentForWrite(key)) };
     } catch (error) {
-        return { ok: false, error: describeSaveError(error) };
+        return { ok: false, error: describeSaveError(error), issues: saveIssues(error) };
     }
 }

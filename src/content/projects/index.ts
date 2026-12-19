@@ -51,7 +51,7 @@ export const projects: Project[] = [
         slug: "toggo",
         filename: "toggo.ts",
         title: "Toggo",
-        tagline: "A mobile trip planning app built for real users through Generate.",
+        tagline: "ready, set, toggo",
         description:
             "Toggo is a mobile trip planning application developed as part of Northeastern's Generate product studio: a semester-long client project cycle where student engineering teams build real software for real product owners. The app helps users plan, organize, and share trips with a clean, intuitive interface. The stack pairs TypeScript on the frontend with Go on the backend, with Supabase handling the database and authentication. Working within Generate meant shipping on a fixed timeline with weekly stakeholder check-ins, the closest thing to a real product team experience available at Northeastern.",
         stack: ["TypeScript", "Go", "Supabase", "React Native"],
@@ -61,9 +61,9 @@ export const projects: Project[] = [
         role: "Software Engineer - Generate",
         home: { top: "78%", left: "43%" },
         gallery: [
-            { src: "/projects/toggo/toggo1.webp", width: 444, height: 926, alt: "Adding a pitch for Tokyo, with the option to record an audio pitch" },
-            { src: "/projects/toggo/toggo2.webp", width: 443, height: 926, alt: "The Japan Trip 2026 page, showing a new poll and a new pitch" },
-            { src: "/projects/toggo/toggo3.webp", width: 446, height: 932, alt: "Sharing an Instagram reel to Toggo from the share sheet" },
+            { src: "/projects/toggo/toggo1.webp", width: 414, height: 919, alt: "Adding a pitch for Tokyo, with the option to record an audio pitch" },
+            { src: "/projects/toggo/toggo2.webp", width: 414, height: 919, alt: "The Japan Trip 2026 page, showing a new poll and a new pitch" },
+            { src: "/projects/toggo/toggo3.webp", width: 418, height: 927, alt: "Sharing an Instagram reel to Toggo from the share sheet" },
         ],
     },
     {

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth/server";
 import { getContentForWrite } from "@/lib/content";
-import { WRITABLE_KEYS, isWritableKey } from "@/lib/schemas";
+import { WRITABLE_KEYS, formSchemaFor, isWritableKey } from "@/lib/schemas";
 import ContentEditor from "@/components/studio/ContentEditor";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
@@ -40,6 +40,7 @@ export default async function StudioContentPage({
                 keys={WRITABLE_KEYS}
                 initial={JSON.stringify(data, null, 2)}
                 base={JSON.stringify(data)}
+                schema={formSchemaFor(key)}
             />
         </Page>
     );

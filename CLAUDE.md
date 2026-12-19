@@ -396,6 +396,13 @@ a save replaces the whole row. Use it instead of SQL: a SQL edit skips the
 schema and the cache refresh. Saving a row unchanged republishes it, which is
 the way to surface a change made outside the editor.
 
+It opens as a form, with the raw JSON a toggle away. `SchemaForm` draws any key
+from `formSchemaFor(key)`, the Zod schema turned into JSON Schema on the server,
+so a new field needs no form code. The JSON text stays the only state, so both
+views share one dirty check and one save. The form reads three `.meta()` keys:
+`title`, `multiline`, and `hidden`, which keeps positions owned by
+`/studio/desktop` out of the form without dropping them.
+
 `assertReferencesHold()` covers what a schema cannot see, because it spans two
 rows. A research entry that names a project resolves against it at render
 time, so the link is checked from both sides: a projects write may not remove

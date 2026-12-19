@@ -1,17 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { saveContent } from "@/app/studio/content/actions";
 import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
+import SchemaForm from "@/components/studio/SchemaForm";
 import StatusText from "@/components/ui/StatusText";
 import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
+import type { JsonSchema } from "@/lib/form-schema";
 import { accentText } from "@/lib/hover";
+import type { SaveIssue } from "@/lib/save-result";
 import { color, font } from "@/lib/theme";
 
 /**
- * The JSON editor at `/studio/content`, one row at a time.
+ * The content editor at `/studio/content`, one row at a time.
+ *
+ * The JSON text is the only state. The form reads it parsed and writes it
+ * back formatted, so both views, the dirty check and the save all agree.
  *
  * Remounted per key by the page, so switching keys starts clean. Switching
  * with unsaved edits asks first: a client-side navigation does not fire
@@ -22,8 +28,10 @@ export default function ContentEditor({
     keys,
     initial,
     base: openedWith,
+    schema,
 }: {
     contentKey: string;
+    schema: JsonSchema;
     keys: readonly string[];
     initial: string;
     base: string;
@@ -33,13 +41,23 @@ export default function ContentEditor({
     const [base, setBase] = useState(openedWith);
     const [error, setError] = useState<string | null>(null);
     const [justSaved, setJustSaved] = useState(false);
+    const [issues, setIssues] = useState<SaveIssue[]>([]);
+    const [mode, setMode] = useState<"form" | "json">("form");
     const [pending, startTransition] = useTransition();
 
     const dirty = value !== saved;
+    const parsed = useMemo(() => {
+        try {
+            return { ok: true as const, data: JSON.parse(value) as unknown };
+        } catch {
+            return { ok: false as const };
+        }
+    }, [value]);
     useUnsavedWarning(dirty);
 
     function onSave() {
         setError(null);
+        setIssues([]);
         setJustSaved(false);
 
         startTransition(async () => {
@@ -53,6 +71,7 @@ export default function ContentEditor({
             }
 
             setError(result.error);
+            setIssues(result.issues ?? []);
         });
     }
 
@@ -88,15 +107,40 @@ export default function ContentEditor({
                 })}
             </nav>
 
-            <Field
-                idPrefix="content"
-                name={contentKey}
-                label={`${contentKey} (JSON)`}
-                multiline
-                rows={28}
-                value={value}
-                onChange={setValue}
-            />
+            <div role="group" aria-label="Editor view" style={{ display: "flex", gap: "8px" }}>
+                {(["form", "json"] as const).map((view) => (
+                    <Button
+                        key={view}
+                        type="button"
+                        variant={mode === view ? "primary" : "quiet"}
+                        aria-pressed={mode === view}
+                        disabled={view === "form" && !parsed.ok}
+                        onClick={() => setMode(view)}
+                    >
+                        {view === "form" ? "Form" : "JSON"}
+                    </Button>
+                ))}
+            </div>
+
+            {mode === "form" && parsed.ok ? (
+                <SchemaForm
+                    schema={schema}
+                    value={parsed.data}
+                    onChange={(next) => setValue(JSON.stringify(next, null, 2))}
+                    issues={issues}
+                    label={contentKey.charAt(0).toUpperCase() + contentKey.slice(1)}
+                />
+            ) : (
+                <Field
+                    idPrefix="content"
+                    name={contentKey}
+                    label={`${contentKey} (JSON)`}
+                    multiline
+                    rows={28}
+                    value={value}
+                    onChange={setValue}
+                />
+            )}
 
             <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                 <Button type="button" onClick={onSave} disabled={pending}>
@@ -107,7 +151,7 @@ export default function ContentEditor({
                     type="button"
                     variant="quiet"
                     disabled={!dirty || pending}
-                    onClick={() => { setValue(saved); setError(null); setJustSaved(false); }}
+                    onClick={() => { setValue(saved); setError(null); setIssues([]); setJustSaved(false); }}
                 >Revert</Button>
 
                 <StatusText tone={error ? "error" : "neutral"}>

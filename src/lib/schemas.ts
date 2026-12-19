@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { ContentKey, ContentMap } from "@/lib/content";
 import {STAMP_LAYOUT} from "@/components/stamps/layout";
+import type { JsonSchema } from "@/lib/form-schema";
 
 /*
  * What stops a bad shape reaching the database.
@@ -12,6 +13,14 @@ import {STAMP_LAYOUT} from "@/components/stamps/layout";
  */
 
 const nonEmpty = z.string().trim().min(1, "cannot be empty");
+
+/*
+ * `.meta()` keys are read by the studio form, never by validation: `multiline`
+ * gives a field a text box, `hidden` leaves it out of the form (its value is
+ * kept), and `title` names a field or a list's items.
+ */
+const longText = nonEmpty.meta({ multiline: true });
+const technologies = z.array(nonEmpty.meta({ title: "Technology" }));
 
 /* Desktop canvas coordinates are CSS percentages, as in "47%". */
 const percent = z
@@ -41,7 +50,7 @@ const shotSchema = z.strictObject({
     height: z.int().positive(),
     title: nonEmpty.optional(),
     caption: nonEmpty.optional(),
-});
+}).meta({ title: "Screenshot" });
 
 export const projectSchema = z.strictObject({
     slug: z
@@ -53,26 +62,29 @@ export const projectSchema = z.strictObject({
     filename: nonEmpty,
     title: nonEmpty,
     tagline: nonEmpty,
-    description: nonEmpty,
-    stack: z.array(nonEmpty),
+    description: longText,
+    stack: technologies,
     github: optionalUrl.optional(),
     live: optionalUrl.optional(),
     period: nonEmpty,
     role: nonEmpty,
-    home: z.object({ top: percent, left: percent }).optional(),
-    problem: nonEmpty.optional(),
-    solution: nonEmpty.optional(),
+    home: z.object({ top: percent, left: percent }).optional().meta({ hidden: true }),
+    problem: longText.optional(),
+    solution: longText.optional(),
     client: z.strictObject({ name: nonEmpty, href: z.url().optional() }).optional(),
     team: nonEmpty.optional(),
     contributions: z
-        .array(z.strictObject({ title: nonEmpty, body: nonEmpty, tags: z.array(nonEmpty) }))
+        .array(z.strictObject({ title: nonEmpty, body: longText, tags: z.array(nonEmpty.meta({ title: "Tag" })) }))
         .optional(),
     gallery: z.array(shotSchema).optional(),
     stackGroups: z
         .array(
             z.strictObject({
                 group: nonEmpty,
-                items: z.array(z.strictObject({ name: nonEmpty, why: nonEmpty })).min(1),
+                items: z
+                    .array(z.strictObject({ name: nonEmpty, why: nonEmpty }).meta({ title: "Tool" }))
+                    .min(1)
+                    .meta({ title: "Tools" }),
             }),
         )
         .optional(),
@@ -101,7 +113,7 @@ export const projectsSchema = z
         });
     });
 
-const desktop = z.object({ top: percent, left: percent });
+const desktop = z.object({ top: percent, left: percent }).meta({ hidden: true });
 
 // Positions for these three are edited at /studio/desktop.
 export const stackSchema = z.array(
@@ -141,7 +153,7 @@ const stampPhotoSchema = z.strictObject({
     width: z.number().int().positive(),
     height: z.number().int().positive(),
     caption: nonEmpty.optional(),
-});
+}).meta({ title: "Photo" });
 
 const stampSchema = z.strictObject({
     city: nonEmpty,
@@ -151,7 +163,7 @@ const stampSchema = z.strictObject({
     color: hex,
     darkColor: hex,
     photos: z.array(stampPhotoSchema).min(1).optional(),
-    note: nonEmpty.optional(),
+    note: longText.optional(),
     link: z.strictObject({ label: nonEmpty, href: z.url("must be a valid URL") }).optional(),
 });
 
@@ -213,7 +225,7 @@ const neofetchRowSchema = z.discriminatedUnion("kind", [
 ]);
 
 export const readmeSchema = z.strictObject({
-    bioParagraphs: z.array(nonEmpty).min(1),
+    bioParagraphs: z.array(longText.meta({ title: "Paragraph" })).min(1),
     currently: z.array(z.strictObject({ field: nonEmpty, value: nonEmpty })),
     neofetch: z.array(neofetchRowSchema),
     lastModified: nonEmpty,
@@ -270,15 +282,15 @@ const presentation = {
 const linkedEntry = z.strictObject({
     ...presentation,
     project: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a project slug"),
-});
+}).meta({ title: "Linked to a project" });
 
 const standaloneEntry = z.strictObject({
     ...presentation,
     title: nonEmpty,
     tagline: nonEmpty,
-    abstract: nonEmpty,
-    stack: z.array(nonEmpty),
-});
+    abstract: longText,
+    stack: technologies,
+}).meta({ title: "Own write-up" });
 
 export const researchSchema = z.array(z.union([linkedEntry, standaloneEntry])).min(1);
 
@@ -313,6 +325,16 @@ export function validateContent<K extends ContentKey>(
     }
 
     return schema.parse(data) as ContentMap[K];
+}
+
+/*
+ * The schema as plain JSON Schema, which is what the studio form draws from.
+ * Generated here on the server so the Zod schemas never reach the browser.
+ */
+export function formSchemaFor(key: ContentKey): JsonSchema {
+    const schema = schemas[key];
+    if (!schema) throw new Error(`No schema for content key "${key}".`);
+    return z.toJSONSchema(schema, { io: "input" }) as JsonSchema;
 }
 
 /* Every key that can be written, in the order the content editor lists them. */

@@ -25,9 +25,6 @@ const shotStyle: CSSProperties = {
     display: "block",
     width: "100%",
     height: "auto",
-    borderRadius: "8px",
-    border: hairline(line.card),
-    backgroundColor: color.surfaceSunken,
 };
 
 export function CaseSection({
