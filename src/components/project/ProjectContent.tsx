@@ -17,29 +17,17 @@ import ProjectMetaRow from "@/components/project/ProjectMetaRow";
 import { PAGE_WIDTH, proseStyle } from "@/components/project/variants";
 import BackLink from "@/components/ui/BackLink";
 import Page from "@/components/ui/Page";
+import Reveal from "@/components/ui/Reveal";
 import { caseStudy } from "@/lib/content/projects";
 import type { Project } from "@/lib/content/schemas";
 
 const hidden = { opacity: 0, y: 12 };
 const shown = { opacity: 1, y: 0 };
-const timing = (step = 0) => ({ delay: step * 0.06, duration: 0.35, ease: "easeOut" as const });
+const timing = (step: number) => ({ delay: step * 0.06, duration: 0.35, ease: "easeOut" as const });
 
 function Enter({ step, children }: { step: number; children: ReactNode }) {
     return (
         <motion.div initial={hidden} animate={shown} transition={timing(step)}>
-            {children}
-        </motion.div>
-    );
-}
-
-function Reveal({ children }: { children: ReactNode }) {
-    return (
-        <motion.div
-            initial={hidden}
-            whileInView={shown}
-            viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-            transition={timing()}
-        >
             {children}
         </motion.div>
     );

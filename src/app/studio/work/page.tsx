@@ -26,7 +26,7 @@ export default async function StudioWorkPage() {
 
             <AddProjectForm />
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+            <div>
                 {projects.map((project) => (
                     <WorkRow key={project.slug} project={project} variant="edit">
                         <DescriptionEditor

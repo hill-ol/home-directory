@@ -15,7 +15,7 @@ import { useEscape } from "@/hooks/useEscape";
 import { useSave } from "@/hooks/useSave";
 import { useContent } from "@/components/providers/ContentProvider";
 import type { Position } from "@/lib/content/schemas";
-import { saveDesktopLayout } from "@/app/studio/work/actions";
+import { saveDesktopLayout } from "@/app/studio/desktop/actions";
 import {
     REFERENCE,
     boxesExcept,
