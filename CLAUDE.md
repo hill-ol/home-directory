@@ -87,7 +87,7 @@ Declared in `neon.ts`, applied with `neon deploy` (which also pulls env into `.e
 - **Driver:** `@neondatabase/serverless` over HTTP (`src/lib/db.ts`), because the OG route runs on the edge where `pg` cannot.
 - **DDL:** `db/apply.mjs` must use `DATABASE_URL_UNPOOLED`. PgBouncer breaks DDL in ways that never mention pooling.
 - **Auth:** Managed Better Auth. `requireSession()` is the entire authorization boundary (no RLS) and is called in exactly one place, `setContent()`. It checks `AUTH_OWNER_USER_ID`, and an unset value denies everyone. Set `Disable Sign Up` on every branch by hand. `src/proxy.ts` gates `/studio` by matcher: do not invert it to an allowlist. `src/app/api/auth/[...path]/route.ts` forwards only `get-session`, `sign-in/email` and `sign-out`.
-- **Object Storage:** two `public_read` buckets (`project-media`, `org-logo`) via `src/lib/storage.ts`. Upload each version to a new key rather than overwriting.
+- **Object Storage:** two `public_read` buckets (`project-media`, `org-logo`) are declared in `neon.ts`, and `next.config.ts` and the shot schema accept their URLs. No code uploads to them yet. Upload each version to a new key rather than overwriting.
 
 ## Writing conventions
 

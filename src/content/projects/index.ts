@@ -110,24 +110,10 @@ export const projects: Project[] = [
     },
 ];
 
-export function getProject(slug: string): Project | undefined {
-    return projects.find((p) => p.slug === slug);
-}
-
 export type PlacedProject = Project & {
     home: NonNullable<Project["home"]>;
 };
 
-export const desktopProjects:
-    PlacedProject[] = projects.filter(
-    (project): project is PlacedProject =>
-        project.home !== undefined,
-);
-/*
- * Parameterised versions of the two helpers above, for callers that hold a
- * projects array from the database rather than the seeded one. The originals
- * stay because research.ts validates the seed against them at import time.
- */
 export function findProject(
     list: Project[],
     slug: string,
