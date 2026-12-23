@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { type SemesterTabsProps, TINT, tabProps } from "@/components/coursework/semester";
 import { hoverSwap } from "@/lib/hover";
-import { alpha, color, hairline, line, radius, size, text } from "@/lib/theme";
+import { alpha, color, hairline, line, radius, size, text, transition } from "@/lib/theme";
 
 const TAB_WIDTH = 32;
 const TAB_HEIGHT = 100;
@@ -16,7 +16,7 @@ const verticalLabel: CSSProperties = {
     textOrientation: "mixed",
     transform: "rotate(180deg)",
     whiteSpace: "nowrap",
-    transition: "opacity 0.4s ease",
+    transition: transition("opacity", "fade"),
 };
 
 export default function BinderTabs(props: SemesterTabsProps) {
@@ -61,7 +61,7 @@ export default function BinderTabs(props: SemesterTabsProps) {
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
-                            transition: "background-color .2s ease, border-color .2s ease, box-shadow .2s ease",
+                            transition: transition(["background-color", "border-color", "box-shadow"]),
                             boxShadow: isActive
                                 ? `2px 0 10px ${alpha(sem.color, TINT.margin)}`
                                 : "1px 0 4px rgba(28,25,23,.06)",

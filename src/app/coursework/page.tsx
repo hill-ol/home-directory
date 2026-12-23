@@ -12,7 +12,7 @@ import BackLink from "@/components/ui/BackLink";
 import FadeIn from "@/components/ui/FadeIn";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
-import { courseworkSubtitle } from "@/lib/bio-text";
+import { courseworkSubtitle } from "@/lib/content/bio-text";
 
 export default function CourseworkPage() {
     const { bio, coursework: semesters } = useContent();

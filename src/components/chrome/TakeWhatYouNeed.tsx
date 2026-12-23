@@ -8,7 +8,7 @@ import { FOLDER_FILL } from "@/components/glyphs/FolderGlyph";
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/providers/ContentProvider";
 import { useEscape } from "@/hooks/useEscape";
-import { color, font, hairline, layer, line, radius, surface, text } from "@/lib/theme";
+import { color, font, hairline, layer, line, radius, surface, text, transition } from "@/lib/theme";
 import { ICON_SIZE } from "@/lib/desktop-layout";
 
 const rotations = [-14, -5, 5, 15];
@@ -47,7 +47,7 @@ export default function TakeWhatYouNeed() {
                     backgroundColor: open ? surface.scrim : surface.scrimClear,
                     zIndex: layer.scrim,
                     pointerEvents: open ? "auto" : "none",
-                    transition: "backdrop-filter 0.5s ease, background-color 0.5s ease",
+                    transition: transition(["backdrop-filter", "background-color"], "fade"),
                 }}
             />
 
@@ -67,7 +67,7 @@ export default function TakeWhatYouNeed() {
                     height: "300px",
                     opacity: open ? 1 : 0,
                     pointerEvents: open ? "auto" : "none",
-                    transition: "opacity 0.45s ease, transform 0.45s ease",
+                    transition: transition(["opacity", "transform"], "fade"),
                 }}
             >
                 <svg
@@ -113,7 +113,7 @@ export default function TakeWhatYouNeed() {
                                     transform: isHov
                                         ? `rotate(${rotations[i]}deg) translateY(-22px)`
                                         : `rotate(${rotations[i]}deg) translateY(0px)`,
-                                    transition: "transform 0.25s ease",
+                                    transition: transition("transform", "settle"),
                                     transformOrigin: "bottom center",
                                 }}
                             >
@@ -194,7 +194,7 @@ export default function TakeWhatYouNeed() {
                     padding: "8px 16px",
                     cursor: "pointer",
                     ...text.label,
-                    transition: "transform 0.2s ease",
+                    transition: transition("transform"),
                     transform: open ? "scale(0.97)" : "scale(1)",
                 }}
             >

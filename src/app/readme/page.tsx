@@ -9,8 +9,8 @@ import PassportStamps from "@/components/stamps/PassportStamps";
 import TextIcon from "@/components/ui/TextIcon";
 import { useContent } from "@/components/providers/ContentProvider";
 import { accentText, hoverSwapChild } from "@/lib/hover";
-import { color, hairline, line, media, radius, text } from "@/lib/theme";
-import { readmeHeading, uptime } from "@/lib/bio-text";
+import { color, hairline, line, media, radius, text, transition } from "@/lib/theme";
+import { readmeHeading, uptime } from "@/lib/content/bio-text";
 import FadeIn from "@/components/ui/FadeIn";
 
 
@@ -133,7 +133,7 @@ export default function ReadmePage() {
                                         {paragraph}
                                     </p>
                                 ))}
-                                <Link href="/coursework" style={{ display: "inline-block", alignSelf: "flex-start", padding: "13px 0", margin: "-9px 0 -13px", ...text.meta, color: color.inkSecondary, textDecoration: "none", transition: "color 0.2s ease" }}
+                                <Link href="/coursework" style={{ display: "inline-block", alignSelf: "flex-start", padding: "13px 0", margin: "-9px 0 -13px", ...text.meta, color: color.inkSecondary, textDecoration: "none", transition: transition("color") }}
                                       {...accentText}
                                 >view coursework<TextIcon icon={ArrowRight} side="after" /></Link>
                             </div>
@@ -227,7 +227,7 @@ export default function ReadmePage() {
                                    {...hoverSwapChild(".cv", { color: color.ink }, { color: color.pinkText })}
                                 >
                                     <span style={{ ...text.meta, color: color.inkSecondary, minWidth: "80px" }}>{label}</span>
-                                    <span className="cv" style={{ ...text.meta, color: color.pinkText, transition: "color 0.2s ease" }}>
+                                    <span className="cv" style={{ ...text.meta, color: color.pinkText, transition: transition("color") }}>
                                         {display}
                                     </span>
                                 </a>

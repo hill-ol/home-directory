@@ -12,11 +12,10 @@ import {
 import { type SiteContent, useContent } from "@/components/providers/ContentProvider";
 import { useEscape } from "@/hooks/useEscape";
 import { useRestoreFocus } from "@/hooks/useRestoreFocus";
-import { uptime } from "@/lib/bio-text";
-import { clamp } from "@/lib/clamp";
+import { uptime } from "@/lib/content/bio-text";
+import { clamp, wrap } from "@/lib/math";
 import { applyStyle } from "@/lib/hover";
-import { color, hairline, layer, line, media, radius, shadow, size, surface, text } from "@/lib/theme";
-import { wrap } from "@/lib/wrap";
+import { color, hairline, layer, line, media, radius, shadow, size, surface, text, transition } from "@/lib/theme";
 
 interface MenuItem {
     label: string;
@@ -99,7 +98,7 @@ function ActionRow({ label, onRun }: { label: string; onRun: () => void }) {
                 backgroundColor: "transparent",
                 border: "none",
                 cursor: "pointer",
-                transition: "background-color 0.1s ease",
+                transition: transition("background-color", "quick"),
             }}
         >
             {label}

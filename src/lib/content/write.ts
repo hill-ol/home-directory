@@ -2,7 +2,7 @@ import "server-only";
 import { updateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth/server";
-import { findIcon } from "@/lib/stack-icons";
+import { findIcon } from "@/lib/content/stack-icons";
 import { CONTENT_TAG, getContentForWrite } from "@/lib/content";
 import { validateContent, type ContentKey, type ContentMap } from "@/lib/content/schemas";
 

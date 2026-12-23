@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { color, text } from "@/lib/theme";
+import { color, text, transition } from "@/lib/theme";
 
 export default function HoverLabel({
     active = false,
@@ -22,7 +22,7 @@ export default function HoverLabel({
                 lineHeight: wrap ? 1.3 : undefined,
                 textAlign: wrap ? "center" : undefined,
                 whiteSpace: wrap ? undefined : "nowrap",
-                transition: "color 0.2s ease",
+                transition: transition("color"),
                 ...style,
             }}
         >

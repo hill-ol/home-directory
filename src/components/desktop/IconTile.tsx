@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { alpha, color, hairline, line, radius } from "@/lib/theme";
+import { alpha, color, hairline, line, radius, transition } from "@/lib/theme";
 import { ICON_SIZE } from "@/lib/desktop-layout";
 
 interface IconTileProps {
@@ -29,7 +29,7 @@ export default function IconTile({
                 border: hairline(tinted ? alpha(accent, 0.25) : line.tile),
                 borderRadius: radius.panel,
                 boxShadow: tinted ? `0 2px 12px ${alpha(accent, 0.19)}` : "none",
-                transition: "border-color 0.2s ease",
+                transition: transition("border-color"),
             }}
         >
             {children}

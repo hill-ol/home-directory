@@ -7,9 +7,8 @@ import { useContent } from "@/components/providers/ContentProvider";
 import Postcard, { type PostcardOrigin } from "@/components/stamps/Postcard";
 import StampFace from "@/components/stamps/StampFace";
 import { stampShadow } from "@/components/stamps/styles";
-import { buttonReset } from "@/lib/styles";
 import type { Stamp } from "@/lib/content/schemas";
-import { color, radius, size, text } from "@/lib/theme";
+import { buttonReset, color, radius, size, text, transition } from "@/lib/theme";
 import { placementOf } from "@/lib/stamp-layout";
 
 const SCATTER = { width: "320px", height: "440px" } as const;
@@ -118,7 +117,7 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                                 top: at.top,
                                 left: at.left,
                                 transform: isActive ? LIFT : `rotate(${at.rotation}deg)`,
-                                transition: "transform 0.25s ease, filter 0.25s ease",
+                                transition: transition(["transform", "filter"], "settle"),
                                 filter: isActive ? stampShadow.lifted : stampShadow.rest,
                                 zIndex: isActive ? 10 : 1,
                                 opacity: away === stamp.city ? 0 : 1,

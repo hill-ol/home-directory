@@ -25,9 +25,8 @@ import {
     placeMissing,
     type ItemKind,
 } from "@/lib/desktop-layout";
-import { color, hairline, line, radius, surface, text } from "@/lib/theme";
-import { buttonReset } from "@/lib/styles";
-import { clamp } from "@/lib/clamp";
+import { buttonReset, color, hairline, line, radius, surface, text } from "@/lib/theme";
+import { clamp } from "@/lib/math";
 
 type Positions = Record<string, Position>;
 

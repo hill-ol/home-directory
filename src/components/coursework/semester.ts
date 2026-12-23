@@ -2,7 +2,7 @@ import type { KeyboardEvent } from "react";
 
 import type { Semester } from "@/lib/content/schemas";
 import { color } from "@/lib/theme";
-import { wrap } from "@/lib/wrap";
+import { wrap } from "@/lib/math";
 
 export type CourseworkVariant = "mobile" | "desktop";
 

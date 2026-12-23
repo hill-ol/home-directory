@@ -8,7 +8,7 @@ import { color } from "@/lib/theme";
 import { getSiteContent } from "@/lib/content/site";
 import { ContentProvider } from "@/components/providers/ContentProvider";
 import "./globals.css";
-import { introWithClass, metaDescription } from "@/lib/bio-text";
+import { introWithClass, metaDescription } from "@/lib/content/bio-text";
 
 const heading = localFont({
     src: "../fonts/Gloock-Regular.woff2",

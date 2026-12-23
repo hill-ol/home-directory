@@ -7,6 +7,7 @@ import { useCanvasIcon } from "@/components/desktop/useCanvasIcon";
 import { type SiteContent, useContent } from "@/components/providers/ContentProvider";
 import type { Position } from "@/lib/content/schemas";
 import { ICON_HOVER, ICON_SIZE, ICON_Z } from "@/lib/desktop-layout";
+import { transition } from "@/lib/theme";
 
 function OrbitIcon({
     path,
@@ -26,7 +27,7 @@ function OrbitIcon({
             <div
                 style={{
                     transform: icon.hovered ? `scale(${ICON_HOVER.tile})` : "scale(1)",
-                    transition: ICON_HOVER.transition,
+                    transition: transition("transform"),
                 }}
             >
                 <IconTile active={icon.hovered}>

@@ -7,7 +7,7 @@ import HoverLabel from "@/components/desktop/HoverLabel";
 import { useCanvasIcon } from "@/components/desktop/useCanvasIcon";
 import type { Position } from "@/lib/content/schemas";
 import { ICON_HOVER, ICON_SIZE } from "@/lib/desktop-layout";
-import { buttonReset } from "@/lib/styles";
+import { buttonReset, transition } from "@/lib/theme";
 
 export type FolderVariant = "desktop" | "mobile";
 
@@ -57,7 +57,7 @@ export default function FolderIcon({
                     <FolderGlyph width={width} hovered={hovered} />
                 </motion.div>
             ) : (
-                <div style={{ transform: `scale(${hovered ? ICON_HOVER.icon : 1})`, transition: ICON_HOVER.transition }}>
+                <div style={{ transform: `scale(${hovered ? ICON_HOVER.icon : 1})`, transition: transition("transform") }}>
                     <FolderGlyph width={width} hovered={hovered} />
                 </div>
             )}

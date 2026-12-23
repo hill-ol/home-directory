@@ -3,7 +3,7 @@
 import Pill from "@/components/ui/Pill";
 import type { Project } from "@/lib/content/schemas";
 import { applyStyle } from "@/lib/hover";
-import { color, hairline, line, text } from "@/lib/theme";
+import { color, hairline, line, text, transition } from "@/lib/theme";
 
 function slide(x: number, filename: string, title: string) {
     const row = applyStyle<HTMLDivElement>({ transform: `translateX(${x}px)` });
@@ -20,8 +20,6 @@ const hover = {
     onMouseEnter: slide(10, color.ink, color.pinkText),
     onMouseLeave: slide(0, color.pinkText, color.ink),
 };
-
-const fade = "color 0.2s ease-out";
 
 export default function WorkRow({
     project,
@@ -42,18 +40,18 @@ export default function WorkRow({
                 alignItems: "start",
                 padding: "24px 0",
                 borderBottom: hairline(line.tile),
-                transition: "transform 0.2s ease-out",
+                transition: transition("transform"),
             }}
         >
             <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-                    <span data-part="filename" style={{ ...text.label, color: color.pinkText, transition: fade }}>
+                    <span data-part="filename" style={{ ...text.label, color: color.pinkText, transition: transition("color") }}>
                         {project.filename}
                     </span>
                     <span style={{ ...text.label, color: color.inkSecondary }}>{project.period}</span>
                 </div>
 
-                <h2 data-part="title" style={{ ...text.h2, color: color.ink, margin: 0, transition: fade }}>
+                <h2 data-part="title" style={{ ...text.h2, color: color.ink, margin: 0, transition: transition("color") }}>
                     {project.title}
                 </h2>
 

@@ -7,6 +7,7 @@ import IconTile from "@/components/desktop/IconTile";
 import { useCanvasIcon } from "@/components/desktop/useCanvasIcon";
 import type { Position } from "@/lib/content/schemas";
 import { ICON_HOVER } from "@/lib/desktop-layout";
+import { transition } from "@/lib/theme";
 
 export default function OrgTile({
     label,
@@ -34,7 +35,7 @@ export default function OrgTile({
                     margin: "-10px",
                     cursor: "default",
                     transform: hovered ? `scale(${ICON_HOVER.tile})` : "scale(1)",
-                    transition: ICON_HOVER.transition,
+                    transition: transition("transform"),
                 }),
                 gap: desktop ? "5px" : "4px",
             }}

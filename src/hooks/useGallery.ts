@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent } from "react";
-import { wrap } from "@/lib/wrap";
+import { wrap } from "@/lib/math";
 
 export type GalleryState = ReturnType<typeof useGallery>;
 

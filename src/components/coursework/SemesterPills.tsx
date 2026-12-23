@@ -1,7 +1,7 @@
 "use client";
 
 import { type SemesterTabsProps, tabProps } from "@/components/coursework/semester";
-import { color, font, hairline, line, radius, size, text } from "@/lib/theme";
+import { color, font, hairline, line, radius, size, text, transition } from "@/lib/theme";
 
 export default function SemesterPills(props: SemesterTabsProps) {
     return (
@@ -27,7 +27,7 @@ export default function SemesterPills(props: SemesterTabsProps) {
                             fontSize: size.label,
                             color: isActive ? color.ink : color.inkSecondary,
                             cursor: "pointer",
-                            transition: "background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease",
+                            transition: transition(["background-color", "border-color", "color"]),
                             whiteSpace: "nowrap",
                         }}
                     >

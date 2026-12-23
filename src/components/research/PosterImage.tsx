@@ -16,8 +16,7 @@ import IconButton from "@/components/ui/IconButton";
 import type { ResearchEntry } from "@/lib/content/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { color, hairline, layer, line, media, radius, surface, text } from "@/lib/theme";
-import { buttonReset } from "@/lib/styles";
+import { buttonReset, color, hairline, layer, line, media, radius, surface, text, transition } from "@/lib/theme";
 
 function ClosePosterButton({
     onClose,
@@ -155,7 +154,7 @@ export default function PosterImage({
                     transform: hovered
                         ? "scale(1.02)"
                         : "scale(1)",
-                    transition: "transform 0.3s ease",
+                    transition: transition("transform", "settle"),
                 }}
             >
                 <div
@@ -202,8 +201,7 @@ export default function PosterImage({
                         transform: hovered
                             ? "translateY(0)"
                             : "translateY(4px)",
-                        transition:
-                            "opacity 0.15s ease, transform 0.15s ease",
+                        transition: transition(["opacity", "transform"], "quick"),
                     }}
                 >
                     <MagnifyingGlassPlus aria-hidden="true" size={11} color={color.inkMuted} weight="regular" />

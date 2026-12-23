@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import TextIcon from "@/components/ui/TextIcon";
 import { accentPill } from "@/lib/hover";
-import { color, font, hairline, line, radius, size } from "@/lib/theme";
+import { color, font, hairline, line, radius, size, transition } from "@/lib/theme";
 
 const SIZES = {
     sm: { fontSize: size.label, padding: "6px 16px" },
@@ -35,7 +35,7 @@ export default function PillLink({
         textDecoration: "none",
         border: hairline(line.pill),
         borderRadius: radius.pill,
-        transition: "border-color 0.2s, color 0.2s",
+        transition: transition(["border-color", "color"]),
     };
 
     const content = back ? (

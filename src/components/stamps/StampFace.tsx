@@ -2,7 +2,7 @@ import Image from "next/image";
 import { memo } from "react";
 
 import type { Stamp } from "@/lib/content/schemas";
-import { alpha, color, font, line } from "@/lib/theme";
+import { alpha, color, font, line, transition } from "@/lib/theme";
 
 const W = 130;
 const H = 150;
@@ -141,7 +141,7 @@ function StampFace({
                         alt=""
                         fill
                         sizes={PHOTO_SIZES}
-                        style={{ objectFit: "cover", filter: active ? "none" : MUTED_PHOTO, transition: "filter 0.3s ease" }}
+                        style={{ objectFit: "cover", filter: active ? "none" : MUTED_PHOTO, transition: transition("filter", "settle") }}
                     />
                 </div>
             )}

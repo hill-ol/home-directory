@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 export const color = {
     cream: "#F2EDE4",
     card: "#FAF7F2",
@@ -115,7 +117,22 @@ export const radius = {
     round: "50%",
 } as const;
 
+export const speed = { quick: 0.15, hover: 0.2, settle: 0.3, fade: 0.45 } as const;
+
+export function transition(properties: string | string[], step: keyof typeof speed = "hover"): string {
+    return [properties].flat().map((property) => `${property} ${speed[step]}s ease`).join(", ");
+}
+
 export const media = {
     md: "(min-width: 768px)",
     belowMd: "(max-width: 767px)",
 };
+
+export const buttonReset = {
+    padding: 0,
+    border: "none",
+    background: "none",
+    cursor: "pointer",
+    font: "inherit",
+    textAlign: "left",
+} as const satisfies CSSProperties;

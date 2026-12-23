@@ -1,4 +1,4 @@
-import { color } from "@/lib/theme";
+import { color, transition } from "@/lib/theme";
 
 export default function StackGlyph({
     path,
@@ -18,7 +18,7 @@ export default function StackGlyph({
             width={size}
             height={size}
             fill={active ? hex : color.inkMuted}
-            style={{ transition: "fill 0.2s ease" }}
+            style={{ transition: transition("fill") }}
         >
             <path d={path} />
         </svg>

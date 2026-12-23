@@ -12,7 +12,7 @@ import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
 import type { JsonSchema } from "@/lib/form-schema";
 import { accentText } from "@/lib/hover";
 import type { SaveIssue } from "@/lib/content/save-result";
-import { color, text } from "@/lib/theme";
+import { color, text, transition } from "@/lib/theme";
 import { capitalize } from "@/lib/strings";
 
 export default function ContentEditor({
@@ -81,7 +81,7 @@ export default function ContentEditor({
                                 color: current ? color.pinkText : color.inkSecondary,
                                 textDecoration: current ? "underline" : "none",
                                 textUnderlineOffset: "4px",
-                                transition: "color 0.2s",
+                                transition: transition("color"),
                             }}
                             {...(current ? {} : accentText)}
                         >

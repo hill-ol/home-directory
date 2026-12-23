@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 import FolderGlyph from "@/components/glyphs/FolderGlyph";
 import { getContent } from "@/lib/content";
-import { introInline } from "@/lib/bio-text";
+import { introInline } from "@/lib/content/bio-text";
 import { color } from "@/lib/theme";
 
 export const runtime = "edge";

@@ -6,6 +6,7 @@ import { useCanvasIcon } from "@/components/desktop/useCanvasIcon";
 import { useContent } from "@/components/providers/ContentProvider";
 import { ICON_HOVER, ICON_SIZE, RESUME_DEFAULT } from "@/lib/desktop-layout";
 import type { Position } from "@/lib/content/schemas";
+import { transition } from "@/lib/theme";
 
 export default function ResumeIcon({
     variant = "desktop",
@@ -31,7 +32,7 @@ export default function ResumeIcon({
                 textDecoration: "none",
                 cursor: "pointer",
                 transform: desktop && icon.hovered ? `scale(${ICON_HOVER.icon})` : "scale(1)",
-                transition: ICON_HOVER.transition,
+                transition: transition("transform"),
             }}
         >
             <PdfGlyph width={ICON_SIZE.pdf.width} />

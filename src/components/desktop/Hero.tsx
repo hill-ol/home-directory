@@ -5,7 +5,7 @@ import { useEntrance } from "@/components/desktop/HomeEntrance";
 import { HERO_FONT_SIZE, ICON_Z } from "@/lib/desktop-layout";
 import { ENTER } from "@/lib/entrance";
 import { color, text } from "@/lib/theme";
-import { intro } from "@/lib/bio-text";
+import { intro } from "@/lib/content/bio-text";
 
 const variants = {
     desktop: { nameSize: HERO_FONT_SIZE, nameLineHeight: 1.05, gap: "12px", introWidth: "420px", zIndex: ICON_Z.hero, paddingTop: 0 },

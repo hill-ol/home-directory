@@ -4,17 +4,10 @@ import { BookOpen, Briefcase, Flask, House, PencilLine } from "@phosphor-icons/r
 export interface NavLink {
     href: string;
     label: string;
-    /** Phosphor icon for the nav bars. */
     icon: PhosphorIcon;
-    /** Present on the entries the desktop menu bar lists. */
     desktop?: true;
 }
 
-/*
- * One list for both bars. The desktop bar is the subset marked `desktop`:
- * home is already reachable from the wordmark at the left of that bar, and
- * coursework is reached from the readme page rather than the top level.
- */
 export const navLinks: NavLink[] = [
     {
         href: "/",

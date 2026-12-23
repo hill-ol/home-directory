@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { getAllContent } from "@/lib/content";
-import { resolveStackIcons } from "@/lib/stack-icons";
+import { resolveStackIcons } from "@/lib/content/stack-icons";
 import { resolveResearch } from "@/lib/content/research";
 
 export const getSiteContent = cache(async () => {

@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useContent } from "@/components/providers/ContentProvider";
-import { desktopNavLinks, homeLink, navLinks } from "@/content/nav";
+import { desktopNavLinks, homeLink, navLinks } from "@/lib/nav";
 import { accentText } from "@/lib/hover";
-import { color, hairline, layer, line, surface, text } from "@/lib/theme";
+import { color, hairline, layer, line, surface, text, transition } from "@/lib/theme";
 
 /**
  * Treat project-detail routes as part of the Work section.
@@ -112,7 +112,7 @@ export default function MenuBar() {
                             margin: "-15px",
                             color: color.inkSecondary,
                             textDecoration: "none",
-                            transition: "color 0.2s ease",
+                            transition: transition("color"),
                         }}
                         {...accentText}
                     >
@@ -190,8 +190,7 @@ export default function MenuBar() {
                                         color: color.pinkText,
                                         ...text.label,
                                         opacity: isHighlighted ? 1 : 0,
-                                        transition:
-                                            "opacity 0.35s ease",
+                                        transition: transition("opacity", "settle"),
                                     }}
                                 >
                                     {link.label}
@@ -207,8 +206,7 @@ export default function MenuBar() {
                                         ...text.label,
                                         opacity: isHighlighted ? 0 : 1,
                                         whiteSpace: "nowrap",
-                                        transition:
-                                            "opacity 0.35s ease",
+                                        transition: transition("opacity", "settle"),
                                     }}
                                 >
                                     {link.label}
@@ -232,8 +230,7 @@ export default function MenuBar() {
                                         height: "1.5px",
                                         backgroundColor: color.pink,
                                         borderRadius: "1px",
-                                        transition:
-                                            "left 0.35s ease, right 0.35s ease",
+                                        transition: transition(["left", "right"], "settle"),
                                     }}
                                 />
                             </Link>
@@ -345,8 +342,7 @@ export function MobileNav() {
                                         }
                                         style={{
                                             display: "block",
-                                            transition:
-                                                "fill 0.2s ease",
+                                            transition: transition("fill"),
                                         }}
                                     />
                                 </motion.div>

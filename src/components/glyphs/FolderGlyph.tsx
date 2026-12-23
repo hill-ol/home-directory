@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { color } from "@/lib/theme";
+import { color, transition } from "@/lib/theme";
 
 const FOLDER_PATH =
     "M6,78 Q2,78 2,74 L2,8 Q2,2 8,2 L34,2 Q40,2 42,6 L44,12 Q46,16 50,16 L90,16 Q94,16 94,20 L94,74 Q94,78 90,78 Z";
@@ -21,7 +21,7 @@ export default function FolderGlyph({
     children?: ReactNode;
 }) {
     const fillTransition =
-        hovered === undefined ? undefined : { transition: "fill 0.2s ease" };
+        hovered === undefined ? undefined : { transition: transition("fill") };
 
     return (
         <svg

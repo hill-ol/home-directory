@@ -5,12 +5,11 @@ import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 import { useId } from "react";
 
-import { buttonReset } from "@/lib/styles";
-import { wrap } from "@/lib/wrap";
+import { wrap } from "@/lib/math";
 import IconButton from "@/components/ui/IconButton";
 import type { GalleryState } from "@/hooks/useGallery";
 import type { Image as GalleryImage } from "@/lib/content/schemas";
-import { color, media, radius, text } from "@/lib/theme";
+import { buttonReset, color, media, radius, text, transition } from "@/lib/theme";
 
 const THUMB = "48px";
 const CAPTION_HEIGHT = "39px";
@@ -152,7 +151,7 @@ export default function Gallery({
                                 overflow: "hidden",
                                 borderRadius: radius.small,
                                 opacity: i === index ? 1 : 0.55,
-                                transition: "opacity 0.25s ease",
+                                transition: transition("opacity", "settle"),
                             }}>
                                 <Image src={image.src} alt="" fill sizes={THUMB} style={{ objectFit: "cover" }} />
                             </span>

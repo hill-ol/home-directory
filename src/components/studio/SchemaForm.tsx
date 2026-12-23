@@ -21,9 +21,8 @@ import {
     type Path,
 } from "@/lib/form-schema";
 import type { SaveIssue } from "@/lib/content/save-result";
-import { color, hairline, line, radius, size, text } from "@/lib/theme";
+import { buttonReset, color, hairline, line, radius, size, text } from "@/lib/theme";
 import { capitalize } from "@/lib/strings";
-import { buttonReset } from "@/lib/styles";
 
 type NodeProps = {
     schema: JsonSchema;

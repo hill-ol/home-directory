@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import TextIcon from "@/components/ui/TextIcon";
 import { accentText } from "@/lib/hover";
-import { color, text } from "@/lib/theme";
+import { color, text, transition } from "@/lib/theme";
 
 export default function BackLink({
     href,
@@ -27,7 +27,7 @@ export default function BackLink({
                 color: color.inkSecondary,
                 ...text.label,
                 textDecoration: "none",
-                transition: "color 0.2s",
+                transition: transition("color"),
                 ...style,
             }}
             {...accentText}

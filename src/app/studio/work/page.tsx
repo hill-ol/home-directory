@@ -1,8 +1,8 @@
 import { studioUser } from "@/lib/auth/server";
 import { getSiteContent } from "@/lib/content/site";
 import WorkRow from "@/components/work/WorkRow";
-import DescriptionEditor from "@/components/work/DescriptionEditor";
-import AddProjectForm from "@/components/work/AddProjectForm";
+import DescriptionEditor from "@/components/studio/DescriptionEditor";
+import AddProjectForm from "@/components/studio/AddProjectForm";
 import InlineLink from "@/components/ui/InlineLink";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
