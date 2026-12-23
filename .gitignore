@@ -48,3 +48,6 @@ blob-report
 
 .vercel
 .env*.local
+
+# jetbrains
+.idea/
