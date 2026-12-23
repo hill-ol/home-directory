@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useContent } from "@/components/ContentProvider";
 import { desktopNavLinks, homeLink, navLinks } from "@/content/nav";
 import { accentText } from "@/lib/hover";
-import { color, font, hairline, line, surface } from "@/lib/theme";
+import { color, hairline, line, surface, text } from "@/lib/theme";
 
 /**
  * Treat project-detail routes as part of the Work section.
@@ -59,8 +59,7 @@ function MenuClock() {
         <span
             style={{
                 color: color.inkSecondary,
-                fontFamily: font.body,
-                fontSize: "13px",
+                ...text.label,
             }}
         >
             {time}
@@ -128,8 +127,7 @@ export default function MenuBar() {
                             padding: "12px 0",
                             margin: "-12px 0",
                             color: color.ink,
-                            fontFamily: font.body,
-                            fontSize: "14px",
+                            ...text.label,
                             textDecoration: "none",
                         }}
                     >
@@ -189,8 +187,7 @@ export default function MenuBar() {
                                     style={{
                                         display: "block",
                                         color: color.pinkText,
-                                        fontFamily: font.body,
-                                        fontSize: "14px",
+                                        ...text.label,
                                         opacity: isHighlighted ? 1 : 0,
                                         transition:
                                             "opacity 0.35s ease",
@@ -206,8 +203,7 @@ export default function MenuBar() {
                                         right: 0,
                                         left: 0,
                                         color: color.inkSecondary,
-                                        fontFamily: font.body,
-                                        fontSize: "14px",
+                                        ...text.label,
                                         opacity: isHighlighted ? 0 : 1,
                                         whiteSpace: "nowrap",
                                         transition:
@@ -256,8 +252,7 @@ export default function MenuBar() {
                     <span
                         style={{
                             color: color.inkSecondary,
-                            fontFamily: font.body,
-                            fontSize: "13px",
+                            ...text.label,
                         }}
                     >
                         {`${bio.location}, available ${bio.availableFrom}`}
@@ -362,8 +357,7 @@ export function MobileNav() {
                                     }}
                                     transition={{ duration: 0.2 }}
                                     style={{
-                                        fontFamily: font.body,
-                                        fontSize: "11px",
+                                        ...text.caption,
                                     }}
                                 >
                                     {link.label}

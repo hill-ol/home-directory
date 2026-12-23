@@ -19,7 +19,7 @@ import IconButton from "@/components/ui/IconButton";
 import PillLink from "@/components/ui/PillLink";
 import type { Stamp } from "@/lib/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { color, font, hairline, line, shade, text } from "@/lib/theme";
+import { color, font, hairline, line, radius, shade, text } from "@/lib/theme";
 import {placementOf} from "@/components/stamps/layout";
 
 export type PostcardOrigin = { x: number; y: number; width: number; height: number };
@@ -42,8 +42,7 @@ const CLOSE = {
 const REDUCED = { duration: 0.2 };
 
 const rowStyle = {
-    fontFamily: font.body,
-    fontSize: "15px",
+    ...text.meta,
     lineHeight: 1.5,
     color: color.inkSecondary,
     borderBottom: hairline(line.card),
@@ -89,7 +88,7 @@ function WritingSide({ stamp, titleId, index, total }: { stamp: Stamp; titleId: 
                 </div>
             </div>
 
-            <h2 id={titleId} style={{ ...text.heading, fontSize: "36px", lineHeight: 1.1, color: color.ink, margin: 0 }}>
+            <h2 id={titleId} style={{ ...text.title, lineHeight: 1.1, color: color.ink, margin: 0 }}>
                 Greetings from {stamp.city}
             </h2>
 
@@ -107,7 +106,7 @@ function WritingSide({ stamp, titleId, index, total }: { stamp: Stamp; titleId: 
             )}
 
             {total > 1 && (
-                <p aria-live="polite" style={{ fontFamily: font.body, fontSize: "13px", color: color.inkSecondary, margin: "auto 0 0" }}>
+                <p aria-live="polite" style={{ ...text.label, color: color.inkSecondary, margin: "auto 0 0" }}>
                     {index + 1} / {total}
                 </p>
             )}
@@ -230,7 +229,7 @@ function PostcardLayer({
                                 maxHeight: "92vh",
                                 overflowY: "auto",
                                 backgroundColor: color.card,
-                                borderRadius: "6px",
+                                borderRadius: radius.card,
                                 boxShadow: "0 24px 80px rgba(28,25,23,0.25), 0 4px 16px rgba(28,25,23,0.08)",
                             }}
                         >

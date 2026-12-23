@@ -1,6 +1,6 @@
 import FolderGlyph from "@/components/glyphs/FolderGlyph";
 import Page from "@/components/ui/Page";
-import { color, font } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 export default function Loading() {
     return (
@@ -13,8 +13,7 @@ export default function Loading() {
                     <FolderGlyph width={64} height={52} opacity={0.5} />
                 </div>
                 <div style={{
-                    fontFamily: font.body,
-                    fontSize: "13px", color: color.inkSecondary,
+                    ...text.label, color: color.inkSecondary,
                     animation: "pulse 1.6s ease-in-out infinite",
                 }}>loading</div>
             </div>

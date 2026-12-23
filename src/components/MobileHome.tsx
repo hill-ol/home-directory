@@ -32,7 +32,7 @@ function MobileStackIcon({ path, hex, label }: { path: string; hex: string; labe
                     <StackGlyph path={path} hex={hex} active={active}/>
                 </IconTile>
             </motion.div>
-            <HoverLabel active={active} size="10px">{label}</HoverLabel>
+            <HoverLabel active={active}>{label}</HoverLabel>
         </motion.div>
     );
 }

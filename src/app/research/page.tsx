@@ -10,7 +10,7 @@ import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
 import PillLink from "@/components/ui/PillLink";
 import { useContent } from "@/components/ContentProvider";
-import { color, font, line, text } from "@/lib/theme";
+import { color, line, size, text } from "@/lib/theme";
 
 export default function ResearchPage() {
     const { research } = useContent();
@@ -73,8 +73,7 @@ export default function ResearchPage() {
                                 style={{
                                     marginBottom: "28px",
                                     color: color.inkSecondary,
-                                    fontFamily: font.body,
-                                    fontSize: "13px",
+                                    ...text.label,
                                 }}
                             >
                                 {entry.credit}
@@ -93,7 +92,7 @@ export default function ResearchPage() {
                                         margin: 0,
                                         color: color.ink,
                                         fontSize:
-                                            "clamp(24px, 3vw, 30px)",
+                                            size.h2,
                                         lineHeight: 1.2,
                                     }}
                                 >
@@ -118,8 +117,7 @@ export default function ResearchPage() {
                                     style={{
                                         margin: 0,
                                         color: color.inkSecondary,
-                                        fontFamily: font.body,
-                                        fontSize: "14px",
+                                        ...text.meta,
                                     }}
                                 >
                                     {entry.meta.join(", ")}

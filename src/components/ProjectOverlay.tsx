@@ -14,7 +14,7 @@ import {
 import type { Project } from "@/lib/schemas";
 import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { color, shade } from "@/lib/theme";
+import { color, radius, shade } from "@/lib/theme";
 
 const START_SCALE = 0.2;
 const ESTIMATED_HEIGHT = 520;
@@ -129,7 +129,7 @@ export default function ProjectOverlay({
                                 maxHeight: "90vh",
                                 overflow: "hidden",
                                 backgroundColor: color.card,
-                                borderRadius: "12px",
+                                borderRadius: radius.panel,
                                 boxShadow:
                                     "0 24px 80px rgba(28,25,23,0.22), " +
                                     "0 4px 16px rgba(28,25,23,0.08)",

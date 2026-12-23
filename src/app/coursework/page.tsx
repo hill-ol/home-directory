@@ -12,7 +12,7 @@ import SemesterPage, {
 } from "@/components/coursework/SemesterPage";
 import { useContent } from "@/components/ContentProvider";
 import { hoverSwap } from "@/lib/hover";
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, font, hairline, line, radius, size, text } from "@/lib/theme";
 
 /** Desktop tab width, height, and the overlap between stacked tabs. */
 const TW = 32;
@@ -71,11 +71,11 @@ export default function CourseworkPage() {
                                             style={{
                                                 flexShrink: 0,
                                                 padding: "6px 14px",
-                                                borderRadius: "20px",
+                                                borderRadius: radius.pill,
                                                 border: hairline(isActive ? sem.darkColor : line.card),
                                                 backgroundColor: isActive ? sem.color : "transparent",
                                                 fontFamily: isActive ? font.display : font.body,
-                                                fontSize: "13px",
+                                                fontSize: size.label,
                                                 color: isActive ? color.ink : color.inkSecondary,
                                                 cursor: "pointer",
                                                 transition: "background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease",
@@ -96,7 +96,7 @@ export default function CourseworkPage() {
                                     style={{
                                         backgroundColor: color.card,
                                         border: hairline(line.card),
-                                        borderRadius: "8px",
+                                        borderRadius: radius.card,
                                         padding: "40px 24px",
                                         textAlign: "center",
                                         display: "flex", flexDirection: "column",
@@ -115,7 +115,7 @@ export default function CourseworkPage() {
                                     style={{
                                         backgroundColor: color.card,
                                         border: hairline(line.card),
-                                        borderRadius: "8px",
+                                        borderRadius: radius.card,
                                         overflow: "hidden",
                                         position: "relative",
                                     }}
@@ -132,19 +132,19 @@ export default function CourseworkPage() {
                             <div style={{ display: "flex", alignItems: "stretch", filter: "drop-shadow(0 8px 32px rgba(28,25,23,0.13)) drop-shadow(0 2px 8px rgba(28,25,23,0.07))" }}>
 
                                 {/* Spine */}
-                                <div style={{ width: "28px", background: `linear-gradient(90deg,${color.pinkDark},${color.pink})`, borderRadius: "8px 0 0 8px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "32px", flexShrink: 0 }}>
-                                    {[0,1,2].map(i => <div key={i} style={{ width: "15px", height: "15px", borderRadius: "50%", border: "2px solid rgba(255,255,255,.7)", backgroundColor: "rgba(255,255,255,.15)" }}/>)}
+                                <div style={{ width: "28px", background: `linear-gradient(90deg,${color.pinkDark},${color.pink})`, borderRadius: `${radius.card} 0 0 ${radius.card}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "32px", flexShrink: 0 }}>
+                                    {[0,1,2].map(i => <div key={i} style={{ width: "15px", height: "15px", borderRadius: radius.round, border: "2px solid rgba(255,255,255,.7)", backgroundColor: "rgba(255,255,255,.15)" }}/>)}
                                 </div>
 
                                 {/* Depth layers — a two step ramp, each one further back and darker */}
-                                <div style={{ position: "absolute", top: "6px", left: "28px", right: "-5px", bottom: "-6px", backgroundColor: color.surfaceSunken, borderRadius: "0 8px 8px 0", zIndex: 0 }}/>
-                                <div style={{ position: "absolute", top: "3px", left: "28px", right: "-2px", bottom: "-3px", backgroundColor: color.surfaceSunken, borderRadius: "0 8px 8px 0", zIndex: 0 }}/>
+                                <div style={{ position: "absolute", top: "6px", left: "28px", right: "-5px", bottom: "-6px", backgroundColor: color.surfaceSunken, borderRadius: `0 ${radius.card} ${radius.card} 0`, zIndex: 0 }}/>
+                                <div style={{ position: "absolute", top: "3px", left: "28px", right: "-2px", bottom: "-3px", backgroundColor: color.surfaceSunken, borderRadius: `0 ${radius.card} ${radius.card} 0`, zIndex: 0 }}/>
 
                                 {/* Body */}
-                                <div style={{ flex: 1, backgroundColor: color.card, border: hairline(line.card), borderLeft: "none", borderRadius: "0 8px 8px 0", position: "relative", minHeight: "640px", zIndex: 1 }}>
+                                <div style={{ flex: 1, backgroundColor: color.card, border: hairline(line.card), borderLeft: "none", borderRadius: `0 ${radius.card} ${radius.card} 0`, position: "relative", minHeight: "640px", zIndex: 1 }}>
 
                                     {/* Clipped content */}
-                                    <div style={{ overflow: "hidden", borderRadius: "0 8px 8px 0", minHeight: "640px", position: "relative" }}>
+                                    <div style={{ overflow: "hidden", borderRadius: `0 ${radius.card} ${radius.card} 0`, minHeight: "640px", position: "relative" }}>
                                         <AnimatePresence mode="wait" custom={direction}>
                                             {active === null ? (
                                                 <motion.div key="cover"
@@ -185,7 +185,7 @@ export default function CourseworkPage() {
                                                             borderRight: hairline(isActive ? sem.darkColor : line.tile),
                                                             borderBottom: hairline(isActive ? sem.darkColor : line.tile),
                                                             borderLeft: "none",
-                                                            borderRadius: "0 6px 6px 0",
+                                                            borderRadius: `0 ${radius.card} ${radius.card} 0`,
                                                             cursor: "pointer",
                                                             display: "flex", alignItems: "center", justifyContent: "center",
                                                             transition: "background-color .2s ease, border-color .2s ease, box-shadow .2s ease",
@@ -199,10 +199,10 @@ export default function CourseworkPage() {
                                                             ))}
                                                     >
                             <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                              <span style={{ fontFamily: font.body, fontSize: "11px", color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", whiteSpace: "nowrap", position: "absolute", opacity: isActive ? 0 : 1, transition: "opacity 0.4s ease" }}>
+                              <span style={{ ...text.caption, color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", whiteSpace: "nowrap", position: "absolute", opacity: isActive ? 0 : 1, transition: "opacity 0.4s ease" }}>
                                 {sem.label}
                               </span>
-                              <span aria-hidden="true" style={{ fontFamily: font.display, fontSize: "12px", color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", whiteSpace: "nowrap", opacity: isActive ? 1 : 0, transition: "opacity 0.4s ease" }}>
+                              <span aria-hidden="true" style={{ fontFamily: font.display, fontSize: size.label, color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", whiteSpace: "nowrap", opacity: isActive ? 1 : 0, transition: "opacity 0.4s ease" }}>
                                 {sem.label}
                               </span>
                             </span>

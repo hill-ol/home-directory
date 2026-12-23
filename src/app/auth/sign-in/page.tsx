@@ -67,8 +67,7 @@ export default function SignInPage() {
                 }}
             >
                 <h1 style={{
-                    ...text.heading,
-                    fontSize: "36px",
+                    ...text.title,
                     color: color.ink,
                     lineHeight: 1.1,
                     margin: "0 0 8px 0",

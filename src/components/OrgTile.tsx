@@ -61,7 +61,7 @@ export default function OrgTile({
             {desktop ? (
                 <HoverLabel active={hovered}>{label}</HoverLabel>
             ) : (
-                <HoverLabel size="10px" wrap>{label}</HoverLabel>
+                <HoverLabel wrap>{label}</HoverLabel>
             )}
         </div>
     );

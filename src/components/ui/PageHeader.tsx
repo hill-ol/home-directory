@@ -18,8 +18,7 @@ export default function PageHeader({
     return (
         <div style={{ marginBottom: "56px" }}>
             <h1 style={{
-                ...text.heading,
-                fontSize: "clamp(36px, 5vw, 56px)",
+                ...text.h1,
                 color: color.ink,
                 lineHeight: 1.1,
                 margin: children ? "0 0 16px 0" : 0,

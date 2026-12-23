@@ -14,7 +14,7 @@ import IconButton from "@/components/ui/IconButton";
 import type { ResearchEntry } from "@/lib/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { color, font, hairline, line, shade, surface } from "@/lib/theme";
+import { color, hairline, line, radius, shade, surface, text } from "@/lib/theme";
 
 function ClosePosterButton({
     onClose,
@@ -105,7 +105,7 @@ export default function PosterImage({
                     cursor: "zoom-in",
                     background: "none",
                     border: "none",
-                    borderRadius: "6px",
+                    borderRadius: radius.card,
                     transform: hovered
                         ? "scale(1.02)"
                         : "scale(1)",
@@ -119,7 +119,7 @@ export default function PosterImage({
                         overflow: "hidden",
                         backgroundColor: color.surfaceSunken,
                         border: hairline(line.card),
-                        borderRadius: "6px",
+                        borderRadius: radius.card,
                     }}
                 >
                     <Image
@@ -151,7 +151,7 @@ export default function PosterImage({
                             surface.bar,
                         backdropFilter: "blur(8px)",
                         border: hairline(line.card),
-                        borderRadius: "20px",
+                        borderRadius: radius.pill,
                         opacity: hovered ? 1 : 0,
                         transform: hovered
                             ? "translateY(0)"
@@ -165,8 +165,7 @@ export default function PosterImage({
                     <span
                         style={{
                             color: color.inkSecondary,
-                            fontFamily: font.body,
-                            fontSize: "11px",
+                            ...text.caption,
                             whiteSpace: "nowrap",
                         }}
                     >
@@ -184,9 +183,8 @@ export default function PosterImage({
                         padding: "3px 8px",
                         color: color.pinkText,
                         backgroundColor: color.pink,
-                        borderRadius: "3px",
-                        fontFamily: font.body,
-                        fontSize: "11px",
+                        borderRadius: radius.small,
+                        ...text.caption,
                     }}
                 >
                     {entry.posterLabel}
@@ -203,9 +201,8 @@ export default function PosterImage({
                             padding: "3px 10px",
                             color: "#633806",
                             backgroundColor: "#FAC775",
-                            borderRadius: "3px",
-                            fontFamily: font.body,
-                            fontSize: "11px",
+                            borderRadius: radius.small,
+                            ...text.caption,
                         }}
                     >
                         {entry.award}
@@ -281,7 +278,7 @@ export default function PosterImage({
                                         overflow: "hidden",
                                         backgroundColor:
                                             color.surfaceSunken,
-                                        borderRadius: "8px",
+                                        borderRadius: radius.card,
                                         boxShadow:
                                             "0 16px 48px rgba(28,25,23,0.5)",
                                     }}
@@ -312,9 +309,8 @@ export default function PosterImage({
                                         color: color.inkSecondary,
                                         backgroundColor:
                                             surface.panel,
-                                        borderRadius: "20px",
-                                        fontFamily: font.body,
-                                        fontSize: "12px",
+                                        borderRadius: radius.pill,
+                                        ...text.label,
                                         transform:
                                             "translateX(-50%)",
                                         whiteSpace: "nowrap",
@@ -364,7 +360,7 @@ export default function PosterImage({
                                     cursor: "zoom-out",
                                     backgroundColor:
                                         color.surfaceSunken,
-                                    borderRadius: "8px",
+                                    borderRadius: radius.card,
                                     boxShadow:
                                         "0 32px 80px rgba(28,25,23,0.6)",
                                 }}
@@ -403,9 +399,8 @@ export default function PosterImage({
                                         color: color.inkSecondary,
                                         backgroundColor:
                                             surface.panel,
-                                        borderRadius: "20px",
-                                        fontFamily: font.body,
-                                        fontSize: "11px",
+                                        borderRadius: radius.pill,
+                                        ...text.caption,
                                         pointerEvents: "none",
                                     }}
                                 >

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, hairline, line, radius, text } from "@/lib/theme";
 
 interface PillProps {
     padding?: string;
@@ -25,9 +25,8 @@ export default function Pill({
                  * rounds the background either side of it.
                  */
                 border: hairline(line.tile),
-                borderRadius: "20px",
-                fontFamily: font.body,
-                fontSize: "12px",
+                borderRadius: radius.pill,
+                ...text.label,
                 whiteSpace: "nowrap",
             }}
         >

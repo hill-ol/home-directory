@@ -4,11 +4,11 @@ import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import TextIcon from "@/components/ui/TextIcon";
 import { accentPill } from "@/lib/hover";
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, font, hairline, line, radius, size } from "@/lib/theme";
 
 const SIZES = {
-    sm: { fontSize: "13px", padding: "6px 16px" },
-    md: { fontSize: "15px", padding: "8px 24px" },
+    sm: { fontSize: size.label, padding: "6px 16px" },
+    md: { fontSize: size.meta, padding: "8px 24px" },
 };
 
 /*
@@ -39,7 +39,7 @@ export default function PillLink({
         fontFamily: font.body,
         textDecoration: "none",
         border: hairline(line.pill),
-        borderRadius: "20px",
+        borderRadius: radius.pill,
         transition: "border-color 0.2s, color 0.2s",
     };
 

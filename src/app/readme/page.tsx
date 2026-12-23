@@ -9,7 +9,7 @@ import PassportStamps from "@/components/PassportStamps";
 import TextIcon from "@/components/ui/TextIcon";
 import { useContent } from "@/components/ContentProvider";
 import { accentText, hoverSwapChild } from "@/lib/hover";
-import { color, font, hairline, line, text } from "@/lib/theme";
+import { color, hairline, line, radius, text } from "@/lib/theme";
 
 
 /*
@@ -119,7 +119,7 @@ export default function ReadmePage() {
                         <div className="flex md:hidden justify-center" style={{ marginBottom: "8px" }}>
                             <div style={{
                                 width: "100px", height: "100px",
-                                borderRadius: "50%", overflow: "hidden",
+                                borderRadius: radius.round, overflow: "hidden",
                                 backgroundColor: color.surfaceSunken,
                                 border: "3px solid white",
                                 boxShadow: "0 2px 12px rgba(28,25,23,0.10)",
@@ -132,13 +132,13 @@ export default function ReadmePage() {
                         <div className="grid md:grid-cols-2" style={{ gap: "48px", alignItems: "start" }}>
                             {/* Bio */}
                             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                                <h1 style={{ ...text.heading, fontSize: "clamp(36px, 4vw, 56px)", color: color.ink, lineHeight: 1.05, margin: 0 }}>{heading}</h1>
+                                <h1 style={{ ...text.h1, color: color.ink, lineHeight: 1.05, margin: 0 }}>{heading}</h1>
                                 {bioParagraphs.map(paragraph => (
                                     <p key={paragraph.slice(0, 24)} style={{ ...text.body, color: color.inkSecondary, margin: 0 }}>
                                         {paragraph}
                                     </p>
                                 ))}
-                                <Link href="/coursework" style={{ display: "inline-block", alignSelf: "flex-start", padding: "13px 0", margin: "-9px 0 -13px", fontFamily: font.body, fontSize: "14px", color: color.inkSecondary, textDecoration: "none", transition: "color 0.2s ease" }}
+                                <Link href="/coursework" style={{ display: "inline-block", alignSelf: "flex-start", padding: "13px 0", margin: "-9px 0 -13px", ...text.meta, color: color.inkSecondary, textDecoration: "none", transition: "color 0.2s ease" }}
                                       {...accentText}
                                 >view coursework<TextIcon icon={ArrowRight} side="after" /></Link>
                             </div>
@@ -151,7 +151,7 @@ export default function ReadmePage() {
 
                         {/* Passport stamps — mobile */}
                         <div className="block md:hidden">
-                            <h2 style={{ ...text.heading, fontSize: "28px", lineHeight: 1.2, color: color.ink, margin: "8px 0 16px" }}>Global Scholar</h2>
+                            <h2 style={{ ...text.h2, lineHeight: 1.2, color: color.ink, margin: "8px 0 16px" }}>Global Scholar</h2>
                             <PassportStamps variant="mobile" />
                         </div>
                     </div>
@@ -165,18 +165,18 @@ export default function ReadmePage() {
                           * On pinkDark even pure white was 2.90:1; here plain
                           * white text is 8.93:1 and every dimmed row clears AA.
                           */}
-                        <div style={{ backgroundColor: color.pinkText, borderRadius: "10px", overflow: "hidden" }}>
+                        <div style={{ backgroundColor: color.pinkText, borderRadius: radius.panel, overflow: "hidden" }}>
                             <div style={{ padding: "8px 14px", backgroundColor: "rgba(0,0,0,0.15)", display: "flex", alignItems: "center", gap: "6px" }}>
                                 {["#FF5F57","#FEBC2E","#28C840"].map(c => (
-                                    <div key={c} style={{ width: "10px", height: "10px", borderRadius: "50%", backgroundColor: c, opacity: 0.85 }}/>
+                                    <div key={c} style={{ width: "10px", height: "10px", borderRadius: radius.round, backgroundColor: c, opacity: 0.85 }}/>
                                 ))}
-                                <span style={{ fontFamily: font.body, fontSize: "12px", color: "rgba(255,255,255,0.6)", marginLeft: "8px" }}>
+                                <span style={{ ...text.label, color: "rgba(255,255,255,0.6)", marginLeft: "8px" }}>
                                     olivia@northeastern ~ neofetch
                                 </span>
                             </div>
                             <div className="grid md:grid-cols-2" style={{ padding: "20px 24px", gap: "5px 40px" }}>
                                 {neofetch.map(({ key, value, kind }) => (
-                                    <div key={key} style={{ fontFamily: font.body, fontSize: "14px", color: "rgba(255,255,255,0.9)", display: "flex", gap: "8px" }}>
+                                    <div key={key} style={{ ...text.meta, color: "rgba(255,255,255,0.9)", display: "flex", gap: "8px" }}>
                                         {/* 0.65 is the dimmest this can go and still clear 4.5:1. */}
                                         <span style={{ minWidth: "88px", color: "rgba(255,255,255,0.65)" }}>{key}</span>
                                         {kind === "uptime" ? (
@@ -196,12 +196,12 @@ export default function ReadmePage() {
                 {/* CURRENTLY */}
                 <div style={{ padding: "0 0 64px" }}>
                     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px" }}>
-                        <h2 style={{ ...text.heading, fontSize: "28px", lineHeight: 1.2, color: color.ink, margin: "0 0 24px" }}>Currently</h2>
-                        <div className="grid grid-cols-2 md:grid-cols-3" style={{ border: hairline(line.tile), borderRadius: "8px", overflow: "hidden" }}>
+                        <h2 style={{ ...text.h2, lineHeight: 1.2, color: color.ink, margin: "0 0 24px" }}>Currently</h2>
+                        <div className="grid grid-cols-2 md:grid-cols-3" style={{ border: hairline(line.tile), borderRadius: radius.card, overflow: "hidden" }}>
                             {currently.map(({ field, value }) => (
                                 <div key={field} style={{ padding: "20px 22px", borderRight: hairline(line.tile), borderBottom: hairline(line.tile), backgroundColor: color.cream }}>
-                                    <div style={{ fontFamily: font.body, fontSize: "13px", color: color.pinkText, marginBottom: "6px" }}>{field}</div>
-                                    <div style={{ fontFamily: font.body, fontSize: "15px", color: color.ink, lineHeight: 1.4 }}>
+                                    <div style={{ ...text.label, color: color.pinkText, marginBottom: "6px" }}>{field}</div>
+                                    <div style={{ ...text.meta, color: color.ink, lineHeight: 1.4 }}>
                                         {value}
                                         {field === "building" && (
                                             <span style={{
@@ -224,15 +224,15 @@ export default function ReadmePage() {
                 {/* CONTACT */}
                 <div style={{ borderTop: hairline(line.divider), padding: "48px 0 64px" }}>
                     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px" }}>
-                        <h2 style={{ ...text.heading, fontSize: "28px", lineHeight: 1.2, color: color.ink, margin: "0 0 24px" }}>Contact</h2>
+                        <h2 style={{ ...text.h2, lineHeight: 1.2, color: color.ink, margin: "0 0 24px" }}>Contact</h2>
                         <div style={{ display: "flex", flexDirection: "column" }}>
                             {contactLinks.map(({ label, href, display, external }) => (
                                 <a key={label} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}
                                    style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 0", borderBottom: hairline(line.divider), textDecoration: "none" }}
                                    {...hoverSwapChild(".cv", { color: color.ink }, { color: color.pinkText })}
                                 >
-                                    <span style={{ fontFamily: font.body, fontSize: "14px", color: color.inkSecondary, minWidth: "80px" }}>{label}</span>
-                                    <span className="cv" style={{ fontFamily: font.body, fontSize: "14px", color: color.pinkText, transition: "color 0.2s ease" }}>
+                                    <span style={{ ...text.meta, color: color.inkSecondary, minWidth: "80px" }}>{label}</span>
+                                    <span className="cv" style={{ ...text.meta, color: color.pinkText, transition: "color 0.2s ease" }}>
                                         {display}
                                     </span>
                                 </a>
@@ -244,8 +244,8 @@ export default function ReadmePage() {
                 {/* FOOTER */}
                 <div style={{ borderTop: hairline(line.divider), padding: "16px 0" }}>
                     <div className="flex-col items-start gap-1 md:flex-row md:items-center" style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px", display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ fontFamily: font.body, fontSize: "12px", color: color.inkSecondary }}>last modified: {lastModified}</span>
-                        <span style={{ fontFamily: font.body, fontSize: "12px", color: color.inkSecondary }}>uptime: <UptimeCounter /></span>
+                        <span style={{ ...text.label, color: color.inkSecondary }}>last modified: {lastModified}</span>
+                        <span style={{ ...text.label, color: color.inkSecondary }}>uptime: <UptimeCounter /></span>
                     </div>
                 </div>
                 <div aria-hidden="true" className="h-20 md:hidden" />

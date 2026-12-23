@@ -25,7 +25,9 @@ Tokens live in `src/lib/theme.ts`: `import { color, font, hairline, line } from 
 - Borders: `line.*` (ink at low alpha, by role) wrapped in `hairline()`. Floating surfaces: `surface.*`. Dialog backdrops: `shade.*`. White on pink: `onAccent.*`.
 - Before adding a color, check it is not within CIELAB deltaE 3 of an existing one. Hover pairs (`pink`/`pinkLight`, `pinkDark`/`pinkDeep`, `cream`/`card`) are the deliberate exception.
 - Inline literal colors are allowed only for one-off drop shadows, one-component palettes (stamps, terminal ramp, traffic lights, award badges), and values inside composite shorthands.
-- Fonts: `font.display` (Gloock) and `font.body` (Public Sans), self-hosted from `src/fonts`. `text.heading` and `text.body` carry the full styles. The OG route loads the `.ttf` copies directly.
+- Fonts: `font.display` (Gloock) and `font.body` (Public Sans), self-hosted from `src/fonts`. The OG route loads the `.ttf` copies directly.
+- **Type is chosen by role, not by pixel.** Spread a `text.*` style: `caption` (11, icon captions and badges), `label` (13, interface chrome: buttons, nav, field labels, pills), `meta` (15, short reading text: metadata values, captions, links in prose), `body` (17, paragraphs), and the headings `h3`, `h2`, `title`, `h1`. The raw sizes are in `size.*` for variant objects and ternaries. Never type a `fontSize` literal. The only exceptions are SVG drawing text, the OG route, and the one-off display sizes (hero name, project title variants, mobile home name, binder semester label, coursework cover title).
+- **Radius by role:** `radius.control` (buttons, inputs), `small`, `card`, `panel`, `pill`, `round`. Nested surfaces step down, so a card inside a panel is less rounded than the panel.
 
 ### Hover
 Everything is styled with inline `style` objects, so hover comes from `src/lib/hover.ts` (`accentText`, `accentPill`, `hoverSwap`, `hoverSwapChild`, `applyStyle`), spread onto the element. These mutate `element.style` on purpose so hover costs no re-render. Do not convert them to state or `motion`.

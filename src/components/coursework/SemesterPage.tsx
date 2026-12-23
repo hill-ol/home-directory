@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import type { CSSProperties } from "react";
 
 import type { Semester } from "@/lib/schemas";
-import { color, font, line } from "@/lib/theme";
+import { color, font, line, size, text } from "@/lib/theme";
 
 /*
  * The ruled line height. Every block on the page is a whole multiple of it so
@@ -39,8 +39,8 @@ const variants: Record<
         marginLeft: "36px",
         contentPadding: `0 20px ${LINE_HEIGHT}px 48px`,
         labelSize: "18px",
-        vibeSize: "11px",
-        courseSize: "13px",
+        vibeSize: size.caption,
+        courseSize: size.label,
         stagger: 0.06,
         duration: 0.2,
     },
@@ -48,8 +48,8 @@ const variants: Record<
         ruleAlpha: "0.06",
         marginLeft: "40px",
         labelSize: "22px",
-        vibeSize: "12px",
-        courseSize: "14px",
+        vibeSize: size.label,
+        courseSize: size.meta,
         stagger: 0.07,
         duration: 0.22,
     },
@@ -175,8 +175,7 @@ export default function SemesterPage({
                             style={{
                                 ...row,
                                 color: color.inkSecondary,
-                                fontFamily: font.body,
-                                fontSize: "12px",
+                                ...text.label,
                             }}
                         >
                             {course.note}
@@ -196,8 +195,7 @@ export default function SemesterPage({
                     <span
                         style={{
                             color: color.inkSecondary,
-                            fontFamily: font.body,
-                            fontSize: "12px",
+                            ...text.label,
                         }}
                     >
                         {semester.courses.length} courses

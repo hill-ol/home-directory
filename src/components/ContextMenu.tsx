@@ -14,7 +14,7 @@ import type { Bio } from "@/lib/schemas";
 import type { ContactLink } from "@/lib/schemas";
 import { useRestoreFocus } from "@/hooks/useRestoreFocus";
 import { applyStyle } from "@/lib/hover";
-import { color, font, hairline, line, surface } from "@/lib/theme";
+import { color, font, hairline, line, radius, size, surface, text } from "@/lib/theme";
 
 interface MenuItem {
     label: string;
@@ -118,9 +118,8 @@ function ActionRow({
                 color: color.ink,
                 backgroundColor: "transparent",
                 border: "none",
-                borderRadius: "6px",
-                fontFamily: font.body,
-                fontSize: "13px",
+                borderRadius: radius.card,
+                ...text.label,
                 textAlign: "left",
                 transition: "background-color 0.1s ease",
                 userSelect: "none",
@@ -146,9 +145,9 @@ function InfoRow({
                 alignItems: "center",
                 justifyContent: "space-between",
                 padding: "6px 12px",
-                borderRadius: "6px",
+                borderRadius: radius.card,
                 fontFamily: heading ? font.display : font.body,
-                fontSize: heading ? "16px" : "13px",
+                fontSize: heading ? size.body : size.label,
                 color: heading ? color.ink : color.inkSecondary,
                 userSelect: "none",
             }}
@@ -327,7 +326,7 @@ export default function ContextMenu() {
                         backdropFilter: "blur(20px)",
                         WebkitBackdropFilter: "blur(20px)",
                         border: hairline(line.card),
-                        borderRadius: "10px",
+                        borderRadius: radius.panel,
                         boxShadow:
                             "0 8px 32px rgba(28,25,23,0.18), " +
                             "0 2px 8px rgba(28,25,23,0.08)",

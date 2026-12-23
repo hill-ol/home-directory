@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/ContentProvider";
-import { color, font, hairline, line, surface } from "@/lib/theme";
+import { color, font, hairline, line, radius, surface, text } from "@/lib/theme";
 
 const rotations = [-14, -5, 5, 15];
 
@@ -134,8 +134,7 @@ export default function TakeWhatYouNeed() {
                                 {/* Label above icon */}
                                 <span
                                     style={{
-                                        fontFamily: font.body,
-                                        fontSize: "12px",
+                                        ...text.label,
                                         color: color.inkSecondary,
                                         whiteSpace: "nowrap",
                                     }}
@@ -150,14 +149,14 @@ export default function TakeWhatYouNeed() {
                                         alt=""
                                         width={80}
                                         height={80}
-                                        style={{ objectFit: "contain", borderRadius: "18px" }}
+                                        style={{ objectFit: "contain", borderRadius: radius.pill }}
                                     />
                                 ) : (
                                     <div
                                         style={{
                                             width: "80px",
                                             height: "80px",
-                                            borderRadius: "18px",
+                                            borderRadius: radius.pill,
                                             backgroundColor: color.card,
                                             border: hairline(line.card),
                                             display: "flex",
@@ -209,11 +208,10 @@ export default function TakeWhatYouNeed() {
                     backgroundColor: color.ink,
                     color: color.cream,
                     border: "none",
-                    borderRadius: "20px",
+                    borderRadius: radius.pill,
                     padding: "8px 16px",
                     cursor: "pointer",
-                    fontFamily: font.body,
-                    fontSize: "13px",
+                    ...text.label,
                     transition: "transform 0.2s ease",
                     transform: open ? "scale(0.97)" : "scale(1)",
                 }}
@@ -223,7 +221,7 @@ export default function TakeWhatYouNeed() {
             style={{
                 width: "8px",
                 height: "8px",
-                borderRadius: "50%",
+                borderRadius: radius.round,
                 backgroundColor: color.pink,
                 flexShrink: 0,
             }}

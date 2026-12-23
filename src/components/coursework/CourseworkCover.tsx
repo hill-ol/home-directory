@@ -2,7 +2,7 @@
 
 import CourseworkEmblem from "@/components/coursework/CourseworkEmblem";
 import { useContent } from "@/components/ContentProvider";
-import { color, font } from "@/lib/theme";
+import { color, font, text } from "@/lib/theme";
 
 /*
  * What the binder shows before a semester is picked. The desktop cover gets
@@ -35,8 +35,7 @@ export default function CourseworkCover({
         <div
             style={{
                 color: color.inkSecondary,
-                fontFamily: font.body,
-                fontSize: isDesktop ? "14px" : "13px",
+                ...text.label,
                 lineHeight: 1.8,
             }}
         >
@@ -89,8 +88,7 @@ export default function CourseworkCover({
             <div
                 style={{
                     color: color.inkSecondary,
-                    fontFamily: font.body,
-                    fontSize: "13px",
+                    ...text.label,
                 }}
             >
                 {isDesktop ? (

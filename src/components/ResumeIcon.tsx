@@ -7,7 +7,7 @@ import { useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";
 import { iconDelay } from "@/lib/entrance";
 import { RESUME_DEFAULT, type Position } from "@/lib/desktop-layout";
-import { color, font } from "@/lib/theme";
+import { color, font, size } from "@/lib/theme";
 
 export default function ResumeIcon({
     variant = "desktop",
@@ -55,7 +55,7 @@ export default function ResumeIcon({
             <span
                 style={{
                     fontFamily: font.body,
-                    fontSize: desktop ? "12px" : "11px",
+                    fontSize: desktop ? size.label : size.caption,
                     color: hovered ? color.ink : color.inkSecondary,
                     transition: "color 0.2s ease",
                     whiteSpace: "nowrap",

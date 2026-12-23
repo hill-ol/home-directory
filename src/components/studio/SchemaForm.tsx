@@ -22,7 +22,7 @@ import {
     type Path,
 } from "@/lib/form-schema";
 import type { SaveIssue } from "@/lib/save-result";
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, hairline, line, radius, size, text } from "@/lib/theme";
 
 type NodeProps = {
     schema: JsonSchema;
@@ -127,8 +127,7 @@ function BooleanNode({ value, onChange, path, label, issues }: NodeProps) {
                     display: "flex",
                     alignItems: "center",
                     gap: "8px",
-                    fontFamily: font.body,
-                    fontSize: "15px",
+                    ...text.meta,
                     color: color.ink,
                 }}
             >
@@ -342,8 +341,7 @@ function Group({ label, children }: { label: string; children: ReactNode }) {
                 style={{
                     padding: 0,
                     marginBottom: "8px",
-                    fontFamily: font.body,
-                    fontSize: "13px",
+                    ...text.label,
                     color: color.inkSecondary,
                 }}
             >
@@ -375,7 +373,7 @@ function Card({
             style={{
                 backgroundColor: color.card,
                 border: hairline(flagged ? color.pinkText : line.card),
-                borderRadius: "10px",
+                borderRadius: radius.panel,
             }}
         >
             <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px 6px 14px" }}>
@@ -394,14 +392,13 @@ function Card({
                         border: "none",
                         cursor: "pointer",
                         textAlign: "left",
-                        fontFamily: font.body,
-                        fontSize: "15px",
+                        ...text.meta,
                         color: color.ink,
                     }}
                 >
                     <Caret weight="light" size={14} aria-hidden />
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title}</span>
-                    {flagged && <span style={{ color: color.pinkText, fontSize: "13px" }}>needs attention</span>}
+                    {flagged && <span style={{ color: color.pinkText, fontSize: size.label }}>needs attention</span>}
                 </button>
                 {controls}
             </div>
@@ -463,7 +460,7 @@ function Errors({ issues }: { issues: SaveIssue[] }) {
     return (
         <div>
             {issues.map((issue, index) => (
-                <p key={index} style={{ margin: "6px 0 0", fontFamily: font.body, fontSize: "13px", color: color.pinkText }}>
+                <p key={index} style={{ margin: "6px 0 0", ...text.label, color: color.pinkText }}>
                     {issue.message}
                 </p>
             ))}
@@ -472,5 +469,5 @@ function Errors({ issues }: { issues: SaveIssue[] }) {
 }
 
 function Note({ children }: { children: ReactNode }) {
-    return <p style={{ margin: 0, fontFamily: font.body, fontSize: "14px", color: color.inkSecondary }}>{children}</p>;
+    return <p style={{ margin: 0, ...text.meta, color: color.inkSecondary }}>{children}</p>;
 }

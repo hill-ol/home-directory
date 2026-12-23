@@ -45,8 +45,7 @@ export default function NotFound() {
 
             {/* Heading */}
             <h1 style={{
-                ...text.heading,
-                fontSize: "clamp(32px, 5vw, 48px)",
+                ...text.h1,
                 color: color.ink,
                 lineHeight: 1.1,
                 margin: "0 0 16px 0",

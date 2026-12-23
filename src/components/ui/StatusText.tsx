@@ -1,4 +1,4 @@
-import { color, font } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 /**
  * The line that reports what just happened: "Saved.", "Unsaved changes.", or
@@ -29,8 +29,7 @@ export default function StatusText({
         <span
             role={isError ? "alert" : "status"}
             style={{
-                fontFamily: font.body,
-                fontSize: size === "md" ? "15px" : "13px",
+                ...(size === "md" ? text.meta : text.label),
                 lineHeight: 1.5,
                 color: isError ? color.pinkText : color.inkSecondary,
             }}

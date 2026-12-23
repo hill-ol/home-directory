@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import TextIcon from "@/components/ui/TextIcon";
 import { accentText } from "@/lib/hover";
-import { color, font } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 /**
  * The small return link above a page header: "← back to desktop" on
@@ -37,8 +37,7 @@ export default function BackLink({
                 padding: "13px 0",
                 margin: "-13px 0 35px",
                 color: color.inkSecondary,
-                fontFamily: font.body,
-                fontSize: "14px",
+                ...text.label,
                 textDecoration: "none",
                 transition: "color 0.2s",
                 ...style,

@@ -1,9 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { color, font } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 interface HoverLabelProps {
     active?: boolean;
-    size?: string;
     wrap?: boolean;
     style?: CSSProperties;
     children: ReactNode;
@@ -11,7 +10,6 @@ interface HoverLabelProps {
 
 export default function HoverLabel({
     active = false,
-    size = "11px",
     wrap = false,
     style,
     children,
@@ -20,8 +18,7 @@ export default function HoverLabel({
         <span
             style={{
                 color: active ? color.ink : color.inkSecondary,
-                fontFamily: font.body,
-                fontSize: size,
+                ...text.caption,
                 lineHeight: wrap ? 1.3 : undefined,
                 textAlign: wrap ? "center" : undefined,
                 whiteSpace: wrap ? undefined : "nowrap",

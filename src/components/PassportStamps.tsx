@@ -8,7 +8,7 @@ import Postcard, { type PostcardOrigin } from "@/components/stamps/Postcard";
 import StampFace from "@/components/stamps/StampFace";
 import { buttonReset, stampShadow } from "@/components/stamps/styles";
 import type { Stamp } from "@/lib/schemas";
-import { color, font } from "@/lib/theme";
+import { color, font, radius, size, text } from "@/lib/theme";
 import {placementOf} from "@/components/stamps/layout";
 
 const SCATTER = { width: "320px", height: "440px" } as const;
@@ -16,7 +16,7 @@ const LIFT = "rotate(0deg) scale(1.05)";
 
 function Hint({ style }: { style?: CSSProperties }) {
     return (
-        <p style={{ fontFamily: font.body, fontSize: "13px", color: color.inkSecondary, margin: 0, ...style }}>
+        <p style={{ ...text.label, color: color.inkSecondary, margin: 0, ...style }}>
             open a postcard
         </p>
     );
@@ -67,7 +67,7 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                             style={{
                                 ...buttonReset,
                                 backgroundColor: stamp.color,
-                                borderRadius: "6px",
+                                borderRadius: radius.card,
                                 padding: "8px 8px 12px",
                                 display: "flex",
                                 flexDirection: "column",
@@ -76,12 +76,12 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                             }}
                         >
                             {stamp.photos?.[0] && (
-                                <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: "4px", overflow: "hidden", marginBottom: "8px" }}>
+                                <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: radius.small, overflow: "hidden", marginBottom: "8px" }}>
                                     <Image src={stamp.photos[0].src} alt="" fill sizes="45vw" style={{ objectFit: "cover" }} />
                                 </div>
                             )}
-                            <span style={{ fontFamily: font.display, fontSize: "16px", color: color.ink, padding: "0 4px" }}>{stamp.city}</span>
-                            <span style={{ fontFamily: font.body, fontSize: "12px", color: color.ink, padding: "0 4px" }}>{stamp.season}</span>
+                            <span style={{ fontFamily: font.display, fontSize: size.body, color: color.ink, padding: "0 4px" }}>{stamp.city}</span>
+                            <span style={{ ...text.label, color: color.ink, padding: "0 4px" }}>{stamp.season}</span>
                         </button>
                     ))}
                 </div>

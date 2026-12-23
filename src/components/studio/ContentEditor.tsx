@@ -11,7 +11,7 @@ import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
 import type { JsonSchema } from "@/lib/form-schema";
 import { accentText } from "@/lib/hover";
 import type { SaveIssue } from "@/lib/save-result";
-import { color, font } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 /**
  * The content editor at `/studio/content`, one row at a time.
@@ -92,8 +92,7 @@ export default function ContentEditor({
                             }}
                             style={{
                                 padding: "8px 0",
-                                fontFamily: font.body,
-                                fontSize: "15px",
+                                ...text.meta,
                                 color: current ? color.pinkText : color.inkSecondary,
                                 textDecoration: current ? "underline" : "none",
                                 textUnderlineOffset: "4px",

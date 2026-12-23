@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import FolderGlyph from "@/components/glyphs/FolderGlyph";
 import { useEntrance } from "@/components/HomeEntrance";
 import { iconDelay } from "@/lib/entrance";
-import { color, font } from "@/lib/theme";
+import { color, font, size } from "@/lib/theme";
 
 export type FolderVariant = "desktop" | "mobile";
 
@@ -28,13 +28,13 @@ const variants: Record<
     desktop: {
         width: 96,
         height: 78,
-        labelSize: "12px",
+        labelSize: size.label,
         zIndex: 6,
     },
     mobile: {
         width: 64,
         height: 52,
-        labelSize: "11px",
+        labelSize: size.caption,
         tapScale: 0.95,
     },
 };

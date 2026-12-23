@@ -3,20 +3,18 @@ import type { CSSProperties, ReactNode } from "react";
 
 import Pill from "@/components/Pill";
 import type { Contribution, Shot, StackGroup } from "@/lib/schemas";
-import { color, hairline, line, text } from "@/lib/theme";
+import { color, hairline, line, radius, text } from "@/lib/theme";
 
 const isTall = (shot: Shot) => shot.height > shot.width;
 
 const sectionHeading: CSSProperties = {
-    ...text.heading,
-    fontSize: "26px",
+    ...text.h2,
     color: color.ink,
     margin: "0 0 16px",
 };
 
 const itemHeading: CSSProperties = {
-    ...text.heading,
-    fontSize: "19px",
+    ...text.h3,
     color: color.ink,
     margin: "0 0 8px",
 };
@@ -115,7 +113,7 @@ export function Contributions({ items }: { items: Contribution[] }) {
                         padding: "20px",
                         backgroundColor: color.card,
                         border: hairline(line.card),
-                        borderRadius: "10px",
+                        borderRadius: radius.panel,
                     }}
                 >
                     <h3 style={itemHeading}>{item.title}</h3>

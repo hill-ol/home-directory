@@ -6,7 +6,7 @@ import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 import StatusText from "@/components/ui/StatusText";
-import { color, font } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 const EMPTY: NewProject = {
     slug: "", filename: "", title: "", tagline: "",
@@ -153,7 +153,7 @@ export default function AddProjectForm() {
                         onChange={(v) => set("description", v)} />
 
                     <p style={{
-                        fontFamily: font.body, fontSize: "14px",
+                        ...text.meta,
                         color: color.inkSecondary, margin: 0, lineHeight: 1.5,
                     }}>
                         Goes to the top of the list, so it leads work, the mobile

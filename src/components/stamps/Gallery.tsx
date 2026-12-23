@@ -7,7 +7,7 @@ import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 import { buttonReset } from "@/components/stamps/styles";
 import IconButton from "@/components/ui/IconButton";
 import type { StampPhoto } from "@/lib/schemas";
-import { color, font } from "@/lib/theme";
+import { color, radius, text } from "@/lib/theme";
 
 const FRAME = "min(400px, 48vh)";
 const SIZES = "(min-width: 768px) 440px, 90vw";
@@ -124,8 +124,7 @@ export default function Gallery({
                             exit={{ opacity: 0, y: -4 }}
                             transition={{ duration: 0.18 }}
                             style={{
-                                fontFamily: font.body,
-                                fontSize: "15px",
+                                ...text.meta,
                                 lineHeight: 1.5,
                                 color: color.inkSecondary,
                                 textAlign: "center",
@@ -154,7 +153,7 @@ export default function Gallery({
                                 position: "absolute",
                                 inset: 0,
                                 overflow: "hidden",
-                                borderRadius: "3px",
+                                borderRadius: radius.small,
                                 opacity: i === index ? 1 : 0.55,
                                 transition: "opacity 0.25s ease",
                             }}>
@@ -167,7 +166,7 @@ export default function Gallery({
                                     style={{
                                         position: "absolute",
                                         inset: "-4px",
-                                        borderRadius: "5px",
+                                        borderRadius: radius.small,
                                         border: `1.5px solid ${color.ink}`,
                                     }}
                                 />

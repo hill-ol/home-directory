@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef } from "react";
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, font, hairline, line, radius, size } from "@/lib/theme";
 
 type Variant = "primary" | "quiet";
 type Size = "sm" | "md";
@@ -15,8 +15,8 @@ type Size = "sm" | "md";
  * warns about for ProjectOverlay and ProjectContent.
  */
 const SIZES: Record<Size, { fontSize: string; padding: string }> = {
-    sm: { fontSize: "13px", padding: "8px 14px" },
-    md: { fontSize: "14px", padding: "10px 16px" },
+    sm: { fontSize: size.label, padding: "8px 14px" },
+    md: { fontSize: size.meta, padding: "10px 16px" },
 };
 
 export default function Button({
@@ -50,7 +50,7 @@ export default function Button({
             style={{
                 fontFamily: font.body,
                 fontSize,
-                borderRadius: "2px",
+                borderRadius: radius.control,
                 padding,
                 /*
                  * A disabled button keeps the default cursor rather than the

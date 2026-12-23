@@ -2,7 +2,7 @@ import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import type { CSSProperties, MouseEventHandler } from "react";
 
 import { hoverSwap } from "@/lib/hover";
-import { color, hairline, line, onAccent, surface } from "@/lib/theme";
+import { color, hairline, line, onAccent, radius, surface } from "@/lib/theme";
 
 const SIZE = { sm: 28, md: 32 } as const;
 
@@ -51,7 +51,7 @@ export default function IconButton({
                 color: color.ink,
                 backgroundColor: TONE[tone],
                 border: outlined ? hairline(line.card) : "none",
-                borderRadius: "50%",
+                borderRadius: radius.round,
                 transition: "background-color 0.2s ease",
                 ...style,
             }}

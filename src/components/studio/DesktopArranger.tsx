@@ -25,7 +25,7 @@ import {
     type ItemKind,
     type Position,
 } from "@/lib/desktop-layout";
-import { color, font, hairline, line, surface } from "@/lib/theme";
+import { color, font, hairline, line, radius, surface, text } from "@/lib/theme";
 
 type Positions = Record<string, Position>;
 
@@ -157,11 +157,11 @@ export default function DesktopArranger() {
                 backgroundColor: surface.panel,
                 backdropFilter: "blur(12px)",
                 border: hairline(line.card),
-                borderRadius: "6px",
+                borderRadius: radius.card,
             }}
         >
             <BackLink href="/studio" style={{ margin: "-13px 0" }}>studio</BackLink>
-            <span style={{ fontFamily: font.body, fontSize: "13px", color: color.inkSecondary, whiteSpace: "nowrap" }}>
+            <span style={{ ...text.label, color: color.inkSecondary, whiteSpace: "nowrap" }}>
                 {changed.length === 0 ? "Drag an icon, or click it then click a spot." : `${changed.length} unsaved`}
             </span>
             <StatusText tone={status?.tone}>{status?.text ?? ""}</StatusText>
@@ -313,7 +313,7 @@ export default function DesktopArranger() {
                                             position: "absolute",
                                             inset: "-5px",
                                             border: `2px solid ${color.pinkText}`,
-                                            borderRadius: "4px",
+                                            borderRadius: radius.small,
                                         }}
                                     />
                                 )}
@@ -324,7 +324,7 @@ export default function DesktopArranger() {
                                             position: "absolute",
                                             inset: "-5px",
                                             border: `1px dashed ${color.pinkText}`,
-                                            borderRadius: "4px",
+                                            borderRadius: radius.small,
                                         }}
                                     />
                                 )}

@@ -4,7 +4,7 @@ import SectionLabel from "@/components/SectionLabel";
 import type { Project } from "@/lib/schemas";
 
 import { projectVariants, type ProjectVariant } from "./variants";
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, hairline, line, text } from "@/lib/theme";
 
 interface ProjectMetaRowProps {
     project: Project;
@@ -73,8 +73,7 @@ export default function ProjectMetaRow({
                     <div
                         style={{
                             color: muted ? color.inkSecondary : color.ink,
-                            fontFamily: font.body,
-                            fontSize: "15px",
+                            ...text.meta,
                             lineHeight: 1.5,
                         }}
                     >

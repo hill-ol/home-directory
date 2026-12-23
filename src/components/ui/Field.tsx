@@ -1,6 +1,6 @@
 "use client";
 
-import { color, font, hairline, line } from "@/lib/theme";
+import { color, font, hairline, line, radius, text } from "@/lib/theme";
 
 /*
  * A labelled text control.
@@ -49,7 +49,7 @@ export default function Field({
         color: color.ink,
         backgroundColor: color.cream,
         border: hairline(line.card),
-        borderRadius: "2px",
+        borderRadius: radius.control,
         padding: "9px 11px",
         width: "100%",
         resize: multiline ? "vertical" : undefined,
@@ -60,8 +60,7 @@ export default function Field({
             <label
                 htmlFor={id}
                 style={{
-                    fontFamily: font.body,
-                    fontSize: "13px",
+                    ...text.label,
                     color: color.inkSecondary,
                     display: "block",
                     marginBottom: "6px",

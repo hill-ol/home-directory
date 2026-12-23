@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { hairline, line } from "@/lib/theme";
+import { hairline, line, radius } from "@/lib/theme";
 
 interface IconTileProps {
     active?: boolean;
@@ -26,7 +26,7 @@ export default function IconTile({
                 overflow: "hidden",
                 backgroundColor: "white",
                 border: hairline(tinted ? `${accent}40` : line.tile),
-                borderRadius: "10px",
+                borderRadius: radius.panel,
                 boxShadow: tinted ? `0 2px 12px ${accent}30` : "none",
                 transition: "border-color 0.2s ease",
             }}

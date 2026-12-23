@@ -23,7 +23,7 @@ import {
 } from "@/components/project/variants";
 import type { Project } from "@/lib/schemas";
 import { accentText } from "@/lib/hover";
-import { color, font } from "@/lib/theme";
+import { color, radius, text } from "@/lib/theme";
 
 const fadeUp = {
     initial: { opacity: 0, y: 12 },
@@ -90,8 +90,7 @@ export default function ProjectContent({
                         color: color.inkSecondary,
                         background: "none",
                         border: "none",
-                        fontFamily: font.body,
-                        fontSize: "14px",
+                        ...text.label,
                         transition: "color 0.2s ease",
                     }}
                     {...accentText}
@@ -106,7 +105,7 @@ export default function ProjectContent({
                     style={{
                         marginBottom: "32px",
                         overflow: "hidden",
-                        borderRadius: "8px",
+                        borderRadius: radius.card,
                     }}
                 >
                     <ProjectHeader

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useId, useRef } from "react";
 import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { color, hairline, line, shade, text } from "@/lib/theme";
+import { color, hairline, line, radius, shade, text } from "@/lib/theme";
 
 /*
  * The plain dialog shell: scrim, centred panel, close button, title.
@@ -107,7 +107,7 @@ export default function Modal({
                                 overflow: "hidden",
                                 backgroundColor: color.card,
                                 border: hairline(line.card),
-                                borderRadius: "4px",
+                                borderRadius: radius.small,
                                 boxShadow: "0 24px 80px rgba(28,25,23,0.22)",
                             }}
                         >
@@ -131,8 +131,7 @@ export default function Modal({
                                 gap: "16px",
                             }}>
                                 <h2 id={titleId} style={{
-                                    ...text.heading,
-                                    fontSize: "28px",
+                                    ...text.h2,
                                     color: color.ink,
                                     margin: 0,
                                     lineHeight: 1.2,

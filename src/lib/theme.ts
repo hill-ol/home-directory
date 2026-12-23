@@ -67,17 +67,51 @@ export const font = {
     body: "var(--font-body)",
 } as const;
 
+/*
+ * Type sizes, named by role rather than by size. Pick the role an element
+ * plays (chrome is a label, short reading text is meta) and the size follows.
+ */
+export const size = {
+    caption: "11px",
+    label: "13px",
+    meta: "15px",
+    body: "17px",
+    h3: "19px",
+    h2: "clamp(24px, 3vw, 28px)",
+    title: "36px",
+    h1: "clamp(36px, 5vw, 56px)",
+} as const;
+
+const heading = {
+    fontFamily: font.display,
+    fontWeight: 400,
+    letterSpacing: "-0.01em",
+} as const;
+
 export const text = {
-    heading: {
-        fontFamily: font.display,
-        fontWeight: 400,
-        letterSpacing: "-0.01em",
-    },
+    heading,
+    h1: { ...heading, fontSize: size.h1 },
+    title: { ...heading, fontSize: size.title },
+    h2: { ...heading, fontSize: size.h2 },
+    h3: { ...heading, fontSize: size.h3 },
     body: {
         fontFamily: font.body,
         fontWeight: 400,
-        fontSize: "17px",
+        fontSize: size.body,
         lineHeight: 1.5,
         maxWidth: "75ch",
     },
+    meta: { fontFamily: font.body, fontSize: size.meta },
+    label: { fontFamily: font.body, fontSize: size.label },
+    caption: { fontFamily: font.body, fontSize: size.caption },
+} as const;
+
+/* Corner radii by role. A card inside a panel stays less rounded than it. */
+export const radius = {
+    control: "2px",
+    small: "4px",
+    card: "8px",
+    panel: "12px",
+    pill: "999px",
+    round: "50%",
 } as const;
