@@ -16,6 +16,7 @@ import type { ResearchEntry } from "@/lib/content/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { color, hairline, line, media, radius, shade, surface, text } from "@/lib/theme";
+import { buttonReset } from "@/lib/styles";
 
 function ClosePosterButton({
     onClose,
@@ -147,10 +148,8 @@ export default function PosterImage({
                     aspectRatio: "16 / 9",
                     display: "block",
                     marginBottom: "10px",
-                    padding: 0,
+                    ...buttonReset,
                     cursor: "zoom-in",
-                    background: "none",
-                    border: "none",
                     borderRadius: radius.card,
                     transform: hovered
                         ? "scale(1.02)"

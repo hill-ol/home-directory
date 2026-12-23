@@ -6,17 +6,6 @@ import TextIcon from "@/components/ui/TextIcon";
 import { accentText } from "@/lib/hover";
 import { color, text } from "@/lib/theme";
 
-/**
- * The small return link above a page header: "← back to desktop" on
- * `/research`, "← back to readme" on `/coursework`.
- *
- * The arrow is part of the component rather than the caller's text, because
- * it was typed by hand in both places and only one of them is a real arrow
- * if you are not careful.
- *
- * `ProjectContent` keeps its own, which is a button calling `router.push`
- * rather than a link, so it is not the same element at all.
- */
 export default function BackLink({
     href,
     children,

@@ -121,6 +121,10 @@ button {
   }
 }
 
+.stamp-fade * {
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
 @keyframes pulse {
   50% {
     opacity: 0.4;

@@ -4,7 +4,8 @@ import Image from "next/image";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 
-import { buttonReset } from "@/components/stamps/styles";
+import { buttonReset } from "@/lib/styles";
+import { wrap } from "@/lib/wrap";
 import IconButton from "@/components/ui/IconButton";
 import type { StampPhoto } from "@/lib/content/schemas";
 import { color, media, radius, text } from "@/lib/theme";
@@ -44,7 +45,7 @@ export default function Gallery({
     const current = photos[index];
     const many = photos.length > 1;
     const neighbours = many
-        ? [photos[(index + 1) % photos.length], photos[(index - 1 + photos.length) % photos.length]]
+        ? [photos[wrap(index + 1, photos.length)], photos[wrap(index - 1, photos.length)]]
         : [];
 
     const handleDragEnd = (_: unknown, { offset, velocity }: PanInfo) => {
@@ -125,7 +126,6 @@ export default function Gallery({
                             transition={{ duration: 0.18 }}
                             style={{
                                 ...text.meta,
-                                lineHeight: 1.5,
                                 color: color.inkSecondary,
                                 textAlign: "center",
                                 maxWidth: "90%",

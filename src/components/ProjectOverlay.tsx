@@ -7,10 +7,7 @@ import { useRef } from "react";
 import ProjectHeader from "@/components/project/ProjectHeader";
 import ProjectLinks from "@/components/project/ProjectLinks";
 import ProjectMetaRow from "@/components/project/ProjectMetaRow";
-import {
-    projectDescriptionStyle,
-    projectTaglineStyle,
-} from "@/components/project/variants";
+import { PAGE_WIDTH, proseStyle } from "@/components/project/variants";
 import type { Project } from "@/lib/content/schemas";
 import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
@@ -18,6 +15,13 @@ import { color, radius, shade } from "@/lib/theme";
 
 const START_SCALE = 0.2;
 const ESTIMATED_HEIGHT = 520;
+
+function collapsedTransform(folderRect: DOMRect | null): string {
+    if (!folderRect) return `scale(${START_SCALE})`;
+    const x = folderRect.left + folderRect.width / 2 - window.innerWidth / 2;
+    const y = folderRect.top + folderRect.height / 2 - window.innerHeight * 0.05 - (START_SCALE * ESTIMATED_HEIGHT) / 2;
+    return `translate(${x}px, ${y}px) scale(${START_SCALE})`;
+}
 
 interface ProjectOverlayProps {
     project: Project | null;
@@ -31,6 +35,8 @@ export default function ProjectOverlay({
     onClose,
 }: ProjectOverlayProps) {
     const dialogRef = useRef<HTMLDivElement>(null);
+    const titleId = project ? `project-title-${project.slug}` : undefined;
+    const collapsed = project ? collapsedTransform(folderRect) : null;
 
     useDialogA11y({
         open: project !== null,
@@ -38,35 +44,11 @@ export default function ProjectOverlay({
         dialogRef,
     });
 
-    /*
-     * One `transform` string, not separate x/y/scale: Framer Motion runs a
-     * `transform` animation on the compositor, but independent transforms on
-     * the main thread. Scaling from the top centre keeps the height estimate's
-     * error scaled down by START_SCALE.
-     */
-    const collapsedTransform = (() => {
-        if (!folderRect || typeof window === "undefined") {
-            return `scale(${START_SCALE})`;
-        }
-
-        const folderCenterX = folderRect.left + folderRect.width / 2;
-        const folderCenterY = folderRect.top + folderRect.height / 2;
-
-        const originX = window.innerWidth / 2;
-        const originY = window.innerHeight * 0.05;
-
-        const x = folderCenterX - originX;
-        const y =
-            folderCenterY - originY - (START_SCALE * ESTIMATED_HEIGHT) / 2;
-
-        return `translate(${x}px, ${y}px) scale(${START_SCALE})`;
-    })();
 
     return (
         <AnimatePresence>
-            {project && (
+            {project && collapsed && (
                 <>
-                    {/* Decorative backdrop; the dialog contains its own close button. */}
                     <motion.div
                         key="project-backdrop"
                         aria-hidden={true}
@@ -83,18 +65,13 @@ export default function ProjectOverlay({
                         }}
                     />
 
-                    {/*
-                     * This wrapper is responsible only for positioning.
-                     * Keeping the centering transform separate prevents it
-                     * from conflicting with Framer Motion's transforms.
-                     */}
                     <div
                         style={{
                             position: "fixed",
                             top: "5vh",
                             left: "50%",
                             zIndex: 101,
-                            width: "min(680px, 92vw)",
+                            width: `min(${PAGE_WIDTH}px, 92vw)`,
                             transform: "translateX(-50%)",
                         }}
                     >
@@ -103,11 +80,11 @@ export default function ProjectOverlay({
                             key={`project-dialog-${project.slug}`}
                             role="dialog"
                             aria-modal="true"
-                            aria-labelledby={`project-title-${project.slug}`}
+                            aria-labelledby={titleId}
                             tabIndex={-1}
                             initial={{
                                 opacity: 0,
-                                transform: collapsedTransform,
+                                transform: collapsed,
                             }}
                             animate={{
                                 opacity: 1,
@@ -115,7 +92,7 @@ export default function ProjectOverlay({
                             }}
                             exit={{
                                 opacity: 0,
-                                transform: collapsedTransform,
+                                transform: collapsed,
                             }}
                             transition={{
                                 type: "spring",
@@ -127,6 +104,8 @@ export default function ProjectOverlay({
                                 transformOrigin: "50% 0",
                                 width: "100%",
                                 maxHeight: "90vh",
+                                display: "flex",
+                                flexDirection: "column",
                                 overflow: "hidden",
                                 backgroundColor: color.card,
                                 borderRadius: radius.panel,
@@ -139,7 +118,7 @@ export default function ProjectOverlay({
                                 filename={project.filename}
                                 title={project.title}
                                 variant="overlay"
-                                titleId={`project-title-${project.slug}`}
+                                titleId={titleId}
                             >
                                 <IconButton
                                     icon={X}
@@ -151,16 +130,15 @@ export default function ProjectOverlay({
                                 />
                             </ProjectHeader>
 
-                            {/* Scrollable dialog content */}
                             <div
                                 style={{
-                                    maxHeight: "calc(90vh - 140px)",
+                                    minHeight: 0,
                                     padding: "32px",
                                     overflowY: "auto",
                                     overscrollBehavior: "contain",
                                 }}
                             >
-                                <p style={projectTaglineStyle("overlay")}>
+                                <p style={proseStyle("overlay", "inkSecondary")}>
                                     {project.tagline}
                                 </p>
 
@@ -169,11 +147,7 @@ export default function ProjectOverlay({
                                     variant="overlay"
                                 />
 
-                                <p
-                                    style={projectDescriptionStyle(
-                                        "overlay",
-                                    )}
-                                >
+                                <p style={proseStyle("overlay")}>
                                     {project.description}
                                 </p>
 

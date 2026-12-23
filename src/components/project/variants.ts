@@ -1,51 +1,30 @@
 import type { CSSProperties } from "react";
-import { color, text } from "@/lib/theme";
+import { color, radius, text } from "@/lib/theme";
 
 export type ProjectVariant = "overlay" | "page";
 
-type VariantTokens = {
-    /** Padding on the pink header block. */
-    headerPadding: string;
-    headerRadius?: string;
-    titleSize: string;
-    /** Vertical gap below the tagline, the metadata row, and the description. */
-    rhythm: string;
-};
+export const PAGE_WIDTH = 680;
+export const CONTENT_WIDTH = PAGE_WIDTH - 48;
 
-export const projectVariants: Record<ProjectVariant, VariantTokens> = {
+export const projectVariants = {
     overlay: {
         headerPadding: "28px 32px 24px",
+        headerRadius: undefined,
         titleSize: "clamp(30px, 4vw, 44px)",
         rhythm: "28px",
     },
     page: {
         headerPadding: "28px 24px",
-        headerRadius: "8px",
+        headerRadius: radius.card,
         titleSize: "clamp(34px, 5vw, 52px)",
         rhythm: "40px",
     },
-};
+} satisfies Record<ProjectVariant, { headerPadding: string; headerRadius: string | undefined; titleSize: string; rhythm: string }>;
 
-export function projectTaglineStyle(
-    variant: ProjectVariant,
-): CSSProperties {
-    const { rhythm } = projectVariants[variant];
-
+export function proseStyle(variant: ProjectVariant, tone: "ink" | "inkSecondary" = "ink"): CSSProperties {
     return {
         ...text.body,
-        margin: `0 0 ${rhythm}`,
-        color: color.inkSecondary,
-    };
-}
-
-export function projectDescriptionStyle(
-    variant: ProjectVariant,
-): CSSProperties {
-    const { rhythm } = projectVariants[variant];
-
-    return {
-        ...text.body,
-        margin: `0 0 ${rhythm}`,
-        color: color.ink,
+        margin: `0 0 ${projectVariants[variant].rhythm}`,
+        color: color[tone],
     };
 }

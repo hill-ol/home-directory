@@ -1,11 +1,8 @@
 "use client";
 
-import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
-import TextIcon from "@/components/ui/TextIcon";
 import {
     CaseSection,
     Contributions,
@@ -17,163 +14,99 @@ import {
 import ProjectHeader from "@/components/project/ProjectHeader";
 import ProjectLinks from "@/components/project/ProjectLinks";
 import ProjectMetaRow from "@/components/project/ProjectMetaRow";
-import {
-    projectDescriptionStyle,
-    projectTaglineStyle,
-} from "@/components/project/variants";
+import { PAGE_WIDTH, proseStyle } from "@/components/project/variants";
+import BackLink from "@/components/ui/BackLink";
+import Page from "@/components/ui/Page";
+import { caseStudy } from "@/lib/content/projects";
 import type { Project } from "@/lib/content/schemas";
-import { accentText } from "@/lib/hover";
-import { color, radius, text } from "@/lib/theme";
 
-const fadeUp = {
-    initial: { opacity: 0, y: 12 },
-    animate: { opacity: 1, y: 0 },
-};
+const hidden = { opacity: 0, y: 12 };
+const shown = { opacity: 1, y: 0 };
+const timing = (step = 0) => ({ delay: step * 0.06, duration: 0.35, ease: "easeOut" as const });
 
-const STAGGER = 0.06;
-
-const enter = (step: number) => ({
-    delay: step * STAGGER,
-    duration: 0.35,
-    ease: "easeOut" as const,
-});
+function Enter({ step, children }: { step: number; children: ReactNode }) {
+    return (
+        <motion.div initial={hidden} animate={shown} transition={timing(step)}>
+            {children}
+        </motion.div>
+    );
+}
 
 function Reveal({ children }: { children: ReactNode }) {
     return (
         <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={hidden}
+            whileInView={shown}
             viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+            transition={timing()}
         >
             {children}
         </motion.div>
     );
 }
 
-export default function ProjectContent({
-                                           project,
-                                       }: {
-    project: Project;
-}) {
-    const router = useRouter();
-    const shots = project.gallery ?? [];
-    const hero = shots.filter((shot) => !shot.title);
-    const steps = shots.filter((shot) => shot.title);
+export default function ProjectContent({ project }: { project: Project }) {
+    const { hero, steps, problemSolution, contributions, stackGroups } = caseStudy(project);
 
     return (
-        <main
-            style={{
-                minHeight: "100vh",
-                backgroundColor: color.cream,
-                paddingTop: "80px",
-                paddingBottom: "96px",
-            }}
-        >
-            <div
-                style={{
-                    maxWidth: "680px",
-                    margin: "0 auto",
-                    padding: "0 24px",
-                }}
-            >
-                <button
-                    type="button"
-                    onClick={() => router.push("/work")}
-                    style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "13px 0",
-                        margin: "-13px 0 35px",
-                        cursor: "pointer",
-                        color: color.inkSecondary,
-                        background: "none",
-                        border: "none",
-                        ...text.label,
-                        transition: "color 0.2s ease",
-                    }}
-                    {...accentText}
-                >
-                    <TextIcon icon={ArrowLeft} />
-                    back to work
-                </button>
+        <Page maxWidth={`${PAGE_WIDTH}px`}>
+            <BackLink href="/work">back to work</BackLink>
 
-                <motion.div
-                    {...fadeUp}
-                    transition={enter(0)}
-                    style={{
-                        marginBottom: "32px",
-                        overflow: "hidden",
-                        borderRadius: radius.card,
-                    }}
-                >
-                    <ProjectHeader
-                        filename={project.filename}
-                        title={project.title}
-                        variant="page"
-                    />
-                </motion.div>
+            <Enter step={0}>
+                <div style={{ marginBottom: "32px" }}>
+                    <ProjectHeader filename={project.filename} title={project.title} variant="page" />
+                </div>
+            </Enter>
 
-                <motion.p
-                    {...fadeUp}
-                    transition={enter(1)}
-                    style={projectTaglineStyle("page")}
-                >
-                    {project.tagline}
-                </motion.p>
+            <Enter step={1}>
+                <p style={proseStyle("page", "inkSecondary")}>{project.tagline}</p>
+            </Enter>
 
-                {hero.length > 0 && (
-                    <motion.div {...fadeUp} transition={enter(2)}>
-                        <ShotStrip shots={hero} />
-                    </motion.div>
+            {hero.length > 0 && (
+                <Enter step={2}>
+                    <ShotStrip shots={hero} />
+                </Enter>
+            )}
+
+            <Enter step={3}>
+                <ProjectMetaRow project={project} variant="page" />
+            </Enter>
+
+            <Reveal>
+                {problemSolution ? (
+                    <ProblemSolution {...problemSolution} />
+                ) : (
+                    <p style={proseStyle("page")}>{project.description}</p>
                 )}
+            </Reveal>
 
-                <motion.div {...fadeUp} transition={enter(3)}>
-                    <ProjectMetaRow project={project} variant="page" />
-                </motion.div>
-
+            {contributions.length > 0 && (
                 <Reveal>
-                    {project.problem && project.solution ? (
-                        <ProblemSolution
-                            problem={project.problem}
-                            solution={project.solution}
-                        />
-                    ) : (
-                        <p style={projectDescriptionStyle("page")}>
-                            {project.description}
-                        </p>
-                    )}
+                    <CaseSection title="What I built">
+                        <Contributions items={contributions} />
+                    </CaseSection>
                 </Reveal>
+            )}
 
-                {project.contributions && project.contributions.length > 0 && (
-                    <Reveal>
-                        <CaseSection title="What I built">
-                            <Contributions items={project.contributions} />
-                        </CaseSection>
-                    </Reveal>
-                )}
-
-                {steps.length > 0 && (
-                    <Reveal>
-                        <CaseSection title="How it works">
-                            <Walkthrough steps={steps} />
-                        </CaseSection>
-                    </Reveal>
-                )}
-
-                {project.stackGroups && project.stackGroups.length > 0 && (
-                    <Reveal>
-                        <CaseSection title="Stack">
-                            <StackGroups groups={project.stackGroups} />
-                        </CaseSection>
-                    </Reveal>
-                )}
-
+            {steps.length > 0 && (
                 <Reveal>
-                    <ProjectLinks project={project} variant="page" />
+                    <CaseSection title="How it works">
+                        <Walkthrough steps={steps} />
+                    </CaseSection>
                 </Reveal>
-            </div>
-        </main>
+            )}
+
+            {stackGroups.length > 0 && (
+                <Reveal>
+                    <CaseSection title="Stack">
+                        <StackGroups groups={stackGroups} />
+                    </CaseSection>
+                </Reveal>
+            )}
+
+            <Reveal>
+                <ProjectLinks project={project} variant="page" />
+            </Reveal>
+        </Page>
     );
 }

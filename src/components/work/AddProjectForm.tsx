@@ -154,7 +154,7 @@ export default function AddProjectForm() {
 
                     <p style={{
                         ...text.meta,
-                        color: color.inkSecondary, margin: 0, lineHeight: 1.5,
+                        color: color.inkSecondary, margin: 0,
                     }}>
                         Goes to the top of the list, so it leads work, the mobile
                         grid and the sitemap. It will not appear on the desktop

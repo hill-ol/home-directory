@@ -6,9 +6,10 @@ import { useState, type CSSProperties } from "react";
 import { useContent } from "@/components/ContentProvider";
 import Postcard, { type PostcardOrigin } from "@/components/stamps/Postcard";
 import StampFace from "@/components/stamps/StampFace";
-import { buttonReset, stampShadow } from "@/components/stamps/styles";
+import { stampShadow } from "@/components/stamps/styles";
+import { buttonReset } from "@/lib/styles";
 import type { Stamp } from "@/lib/content/schemas";
-import { color, font, radius, size, text } from "@/lib/theme";
+import { color, radius, size, text } from "@/lib/theme";
 import { placementOf } from "@/lib/stamp-layout";
 
 const SCATTER = { width: "320px", height: "440px" } as const;
@@ -20,6 +21,10 @@ function Hint({ style }: { style?: CSSProperties }) {
             open a postcard
         </p>
     );
+}
+
+function stampLabel({ city, country, detail, season }: Stamp): string {
+    return `${city}, ${country}. ${detail}, ${season}. Open postcard`;
 }
 
 function originOf(element: HTMLElement): PostcardOrigin {
@@ -62,7 +67,7 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                         <button
                             key={stamp.city}
                             type="button"
-                            aria-label={`${stamp.city}, ${stamp.season}. Open postcard`}
+                            aria-label={stampLabel(stamp)}
                             onClick={(event) => openStamp(stamp, event.currentTarget)}
                             style={{
                                 ...buttonReset,
@@ -80,7 +85,7 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                                     <Image src={stamp.photos[0].src} alt="" fill sizes="45vw" style={{ objectFit: "cover" }} />
                                 </div>
                             )}
-                            <span style={{ fontFamily: font.display, fontSize: size.body, color: color.ink, padding: "0 4px" }}>{stamp.city}</span>
+                            <span style={{ ...text.heading, fontSize: size.body, color: color.ink, padding: "0 4px" }}>{stamp.city}</span>
                             <span style={{ ...text.label, color: color.ink, padding: "0 4px" }}>{stamp.season}</span>
                         </button>
                     ))}
@@ -101,7 +106,7 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                         <button
                             key={stamp.city}
                             type="button"
-                            aria-label={`${stamp.city}, ${stamp.country}. ${stamp.detail}, ${stamp.season}. Open postcard`}
+                            aria-label={stampLabel(stamp)}
                             onClick={(event) => openStamp(stamp, event.currentTarget)}
                             onPointerEnter={() => setActive(stamp.city)}
                             onPointerLeave={() => setActive(null)}
@@ -112,7 +117,7 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                                 position: "absolute",
                                 top: at.top,
                                 left: at.left,
-                                transform: isActive ? LIFT : `rotate(${at.rotation})`,
+                                transform: isActive ? LIFT : `rotate(${at.rotation}deg)`,
                                 transition: "transform 0.25s ease, filter 0.25s ease",
                                 filter: isActive ? stampShadow.lifted : stampShadow.rest,
                                 zIndex: isActive ? 10 : 1,

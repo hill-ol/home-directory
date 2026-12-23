@@ -9,6 +9,7 @@ import { iconDelay } from "@/lib/entrance";
 import { color, font, size } from "@/lib/theme";
 import type { Position } from "@/lib/content/schemas";
 import { ICON_SIZE } from "@/lib/desktop-layout";
+import { buttonReset } from "@/lib/styles";
 
 export type FolderVariant = "desktop" | "mobile";
 
@@ -90,10 +91,9 @@ export default function FolderIcon({
                 flexDirection: "column",
                 alignItems: "center",
                 gap: "6px",
-                padding: 0,
+                ...buttonReset,
+                textAlign: "center",
                 cursor: onClick ? "pointer" : "default",
-                background: "none",
-                border: "none",
                 ...enter.style,
             }}
         >

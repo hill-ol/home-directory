@@ -26,6 +26,7 @@ import {
     type ItemKind,
 } from "@/lib/desktop-layout";
 import { color, font, hairline, line, radius, surface, text } from "@/lib/theme";
+import { buttonReset } from "@/lib/styles";
 
 type Positions = Record<string, Position>;
 
@@ -293,11 +294,9 @@ export default function DesktopArranger() {
                                     width: `${box.w}px`,
                                     height: `${box.h}px`,
                                     zIndex: 20,
-                                    padding: 0,
+                                    ...buttonReset,
                                     cursor: "grab",
                                     touchAction: "none",
-                                    background: "none",
-                                    border: "none",
                                 }}
                             >
                                 {picked === item.id && (

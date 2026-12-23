@@ -88,7 +88,7 @@ export const text = {
         lineHeight: 1.5,
         maxWidth: "75ch",
     },
-    meta: { fontFamily: font.body, fontSize: size.meta },
+    meta: { fontFamily: font.body, fontSize: size.meta, lineHeight: 1.5 },
     label: { fontFamily: font.body, fontSize: size.label },
     caption: { fontFamily: font.body, fontSize: size.caption },
 } as const;

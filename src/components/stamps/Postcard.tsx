@@ -21,6 +21,7 @@ import type { Stamp } from "@/lib/content/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { color, font, hairline, line, radius, shade, text } from "@/lib/theme";
 import { placementOf } from "@/lib/stamp-layout";
+import { wrap } from "@/lib/wrap";
 
 export type PostcardOrigin = { x: number; y: number; width: number; height: number };
 
@@ -43,20 +44,19 @@ const REDUCED = { duration: 0.2 };
 
 const rowStyle = {
     ...text.meta,
-    lineHeight: 1.5,
     color: color.inkSecondary,
     borderBottom: hairline(line.card),
     padding: "8px 0",
     margin: 0,
 } as const;
 
-function shutPlace(card: HTMLElement, origin: PostcardOrigin | null, rotation: string): string {
+function shutPlace(card: HTMLElement, origin: PostcardOrigin | null, rotation: number): string {
     if (!origin) return "translate(0px, 0px) rotate(0deg) scale(0.2, 0.2)";
     const x = origin.x - window.innerWidth / 2;
     const y = origin.y - window.innerHeight / 2;
     const sx = origin.width / card.offsetWidth;
     const sy = origin.height / card.offsetHeight;
-    return `translate(${x}px, ${y}px) rotate(${parseFloat(rotation)}deg) scale(${sx}, ${sy})`;
+    return `translate(${x}px, ${y}px) rotate(${rotation}deg) scale(${sx}, ${sy})`;
 }
 
 function Postmark({ stamp }: { stamp: Stamp }) {
@@ -68,11 +68,8 @@ function Postmark({ stamp }: { stamp: Stamp }) {
             ))}
             <circle cx="66" cy="32" r="27" stroke={ink} strokeWidth="1.5" fill="none" />
             <circle cx="66" cy="32" r="21" stroke={ink} strokeWidth="0.8" fill="none" />
-            <text x="66" y="30" textAnchor="middle" fontFamily={font.body} fontSize="7" letterSpacing="0.08em" fill={ink}>
+            <text x="66" y="34.5" textAnchor="middle" fontFamily={font.body} fontSize="7" letterSpacing="0.08em" fill={ink}>
                 {stamp.city.toUpperCase()}
-            </text>
-            <text x="66" y="40" textAnchor="middle" fontFamily={font.body} fontSize="5.5" fill={ink}>
-                {stamp.season.split(" ").slice(-1)[0]}
             </text>
         </svg>
     );
@@ -82,7 +79,7 @@ function WritingSide({ stamp, titleId, index, total }: { stamp: Stamp; titleId: 
     return (
         <div style={{ padding: "48px 24px 24px", display: "flex", flexDirection: "column", gap: "20px" }}>
             <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                <div style={{ position: "relative", transform: `rotate(${placementOf(stamp.city).rotation})` }}>
+                <div style={{ position: "relative", transform: `rotate(${placementOf(stamp.city).rotation}deg)` }}>
                     <StampFace stamp={stamp} active width={CORNER_STAMP_WIDTH} />
                     <Postmark stamp={stamp} />
                 </div>
@@ -140,7 +137,7 @@ function PostcardLayer({
     const select = (index: number) =>
         setView((v) => ({ index, direction: index >= v.index ? 1 : -1 }));
     const step = (by: number) =>
-        setView((v) => ({ index: (v.index + by + photos.length) % photos.length, direction: by }));
+        setView((v) => ({ index: wrap(v.index + by, photos.length), direction: by }));
 
     const handleKeyDown = (event: KeyboardEvent) => {
         if (photos.length < 2) return;

@@ -2,6 +2,7 @@ import type { KeyboardEvent } from "react";
 
 import type { Semester } from "@/lib/content/schemas";
 import { color } from "@/lib/theme";
+import { wrap } from "@/lib/wrap";
 
 export type CourseworkVariant = "mobile" | "desktop";
 
@@ -50,7 +51,7 @@ export function tabProps({ entries, activeId, onSelect, variant }: SemesterTabsP
             const target =
                 event.key === "Home" ? 0
                 : event.key === "End" ? last
-                : event.key in STEP ? (index + STEP[event.key] + entries.length) % entries.length
+                : Object.hasOwn(STEP, event.key) ? wrap(index + STEP[event.key], entries.length)
                 : null;
             if (target === null) return;
 

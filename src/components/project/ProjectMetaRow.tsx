@@ -1,59 +1,49 @@
 import type { ReactNode } from "react";
 
 import SectionLabel from "@/components/SectionLabel";
+import { caseStudy } from "@/lib/content/projects";
 import type { Project } from "@/lib/content/schemas";
 
 import { projectVariants, type ProjectVariant } from "./variants";
+import { accentText } from "@/lib/hover";
 import { color, hairline, line, text } from "@/lib/theme";
-
-interface ProjectMetaRowProps {
-    project: Project;
-    variant: ProjectVariant;
-}
 
 type Field = { label: string; value: ReactNode; muted?: boolean; wide?: boolean };
 
-export default function ProjectMetaRow({
-                                           project,
-                                           variant,
-                                       }: ProjectMetaRowProps) {
+export default function ProjectMetaRow({ project, variant }: { project: Project; variant: ProjectVariant }) {
     const { rhythm } = projectVariants[variant];
     const page = variant === "page";
-    const { client } = project;
+    const { client, team } = project;
+    const fields: Field[] = [];
 
-    const fields: Field[] = [
-        ...(client
-            ? [
-                {
-                    label: "Client",
-                    value: client.href ? (
-                        <a
-                            href={client.href}
-                            target="_blank"
-                            rel="noreferrer"
-                            style={{
-                                color: color.pinkText,
-                                textDecoration: "underline",
-                                textUnderlineOffset: "3px",
-                            }}
-                        >
-                            {client.name}
-                        </a>
-                    ) : (
-                        client.name
-                    ),
-                },
-            ]
-            : []),
-        { label: "Role", value: project.role },
-        { label: "Period", value: project.period },
-        ...(page && project.stackGroups?.length
-            ? []
-            : [{ label: "Stack", value: project.stack.join(", "), muted: true }]),
-        ...(page && project.team
-            ? [{ label: "Team", value: project.team, wide: true }]
-            : []),
-    ];
+    if (client) {
+        fields.push({
+            label: "Client",
+            value: client.href ? (
+                <a
+                    href={client.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                        color: color.pinkText,
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                        transition: "color 0.2s ease",
+                    }}
+                    {...accentText}
+                >
+                    {client.name}
+                </a>
+            ) : (
+                client.name
+            ),
+        });
+    }
+    fields.push({ label: "Role", value: project.role }, { label: "Period", value: project.period });
+    if (!(page && caseStudy(project).stackGroups.length)) {
+        fields.push({ label: "Stack", value: project.stack.join(", "), muted: true });
+    }
+    if (page && team) fields.push({ label: "Team", value: team, wide: true });
 
     return (
         <div
@@ -74,7 +64,6 @@ export default function ProjectMetaRow({
                         style={{
                             color: muted ? color.inkSecondary : color.ink,
                             ...text.meta,
-                            lineHeight: 1.5,
                         }}
                     >
                         {value}

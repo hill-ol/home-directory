@@ -7,9 +7,7 @@ interface ProjectHeaderProps {
     filename: string;
     title: string;
     variant: ProjectVariant;
-    /** Supplied by the overlay so its dialog can point aria-labelledby here. */
     titleId?: string;
-    /** Slot for the overlay's close button, positioned against the header. */
     children?: ReactNode;
 }
 

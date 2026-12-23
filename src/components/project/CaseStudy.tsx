@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 import Pill from "@/components/Pill";
 import type { Contribution, Shot, StackGroup } from "@/lib/content/schemas";
+import { CONTENT_WIDTH, PAGE_WIDTH } from "@/components/project/variants";
 import { color, hairline, line, radius, text } from "@/lib/theme";
 
 const isTall = (shot: Shot) => shot.height > shot.width;
@@ -19,19 +20,20 @@ const itemHeading: CSSProperties = {
     margin: "0 0 8px",
 };
 
+const prose = {
+    ink: { ...text.body, margin: 0, color: color.ink },
+    muted: { ...text.body, margin: 0, color: color.inkSecondary },
+} satisfies Record<string, CSSProperties>;
+
+const narrow = `(max-width: ${PAGE_WIDTH}px)`;
+
 const shotStyle: CSSProperties = {
     display: "block",
     width: "100%",
     height: "auto",
 };
 
-export function CaseSection({
-                                title,
-                                children,
-                            }: {
-    title: string;
-    children: ReactNode;
-}) {
+export function CaseSection({ title, children }: { title: string; children: ReactNode }) {
     return (
         <section style={{ marginBottom: "48px" }}>
             <h2 style={sectionHeading}>{title}</h2>
@@ -60,7 +62,7 @@ export function ShotStrip({ shots }: { shots: Shot[] }) {
                     width={shot.width}
                     height={shot.height}
                     loading="eager"
-                    sizes={`(max-width: 680px) ${Math.round(100 / columns)}vw, ${Math.round(632 / columns)}px`}
+                    sizes={`${narrow} ${Math.round(100 / columns)}vw, ${Math.round(CONTENT_WIDTH / columns)}px`}
                     style={shotStyle}
                 />
             ))}
@@ -68,13 +70,7 @@ export function ShotStrip({ shots }: { shots: Shot[] }) {
     );
 }
 
-export function ProblemSolution({
-                                    problem,
-                                    solution,
-                                }: {
-    problem: string;
-    solution: string;
-}) {
+export function ProblemSolution({ problem, solution }: { problem: string; solution: string }) {
     return (
         <div
             style={{
@@ -90,7 +86,7 @@ export function ProblemSolution({
             ].map(({ title, body }) => (
                 <div key={title}>
                     <h2 style={sectionHeading}>{title}</h2>
-                    <p style={{ ...text.body, margin: 0, color: color.ink }}>{body}</p>
+                    <p style={prose.ink}>{body}</p>
                 </div>
             ))}
         </div>
@@ -117,13 +113,7 @@ export function Contributions({ items }: { items: Contribution[] }) {
                     }}
                 >
                     <h3 style={itemHeading}>{item.title}</h3>
-                    <p
-                        style={{
-                            ...text.body,
-                            color: color.inkSecondary,
-                            margin: item.tags.length > 0 ? "0 0 14px" : 0,
-                        }}
-                    >
+                    <p style={{ ...prose.muted, margin: item.tags.length > 0 ? "0 0 14px" : 0 }}>
                         {item.body}
                     </p>
                     {item.tags.length > 0 && (
@@ -168,13 +158,13 @@ export function Walkthrough({ steps }: { steps: Shot[] }) {
                             alt={step.alt}
                             width={step.width}
                             height={step.height}
-                            sizes={tall ? "200px" : "(max-width: 680px) 100vw, 632px"}
+                            sizes={tall ? "200px" : `${narrow} 100vw, ${CONTENT_WIDTH}px`}
                             style={shotStyle}
                         />
                         <div>
                             <h3 style={itemHeading}>{step.title}</h3>
                             {step.caption && (
-                                <p style={{ ...text.body, margin: 0, color: color.inkSecondary }}>
+                                <p style={prose.muted}>
                                     {step.caption}
                                 </p>
                             )}
@@ -200,10 +190,10 @@ export function StackGroups({ groups }: { groups: StackGroup[] }) {
                         borderTop: hairline(line.divider),
                     }}
                 >
-                    <dt style={{ ...text.body, color: color.inkSecondary }}>{group.group}</dt>
+                    <dt style={prose.muted}>{group.group}</dt>
                     <dd style={{ margin: 0, display: "grid", gap: "6px" }}>
                         {group.items.map((item) => (
-                            <div key={item.name} style={{ ...text.body, color: color.ink }}>
+                            <div key={item.name} style={prose.ink}>
                                 {item.name}
                                 <span style={{ color: color.inkSecondary }}>: {item.why}</span>
                             </div>

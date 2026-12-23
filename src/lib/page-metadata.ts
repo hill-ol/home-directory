@@ -17,5 +17,11 @@ export async function pageMetadata(
             description: ogDescription,
             images: [{ url: "/og", width: 1200, height: 630 }],
         },
+        twitter: {
+            card: "summary_large_image",
+            title: `${title} | ${bio.name}`,
+            description: ogDescription,
+            images: ["/og"],
+        },
     };
 }

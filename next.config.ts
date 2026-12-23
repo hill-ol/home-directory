@@ -22,6 +22,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   images: {
+    formats: ["image/avif", "image/webp"],
     /*
      * Neon Object Storage serves public_read objects from a branch-scoped
      * host, so the branch id is wildcarded: a preview branch serves its own
