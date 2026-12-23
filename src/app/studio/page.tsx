@@ -1,30 +1,26 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { currentUser } from "@/lib/auth/server";
+import { studioUser } from "@/lib/auth/server";
+import InlineLink from "@/components/ui/InlineLink";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
-import { color } from "@/lib/theme";
 
 export const dynamic = "force-dynamic";
 
 export default async function StudioPage() {
-    const user = await currentUser();
-
-    if (!user) notFound();
+    const user = await studioUser();
 
     return (
         <Page>
             <PageHeader title="Studio">
                 Signed in as {user.email}.{" "}
-                <Link href="/studio/work" style={{ color: color.pinkText }}>
+                <InlineLink href="/studio/work">
                     Edit projects
-                </Link>,{" "}
-                <Link href="/studio/desktop" style={{ color: color.pinkText }}>
+                </InlineLink>,{" "}
+                <InlineLink href="/studio/desktop">
                     arrange the desktop
-                </Link>, or{" "}
-                <Link href="/studio/content" style={{ color: color.pinkText }}>
+                </InlineLink>, or{" "}
+                <InlineLink href="/studio/content">
                     edit any content
-                </Link>.
+                </InlineLink>.
             </PageHeader>
         </Page>
     );

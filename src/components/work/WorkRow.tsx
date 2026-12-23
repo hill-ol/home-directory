@@ -6,16 +6,6 @@ import Pill from "@/components/Pill";
 import type { Project } from "@/lib/content/schemas";
 import { color, font, hairline, line, size, text } from "@/lib/theme";
 
-/**
- * One project row, shared by the public `/work` list and the editor at
- * `/studio/work`, switched by `variant`.
- *
- * The read variant is a link target, so it leans into hover: the row shifts
- * right, the filename darkens, the title takes the accent. The edit variant
- * is not navigable, so all of that is off, and anything editable arrives as
- * `children` beneath the tagline. That is the same shape `ProjectHeader`
- * uses for its close button.
- */
 export default function WorkRow({
     project,
     variant = "read",
@@ -45,7 +35,6 @@ export default function WorkRow({
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px", flex: 1 }}>
 
-                    {/* Filename + period */}
                     <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
                         <motion.span
                             animate={{ color: active ? color.ink : color.pinkText }}
@@ -59,7 +48,6 @@ export default function WorkRow({
                         }}>{project.period}</span>
                     </div>
 
-                    {/* Title */}
                     <motion.div
                         animate={{ color: active ? color.pink : color.ink }}
                         transition={{ duration: 0.2 }}
@@ -70,7 +58,6 @@ export default function WorkRow({
                         }}
                     >{project.title}</motion.div>
 
-                    {/* Tagline */}
                     <div style={{
                         ...text.body,
                         color: color.inkSecondary,
@@ -78,7 +65,6 @@ export default function WorkRow({
 
                     {children}
 
-                    {/* Stack pills mobile */}
                     <div className="flex md:hidden" style={{ flexWrap: "wrap", gap: "4px", marginTop: "4px" }}>
                         {project.stack.slice(0, 3).map(s => (
                             <Pill key={s}>{s}</Pill>
@@ -86,7 +72,6 @@ export default function WorkRow({
                     </div>
                 </div>
 
-                {/* Stack pills desktop */}
                 <div className="hidden md:flex" style={{ flexWrap: "wrap", gap: "4px", justifyContent: "flex-end", maxWidth: "200px", flexShrink: 0 }}>
                     {project.stack.slice(0, 3).map(s => (
                         <Pill key={s}>{s}</Pill>

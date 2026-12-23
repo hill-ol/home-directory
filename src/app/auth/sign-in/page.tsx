@@ -9,12 +9,6 @@ import Page from "@/components/ui/Page";
 import StatusText from "@/components/ui/StatusText";
 import { color, text } from "@/lib/theme";
 
-/*
- * A plain form rather than Better Auth UI. That package wants shadcn/ui and
- * TanStack Query, and this project has neither: everything is styled with
- * inline token objects, and the primitives in src/components/ui cover a form
- * this size.
- */
 export default function SignInPage() {
     const router = useRouter();
     const params = useSearchParams();
@@ -28,22 +22,22 @@ export default function SignInPage() {
         setPending(true);
         setError(null);
 
-        const { error: signInError } = await authClient.signIn.email({
-            email,
-            password,
-        });
-
-        setPending(false);
+        let signInError;
+        try {
+            ({ error: signInError } = await authClient.signIn.email({ email, password }));
+        } catch {
+            setError("Could not reach the server. Try again.");
+            return;
+        } finally {
+            setPending(false);
+        }
 
         if (signInError) {
             setError(signInError.message ?? "Could not sign in.");
             return;
         }
 
-        /*
-         * redirectTo is attacker-controllable, so only a same-origin path is
-         * honoured. Anything else falls back to /studio.
-         */
+        // redirectTo comes from the URL, so only a same-origin path is honoured.
         const requested = params.get("redirectTo") ?? "";
         const safe =
             requested.startsWith("/") && !requested.startsWith("//")
@@ -100,7 +94,7 @@ export default function SignInPage() {
                     size="md"
                     disabled={pending}
                     style={{ width: "100%" }}
-                >{pending ? "SIGNING IN…" : "SIGN IN"}</Button>
+                >{pending ? "Signing in…" : "Sign in"}</Button>
             </form>
         </Page>
     );

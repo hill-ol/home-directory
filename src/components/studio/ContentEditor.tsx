@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState } from "react";
 import { saveContent } from "@/app/studio/content/actions";
 import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
 import SchemaForm from "@/components/studio/SchemaForm";
-import StatusText from "@/components/ui/StatusText";
+import SaveBar from "@/components/ui/SaveBar";
+import { useSave } from "@/hooks/useSave";
 import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
 import type { JsonSchema } from "@/lib/form-schema";
 import { accentText } from "@/lib/hover";
@@ -14,16 +15,6 @@ import type { SaveIssue } from "@/lib/content/save-result";
 import { color, text } from "@/lib/theme";
 import { capitalize } from "@/lib/strings";
 
-/**
- * The content editor at `/studio/content`, one row at a time.
- *
- * The JSON text is the only state. The form reads it parsed and writes it
- * back formatted, so both views, the dirty check and the save all agree.
- *
- * Remounted per key by the page, so switching keys starts clean. Switching
- * with unsaved edits asks first: a client-side navigation does not fire
- * beforeunload, so useUnsavedWarning alone would not catch it.
- */
 export default function ContentEditor({
     contentKey,
     keys,
@@ -40,11 +31,9 @@ export default function ContentEditor({
     const [saved, setSaved] = useState(initial);
     const [value, setValue] = useState(initial);
     const [base, setBase] = useState(openedWith);
-    const [error, setError] = useState<string | null>(null);
-    const [justSaved, setJustSaved] = useState(false);
+    const saving = useSave();
     const [issues, setIssues] = useState<SaveIssue[]>([]);
     const [mode, setMode] = useState<"form" | "json">("form");
-    const [pending, startTransition] = useTransition();
 
     const dirty = value !== saved;
     const parsed = useMemo(() => {
@@ -57,23 +46,18 @@ export default function ContentEditor({
     useUnsavedWarning(dirty);
 
     function onSave() {
-        setError(null);
         setIssues([]);
-        setJustSaved(false);
-
-        startTransition(async () => {
-            const result = await saveContent(contentKey, value, base);
-
-            if (result.ok) {
-                setBase(result.base);
-                setSaved(value);
-                setJustSaved(true);
-                return;
-            }
-
-            setError(result.error);
-            setIssues(result.issues ?? []);
-        });
+        saving.save(
+            () => saveContent(contentKey, value, base),
+            (result) => {
+                if (result.ok) {
+                    setBase(result.base);
+                    setSaved(value);
+                } else {
+                    setIssues(result.issues ?? []);
+                }
+            },
+        );
     }
 
     return (
@@ -142,22 +126,13 @@ export default function ContentEditor({
                 />
             )}
 
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                <Button type="button" onClick={onSave} disabled={pending}>
-                    {pending ? "Saving…" : "Save"}
-                </Button>
-
-                <Button
-                    type="button"
-                    variant="quiet"
-                    disabled={!dirty || pending}
-                    onClick={() => { setValue(saved); setError(null); setIssues([]); setJustSaved(false); }}
-                >Revert</Button>
-
-                <StatusText tone={error ? "error" : "neutral"}>
-                    {error ?? (justSaved && !dirty ? "Saved." : dirty ? "Unsaved changes." : "")}
-                </StatusText>
-            </div>
+            <SaveBar
+                state={saving}
+                dirty={dirty}
+                republish
+                onSave={onSave}
+                onRevert={() => { setValue(saved); setIssues([]); }}
+            />
         </div>
     );
 }

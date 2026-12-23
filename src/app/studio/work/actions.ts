@@ -3,19 +3,14 @@
 import { getContentForWrite } from "@/lib/content";
 import { setContent } from "@/lib/content/write";
 import { layoutItems, placeMissing } from "@/lib/desktop-layout";
-import { describeSaveError as describe, type SaveResult } from "@/lib/content/save-result";
-import type { Position } from "@/lib/content/schemas";
+import { attempt, type SaveResult } from "@/lib/content/save-result";
+import type { Position, Project } from "@/lib/content/schemas";
 
-/*
- * A save rewrites the whole projects array, since the row holds the array as
- * one jsonb document. With a single author that is fine; two tabs editing at
- * once would mean the later save silently wins.
- */
 export async function saveProjectDescription(
     slug: string,
     description: string,
 ): Promise<SaveResult> {
-    try {
+    return attempt(async () => {
         const projects = await getContentForWrite("projects");
 
         if (!projects.some((project) => project.slug === slug)) {
@@ -30,39 +25,15 @@ export async function saveProjectDescription(
         );
 
         return { ok: true };
-    } catch (error) {
-        return { ok: false, error: describe(error) };
-    }
+    });
 }
 
-export type NewProject = {
-    slug: string;
-    filename: string;
-    title: string;
-    tagline: string;
-    description: string;
-    period: string;
-    role: string;
-    stack: string[];
-    github: string;
-    live: string;
-};
+export type NewProject = Required<
+    Pick<Project, "slug" | "filename" | "title" | "tagline" | "description" | "period" | "role" | "stack" | "github" | "live">
+>;
 
-/*
- * Adds a project to the front of the array.
- *
- * Order is not decoration: it drives /work, the mobile home grid, and
- * sitemap.ts, and it is reverse chronological. A project being added is
- * almost always the newest one, so it goes first rather than last.
- *
- * `home` goes to the most open free spot on the desktop canvas; adjust it
- * by eye at /studio/desktop.
- *
- * The payload is shaped for the form's convenience, not trusted: setContent
- * runs it through the schema, which is what actually decides.
- */
 export async function addProject(input: NewProject): Promise<SaveResult> {
-    try {
+    return attempt(async () => {
         const projects = await getContentForWrite("projects");
 
         if (projects.some((project) => project.slug === input.slug)) {
@@ -89,22 +60,16 @@ export async function addProject(input: NewProject): Promise<SaveResult> {
         await setContent("projects", [{ ...input, home }, ...projects]);
 
         return { ok: true };
-    } catch (error) {
-        return { ok: false, error: describe(error) };
-    }
+    });
 }
 
-/*
- * `changes` is keyed by layout item id: project:<slug>, stack:<label>,
- * org:<label>, or resume. Only rows with a change are written, one at a time,
- * so a refusal part way leaves the earlier rows saved.
- */
+// Rows are written one at a time, so a refusal part way leaves the earlier rows saved.
 export async function saveDesktopLayout(
     changes: Record<string, Position>,
 ): Promise<SaveResult> {
     const moved = (id: string) => changes[id];
 
-    try {
+    return attempt(async () => {
         const [projects, stack, orgs, contact] = await Promise.all([
             getContentForWrite("projects"),
             getContentForWrite("stack"),
@@ -144,7 +109,5 @@ export async function saveDesktopLayout(
         }
 
         return { ok: true };
-    } catch (error) {
-        return { ok: false, error: describe(error) };
-    }
+    });
 }

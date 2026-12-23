@@ -9,12 +9,12 @@ import DesktopHero from "@/components/DesktopHero";
 import DesktopCanvas from "@/components/DesktopCanvas";
 import FolderIcon from "@/components/FolderIcon";
 import BackLink from "@/components/ui/BackLink";
-import Button from "@/components/ui/Button";
-import StatusText from "@/components/ui/StatusText";
+import SaveBar from "@/components/ui/SaveBar";
 import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
 import { useEscape } from "@/hooks/useEscape";
+import { useSave } from "@/hooks/useSave";
 import { useContent } from "@/components/ContentProvider";
-import type { ContactLink, Position } from "@/lib/content/schemas";
+import type { Position } from "@/lib/content/schemas";
 import { saveDesktopLayout } from "@/app/studio/work/actions";
 import {
     REFERENCE,
@@ -25,10 +25,14 @@ import {
     placeMissing,
     type ItemKind,
 } from "@/lib/desktop-layout";
-import { color, font, hairline, line, radius, surface, text } from "@/lib/theme";
+import { color, hairline, line, radius, surface, text } from "@/lib/theme";
 import { buttonReset } from "@/lib/styles";
 
 type Positions = Record<string, Position>;
+
+const ORIGIN: Position = { top: "0%", left: "0%" };
+
+const where = (at: Position) => `top ${at.top}, left ${at.left}`;
 
 const clamp = (value: number, min: number, max: number) =>
     Math.round(Math.min(max, Math.max(min, value)));
@@ -40,11 +44,10 @@ export default function DesktopArranger() {
     const [canvas, setCanvas] = useState(REFERENCE);
 
     const items = useMemo(
-        () => layoutItems({ projects, stack, orgs, resume: contact.resume as ContactLink }),
+        () => layoutItems({ projects, stack, orgs, resume: contact.resume }),
         [projects, stack, orgs, contact.resume],
     );
 
-    // Saved positions, plus a free spot for any project that has none yet.
     const initial = useMemo(() => {
         const saved: Positions = {};
         for (const item of items) if (item.at) saved[item.id] = item.at;
@@ -52,8 +55,7 @@ export default function DesktopArranger() {
     }, [items, bio.name]);
 
     const [positions, setPositions] = useState<Positions>(initial);
-    const [status, setStatus] = useState<{ tone: "neutral" | "error"; text: string }>();
-    const [saving, setSaving] = useState(false);
+    const saving = useSave();
     const [announcement, setAnnouncement] = useState("");
     const drag = useRef<{ id: string; x: number; y: number; top: number; left: number; moved: boolean }>(null);
     const justDragged = useRef(false);
@@ -70,17 +72,16 @@ export default function DesktopArranger() {
         const el = canvasRef.current;
         if (!item || !el) return;
         const rect = el.getBoundingClientRect();
-        const box = itemBox(item, { top: "0%", left: "0%" }, canvas);
+        const box = itemBox(item, ORIGIN, canvas);
         const moved = move(
             item.id,
             ((event.clientY - rect.top - box.h / 2) / canvas.height) * 100,
             ((event.clientX - rect.left - box.w / 2) / canvas.width) * 100,
         );
         setPicked(null);
-        if (moved) setAnnouncement(`${moved.item.label} placed: top ${moved.at.top}, left ${moved.at.left}`);
+        if (moved) setAnnouncement(`${moved.item.label} placed: ${where(moved.at)}`);
     }
 
-    // After a save refreshes the content, start again from the stored layout.
     const [base, setBase] = useState(initial);
     if (base !== initial) {
         setBase(initial);
@@ -112,29 +113,21 @@ export default function DesktopArranger() {
     function move(id: string, top: number, left: number) {
         const item = items.find((i) => i.id === id);
         if (!item) return;
-        const box = itemBox(item, { top: "0%", left: "0%" }, canvas);
+        const box = itemBox(item, ORIGIN, canvas);
         const at = {
             top: `${clamp(top, 6, 100 - (box.h / canvas.height) * 100)}%`,
             left: `${clamp(left, 0, 100 - (box.w / canvas.width) * 100)}%`,
         };
         setPositions((prev) => ({ ...prev, [id]: at }));
-        setStatus(undefined);
+        saving.clear();
         return { item, at };
     }
 
-    async function save() {
-        setSaving(true);
-        const result = await saveDesktopLayout(
-            Object.fromEntries(changed.map((item) => [item.id, positions[item.id]])),
+    function save() {
+        saving.save(
+            () => saveDesktopLayout(Object.fromEntries(changed.map((item) => [item.id, positions[item.id]]))),
+            (result) => { if (result.ok) router.refresh(); },
         );
-        setSaving(false);
-
-        if (result.ok) {
-            setStatus({ tone: "neutral", text: "Saved." });
-            router.refresh();
-        } else {
-            setStatus({ tone: "error", text: result.error });
-        }
     }
 
     const toolbar = (
@@ -156,28 +149,31 @@ export default function DesktopArranger() {
             }}
         >
             <BackLink href="/studio" style={{ margin: "-13px 0" }}>studio</BackLink>
-            <span style={{ ...text.label, color: color.inkSecondary, whiteSpace: "nowrap" }}>
-                {changed.length === 0 ? "Drag an icon, or click it then click a spot." : `${changed.length} unsaved`}
-            </span>
-            <StatusText tone={status?.tone}>{status?.text ?? ""}</StatusText>
+            {changed.length === 0 && (
+                <span style={{ ...text.label, color: color.inkSecondary, whiteSpace: "nowrap" }}>
+                    Drag an icon, or click it then click a spot.
+                </span>
+            )}
             <span role="status" className="sr-only">{announcement}</span>
-            <Button variant="quiet" disabled={changed.length === 0 || saving} onClick={() => setPositions(initial)}>
-                RESET
-            </Button>
-            <Button disabled={changed.length === 0 || saving} onClick={save}>
-                {saving ? "SAVING…" : "SAVE LAYOUT"}
-            </Button>
+            <SaveBar
+                state={saving}
+                dirty={changed.length > 0}
+                onSave={save}
+                onRevert={() => setPositions(initial)}
+                saveLabel="Save layout"
+                revertLabel="Reset"
+                unsaved={`${changed.length} unsaved`}
+            />
         </div>
     );
 
     return (
         <>
-            <p className="md:hidden" style={{ padding: "96px 24px", fontFamily: font.body, color: color.inkSecondary }}>
+            <p className="md:hidden" style={{ padding: "96px 24px", ...text.body, color: color.inkSecondary }}>
                 The desktop layout only shows on wider screens. Open this page on a laptop to arrange it.
             </p>
 
             <DesktopCanvas canvasRef={canvasRef} after={toolbar}>
-                    {/* What the homepage draws, at the positions being edited. Not clickable. */}
                     <div inert style={{ display: "contents", pointerEvents: "none" }}>
                         <StackOrbit positions={overrides("stack")} />
                         <OrgIcons positions={overrides("org")} />
@@ -206,7 +202,6 @@ export default function DesktopArranger() {
                         />
                     )}
 
-                    {/* One invisible handle over each icon, which is what gets dragged. */}
                     {items.map((item) => {
                         const at = positions[item.id];
                         if (!at) return null;
@@ -220,7 +215,7 @@ export default function DesktopArranger() {
                         return (
                             <button
                                 key={item.id}
-                                aria-label={`${item.label}, top ${at.top}, left ${at.left}. Arrow keys move it.`}
+                                aria-label={`${item.label}, ${where(at)}. Arrow keys move it.`}
                                 aria-pressed={picked === item.id}
                                 onPointerDown={(event) => {
                                     event.currentTarget.setPointerCapture(event.pointerId);
@@ -284,7 +279,7 @@ export default function DesktopArranger() {
                                     event.preventDefault();
                                     const moved = move(item.id, parseFloat(at.top) + d[0], parseFloat(at.left) + d[1]);
                                     if (moved) {
-                                        setAnnouncement(`${moved.item.label}: top ${moved.at.top}, left ${moved.at.left}`);
+                                        setAnnouncement(`${moved.item.label}: ${where(moved.at)}`);
                                     }
                                 }}
                                 style={{
@@ -299,24 +294,15 @@ export default function DesktopArranger() {
                                     touchAction: "none",
                                 }}
                             >
-                                {picked === item.id && (
+                                {(picked === item.id || crowded) && (
                                     <span
                                         aria-hidden="true"
                                         style={{
                                             position: "absolute",
                                             inset: "-5px",
-                                            border: `2px solid ${color.pinkText}`,
-                                            borderRadius: radius.small,
-                                        }}
-                                    />
-                                )}
-                                {crowded && picked !== item.id && (
-                                    <span
-                                        aria-hidden="true"
-                                        style={{
-                                            position: "absolute",
-                                            inset: "-5px",
-                                            border: `1px dashed ${color.pinkText}`,
+                                            border: picked === item.id
+                                                ? `2px solid ${color.pinkText}`
+                                                : `1px dashed ${color.pinkText}`,
                                             borderRadius: radius.small,
                                         }}
                                     />

@@ -32,16 +32,9 @@ type NodeProps = {
     path: Path;
     label: string;
     issues: SaveIssue[];
-    /** Skip the labelled group, because a card or the page already frames it. */
     bare?: boolean;
 };
 
-/*
- * Draws a form for any content key from its JSON Schema. The value in and the
- * value out are the same JSON the raw editor holds, so saving is unchanged.
- * Fields marked `hidden` are not drawn but are kept, because every edit copies
- * the object it changes rather than rebuilding it.
- */
 export default function SchemaForm({
     schema,
     value,
@@ -65,9 +58,9 @@ function Node(props: NodeProps) {
 
     switch (shape.kind) {
         case "string":
-            return <TextNode {...props} />;
+            return <InputNode {...props} />;
         case "number":
-            return <NumberNode {...props} />;
+            return <InputNode {...props} number />;
         case "boolean":
             return <BooleanNode {...props} />;
         case "object":
@@ -85,7 +78,7 @@ function Node(props: NodeProps) {
 
 const idName = (path: Path) => path.join("-") || "root";
 
-function TextNode({ schema, value, onChange, path, label, issues }: NodeProps) {
+function InputNode({ schema, value, onChange, path, label, issues, number }: NodeProps & { number?: boolean }) {
     return (
         <div>
             <Field
@@ -93,27 +86,18 @@ function TextNode({ schema, value, onChange, path, label, issues }: NodeProps) {
                 name={idName(path)}
                 label={label}
                 hint={schema.description}
-                value={typeof value === "string" ? value : ""}
-                onChange={onChange}
-                multiline={schema.multiline}
-                rows={4}
-            />
-            <Errors issues={issuesAt(issues, path)} />
-        </div>
-    );
-}
-
-function NumberNode({ schema, value, onChange, path, label, issues }: NodeProps) {
-    return (
-        <div>
-            <Field
-                idPrefix="cf"
-                name={idName(path)}
-                label={label}
-                hint={schema.description}
-                type="number"
-                value={typeof value === "number" ? String(value) : ""}
-                onChange={(text) => onChange(text.trim() === "" ? "" : Number(text))}
+                {...(number
+                    ? {
+                          type: "number",
+                          value: typeof value === "number" ? String(value) : "",
+                          onChange: (text: string) => onChange(text.trim() === "" ? "" : Number(text)),
+                      }
+                    : {
+                          value: typeof value === "string" ? value : "",
+                          onChange,
+                          multiline: schema.multiline,
+                          rows: 4,
+                      })}
             />
             <Errors issues={issuesAt(issues, path)} />
         </div>
@@ -176,12 +160,9 @@ function ObjectNode({ schema, value, onChange, path, label, issues, bare }: Node
                 return required.has(key) ? (
                     <div key={key}>{node}</div>
                 ) : (
-                    <div key={key} style={{ display: "grid", gap: "8px", justifyItems: "start" }}>
-                        <div style={{ width: "100%" }}>{node}</div>
-                        <Button type="button" variant="quiet" onClick={() => setKey(key, undefined)}>
-                            Remove {name.toLowerCase()}
-                        </Button>
-                    </div>
+                    <Removable key={key} action={`Remove ${name.toLowerCase()}`} onRemove={() => setKey(key, undefined)}>
+                        {node}
+                    </Removable>
                 );
             })}
 
@@ -291,14 +272,9 @@ function NullableNode({ inner, value, onChange, label, ...rest }: NodeProps & { 
     }
 
     return (
-        <div style={{ display: "grid", gap: "8px", justifyItems: "start" }}>
-            <div style={{ width: "100%" }}>
-                <Node {...rest} schema={inner} value={value} onChange={onChange} label={label} />
-            </div>
-            <Button type="button" variant="quiet" onClick={() => onChange(null)}>
-                Clear {label.toLowerCase()}
-            </Button>
-        </div>
+        <Removable action={`Clear ${label.toLowerCase()}`} onRemove={() => onChange(null)}>
+            <Node {...rest} schema={inner} value={value} onChange={onChange} label={label} />
+        </Removable>
     );
 }
 
@@ -331,6 +307,17 @@ function ChoiceNode({
             </div>
 
             <Node {...rest} schema={variants[current]} value={value} onChange={onChange} label={label} />
+        </div>
+    );
+}
+
+function Removable({ action, onRemove, children }: { action: string; onRemove: () => void; children: ReactNode }) {
+    return (
+        <div style={{ display: "grid", gap: "8px", justifyItems: "start" }}>
+            <div style={{ width: "100%" }}>{children}</div>
+            <Button type="button" variant="quiet" onClick={onRemove}>
+                {action}
+            </Button>
         </div>
     );
 }

@@ -1,4 +1,5 @@
 import "server-only";
+import { notFound } from "next/navigation";
 import { createNeonAuth } from "@neon/auth/next/server";
 import { UnauthorizedError } from "@/lib/auth/errors";
 import { env } from "@/lib/env";
@@ -26,4 +27,11 @@ export async function currentUser() {
     const { data: session } = await auth.getSession();
     const user = session?.user;
     return user && isOwner(user.id) ? user : null;
+}
+
+// The page gate only. Writes are still checked by requireSession.
+export async function studioUser() {
+    const user = await currentUser();
+    if (!user) notFound();
+    return user;
 }

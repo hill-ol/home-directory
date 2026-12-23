@@ -1,11 +1,14 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { addProject, type NewProject } from "@/app/studio/work/actions";
 import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
+import TextIcon from "@/components/ui/TextIcon";
+import { Plus } from "@phosphor-icons/react/ssr";
 import StatusText from "@/components/ui/StatusText";
+import { useSave } from "@/hooks/useSave";
 import { color, text } from "@/lib/theme";
 
 const EMPTY: NewProject = {
@@ -14,13 +17,8 @@ const EMPTY: NewProject = {
     github: "", live: "",
 };
 
-/*
- * Derives a slug from the title the way the existing ones read: lowercase,
- * punctuation dropped, runs of anything else collapsed to single hyphens.
- * It only fills the field until the field is touched, because the slug is
- * the key the rest of the site joins on, and renaming one later is refused
- * while a research entry points at it.
- */
+type TextKey = Exclude<keyof NewProject, "stack">;
+
 function slugify(title: string): string {
     return title
         .toLowerCase()
@@ -33,24 +31,23 @@ export default function AddProjectForm() {
     const [form, setForm] = useState<NewProject>(EMPTY);
     const [stackText, setStackText] = useState("");
     const [slugTouched, setSlugTouched] = useState(false);
-    const [error, setError] = useState<string | null>(null);
     const [added, setAdded] = useState<string | null>(null);
-    const [pending, startTransition] = useTransition();
+    const saving = useSave();
 
-    /*
-     * Closing keeps whatever has been typed. Escape and the close button both
-     * reach here, and losing a half-written description to a stray keypress
-     * would be worse than a draft still waiting when you reopen. Only a
-     * successful add clears the form.
-     */
     const close = () => setOpen(false);
 
-    const set = (key: keyof NewProject, value: string) =>
+    const set = (key: TextKey, value: string) =>
         setForm((previous) => ({ ...previous, [key]: value }));
+
+    const bind = (name: TextKey) => ({
+        idPrefix: "add",
+        name,
+        value: form[name],
+        onChange: (value: string) => set(name, value),
+    });
 
     function onSubmit(event: React.FormEvent) {
         event.preventDefault();
-        setError(null);
         setAdded(null);
 
         const payload: NewProject = {
@@ -59,20 +56,17 @@ export default function AddProjectForm() {
             stack: stackText.split(",").map((s) => s.trim()).filter(Boolean),
         };
 
-        startTransition(async () => {
-            const result = await addProject(payload);
-
-            if (result.ok) {
+        saving.save(
+            () => addProject(payload),
+            (result) => {
+                if (!result.ok) return;
                 setForm(EMPTY);
                 setStackText("");
                 setSlugTouched(false);
                 setAdded(payload.title);
                 setOpen(false);
-                return;
-            }
-
-            setError(result.error);
-        });
+            },
+        );
     }
 
     return (
@@ -84,7 +78,7 @@ export default function AddProjectForm() {
             flexWrap: "wrap",
         }}>
             <Button size="md" onClick={() => { setOpen(true); setAdded(null); }}>
-                + ADD A PROJECT
+                <TextIcon icon={Plus} side="before" />Add a project
             </Button>
 
             <StatusText>{added ? `Added ${added}.` : ""}</StatusText>
@@ -103,74 +97,52 @@ export default function AddProjectForm() {
                         display: "grid", gap: "16px",
                         gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
                     }}>
-                        <Field idPrefix="add" name="title" required
-                            value={form.title}
-                            onChange={(v) => set("title", v)} />
+                        <Field {...bind("title")} required />
 
                         <Field idPrefix="add" name="slug" required
                             hint="the URL, and the key research joins on"
                             value={slugTouched ? form.slug : slugify(form.title)}
                             onChange={(v) => { setSlugTouched(true); set("slug", v); }} />
 
-                        <Field idPrefix="add" name="filename" required
-                            hint="a real extension, such as app.tsx"
-                            value={form.filename}
-                            onChange={(v) => set("filename", v)} />
+                        <Field {...bind("filename")} required hint="a real extension, such as app.tsx" />
 
-                        <Field idPrefix="add" name="period" required
-                            hint="such as Spring 2026"
-                            value={form.period}
-                            onChange={(v) => set("period", v)} />
+                        <Field {...bind("period")} required hint="such as Spring 2026" />
 
-                        <Field idPrefix="add" name="role" required
-                            value={form.role}
-                            onChange={(v) => set("role", v)} />
+                        <Field {...bind("role")} required />
 
                         <Field idPrefix="add" name="stack"
                             hint="comma separated"
                             value={stackText}
                             onChange={setStackText} />
 
-                        <Field idPrefix="add" name="github" type="url"
-                            hint="optional"
-                            value={form.github}
-                            onChange={(v) => set("github", v)} />
+                        <Field {...bind("github")} type="url" hint="optional" />
 
-                        <Field idPrefix="add" name="live" type="url"
-                            hint="optional"
-                            value={form.live}
-                            onChange={(v) => set("live", v)} />
+                        <Field {...bind("live")} type="url" hint="optional" />
                     </div>
 
-                    <Field idPrefix="add" name="tagline" required
-                        hint="one line, shown on the work list"
-                        value={form.tagline}
-                        onChange={(v) => set("tagline", v)} />
+                    <Field {...bind("tagline")} required hint="one line, shown on the work list" />
 
-                    <Field idPrefix="add" name="description" required multiline
-                        hint="the long prose on the project page"
-                        value={form.description}
-                        onChange={(v) => set("description", v)} />
+                    <Field {...bind("description")} required multiline hint="the long prose on the project page" />
 
                     <p style={{
                         ...text.meta,
                         color: color.inkSecondary, margin: 0,
                     }}>
                         Goes to the top of the list, so it leads work, the mobile
-                        grid and the sitemap. It will not appear on the desktop
-                        canvas, which is still placed by hand.
+                        grid and the sitemap. Its folder takes a free spot on the
+                        desktop, which you can move at studio/desktop.
                     </p>
 
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                        <Button type="submit" disabled={pending}>
-                            {pending ? "ADDING…" : "ADD PROJECT"}
+                        <Button type="submit" disabled={saving.pending}>
+                            {saving.pending ? "Adding…" : "Add project"}
                         </Button>
 
-                        <Button type="button" variant="quiet" disabled={pending} onClick={close}>
-                            CANCEL
+                        <Button type="button" variant="quiet" disabled={saving.pending} onClick={close}>
+                            Cancel
                         </Button>
 
-                        <StatusText tone="error">{error}</StatusText>
+                        <StatusText tone="error">{saving.error}</StatusText>
                     </div>
                 </form>
             </Modal>

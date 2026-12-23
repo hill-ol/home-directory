@@ -1,7 +1,21 @@
 import { ZodError } from "zod";
 import { UnauthorizedError } from "@/lib/auth/errors";
 
-export type SaveResult = { ok: true } | { ok: false; error: string };
+export type Path = (string | number)[];
+
+export type SaveIssue = { path: Path; message: string };
+
+type SaveFailure = { ok: false; error: string; issues?: SaveIssue[] };
+
+export type SaveResult<T extends object = object> = ({ ok: true } & T) | SaveFailure;
+
+export async function attempt<R extends SaveResult>(run: () => Promise<R>): Promise<R | SaveFailure> {
+    try {
+        return await run();
+    } catch (error) {
+        return { ok: false, error: describeSaveError(error), issues: saveIssues(error) };
+    }
+}
 
 export function describeSaveError(error: unknown): string {
     if (error instanceof UnauthorizedError) return "Your session has expired. Sign in again.";
@@ -14,10 +28,6 @@ export function describeSaveError(error: unknown): string {
 
     return error instanceof Error ? error.message : "Something went wrong.";
 }
-
-export type Path = (string | number)[];
-
-export type SaveIssue = { path: Path; message: string };
 
 export function saveIssues(error: unknown): SaveIssue[] {
     if (!(error instanceof ZodError)) return [];

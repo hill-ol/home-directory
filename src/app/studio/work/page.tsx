@@ -1,29 +1,17 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { currentUser } from "@/lib/auth/server";
+import { studioUser } from "@/lib/auth/server";
 import { getSiteContent } from "@/lib/content/site";
 import WorkRow from "@/components/work/WorkRow";
 import DescriptionEditor from "@/components/work/DescriptionEditor";
 import AddProjectForm from "@/components/work/AddProjectForm";
+import InlineLink from "@/components/ui/InlineLink";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
-import { color } from "@/lib/theme";
 
-/*
- * Always dynamic: it reads the session cookie. That is the whole reason the
- * editor lives here rather than on /work, which stays statically rendered
- * and carries none of this code.
- */
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Edit work" };
 
 export default async function StudioWorkPage() {
-    /*
-     * The middleware proves there is a session; it does not prove whose. A
-     * non-owner gets the 404 they would have got if the route did not exist.
-     */
-    const user = await currentUser();
-    if (!user) notFound();
+    const user = await studioUser();
 
     const { projects } = await getSiteContent();
 
@@ -32,7 +20,7 @@ export default async function StudioWorkPage() {
             <PageHeader title="Edit projects">
                 Signed in as {user.email}. Saving republishes immediately,
                 so check it on{" "}
-                <Link href="/work" style={{ color: color.pinkText }}>work</Link>{" "}
+                <InlineLink href="/work">work</InlineLink>{" "}
                 afterwards.
             </PageHeader>
 
