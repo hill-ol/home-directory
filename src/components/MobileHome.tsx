@@ -10,13 +10,16 @@ import OrgTile from "@/components/OrgTile";
 import ResumeIcon from "@/components/ResumeIcon";
 import SectionLabel from "@/components/SectionLabel";
 import StackGlyph from "@/components/glyphs/StackGlyph";
-import { useContent } from "@/components/ContentProvider";
+import { type SiteContent, useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";
 import { ENTER } from "@/lib/entrance";
 import { color, text } from "@/lib/theme";
 import { intro } from "@/lib/bio-text";
+import { ICON_SIZE } from "@/lib/desktop-layout";
 
-function MobileStackIcon({ path, hex, label }: { path: string; hex: string; label: string }) {
+type StackMark = Pick<SiteContent["stack"][number], "path" | "hex" | "label">;
+
+function MobileStackIcon({ path, hex, label }: StackMark) {
     const [active, setActive] = useState(false);
     return (
         <motion.div
@@ -29,8 +32,8 @@ function MobileStackIcon({ path, hex, label }: { path: string; hex: string; labe
                 animate={{ scale: active ? 1.1 : 1 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
             >
-                <IconTile active={active} accent={`#${hex}`}>
-                    <StackGlyph path={path} hex={hex} active={active}/>
+                <IconTile active={active} accent={hex}>
+                    <StackGlyph path={path} hex={hex} size={ICON_SIZE.mark} active={active}/>
                 </IconTile>
             </motion.div>
             <HoverLabel active={active}>{label}</HoverLabel>

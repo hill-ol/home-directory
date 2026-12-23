@@ -4,12 +4,15 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
+import { FOLDER_FILL } from "@/components/glyphs/FolderGlyph";
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/ContentProvider";
 import { useEscape } from "@/hooks/useEscape";
 import { color, font, hairline, line, radius, surface, text } from "@/lib/theme";
+import { ICON_SIZE } from "@/lib/desktop-layout";
 
 const rotations = [-14, -5, 5, 15];
+const LINK_ICON = 80;
 
 export default function TakeWhatYouNeed() {
     const { contact } = useContent();
@@ -32,7 +35,6 @@ export default function TakeWhatYouNeed() {
 
     return (
         <>
-            {/* Blur backdrop */}
             <div
                 onClick={() => setOpen(false)}
                 style={{
@@ -49,17 +51,7 @@ export default function TakeWhatYouNeed() {
                 }}
             />
 
-            {/*
-             * Folder popup.
-             *
-             * inert while closed, and that is not optional. The folder is
-             * hidden with opacity alone so it can fade, but neither opacity 0
-             * nor pointerEvents: none takes an element out of the tab order,
-             * so without this the four contact links sit in the tab sequence
-             * ahead of the button that reveals them: a keyboard user lands on
-             * four invisible stops. inert also drops the subtree from the
-             * accessibility tree, so screen readers skip it too.
-             */}
+            {/* inert, not just opacity: hidden links must leave the tab order and the accessibility tree. */}
             <div
                 id="reach-out-links"
                 inert={!open}
@@ -78,18 +70,16 @@ export default function TakeWhatYouNeed() {
                     transition: "opacity 0.45s ease, transform 0.45s ease",
                 }}
             >
-                {/* LAYER 1 — folder back */}
                 <svg
                     width="340" height="300" viewBox="0 0 340 300" fill="none"
                     style={{ position: "absolute", top: 0, left: 0, zIndex: 1 }}
                 >
                     <path
                         d="M16,300 Q4,300 4,288 L4,48 Q4,36 16,36 L108,36 Q116,36 120,44 L130,60 Q134,68 142,68 L324,68 Q336,68 336,80 L336,288 Q336,300 324,300 Z"
-                        fill={color.pinkDark}
+                        fill={FOLDER_FILL.tab}
                     />
                 </svg>
 
-                {/* LAYER 2 — icons */}
                 <div
                     style={{
                         position: "absolute",
@@ -127,7 +117,6 @@ export default function TakeWhatYouNeed() {
                                     transformOrigin: "bottom center",
                                 }}
                             >
-                                {/* Label above icon */}
                                 <span
                                     style={{
                                         ...text.label,
@@ -138,20 +127,19 @@ export default function TakeWhatYouNeed() {
                   {c.label}
                 </span>
 
-                                {/* Icon — 80px */}
                                 {c.icon ? (
                                     <Image
                                         src={c.icon}
                                         alt=""
-                                        width={80}
-                                        height={80}
+                                        width={LINK_ICON}
+                                        height={LINK_ICON}
                                         style={{ objectFit: "contain", borderRadius: radius.pill }}
                                     />
                                 ) : (
                                     <div
                                         style={{
-                                            width: "80px",
-                                            height: "80px",
+                                            width: `${LINK_ICON}px`,
+                                            height: `${LINK_ICON}px`,
                                             borderRadius: radius.pill,
                                             backgroundColor: color.card,
                                             border: hairline(line.card),
@@ -162,7 +150,7 @@ export default function TakeWhatYouNeed() {
                                             flexShrink: 0,
                                         }}
                                     >
-                                        <PdfGlyph />
+                                        <PdfGlyph width={ICON_SIZE.pdf.width} />
                                     </div>
                                 )}
                             </a>
@@ -170,12 +158,11 @@ export default function TakeWhatYouNeed() {
                     })}
                 </div>
 
-                {/* LAYER 3 — folder front face */}
                 <svg
                     width="340" height="300" viewBox="0 0 340 300" fill="none"
                     style={{ position: "absolute", top: 0, left: 0, zIndex: 3, pointerEvents: "none" }}
                 >
-                    <rect x="4" y="72" width="332" height="228" rx="10" fill={color.pink}/>
+                    <rect x="4" y="72" width="332" height="228" rx="10" fill={FOLDER_FILL.body}/>
                     <text
                         x="170" y="192"
                         textAnchor="middle"
@@ -188,7 +175,6 @@ export default function TakeWhatYouNeed() {
                 </svg>
             </div>
 
-            {/* Floating pill */}
             <button
                 ref={buttonRef}
                 aria-expanded={open}

@@ -27,6 +27,6 @@ export function resolveStackIcons(
             return [];
         }
 
-        return [{ ...item, path: icon.path, hex: icon.hex }];
+        return [{ ...item, path: icon.path, hex: `#${icon.hex}` }];
     });
 }

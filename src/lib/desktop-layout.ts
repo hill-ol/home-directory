@@ -29,6 +29,7 @@ export const ICON_SIZE = {
     folder: { width: 96, height: 78 },
     tile: 44,
     pdf: { width: 44, height: 52 },
+    mark: 22,
 };
 
 const SIZES: Record<ItemKind, { w: number; h: number; char: number }> = {

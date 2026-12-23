@@ -14,9 +14,8 @@ export const color = {
 
     surfaceSunken: "#E8E4DC",
     rule: "#D3CEC9",
+    white: "#FFFFFF",
 } as const;
-
-const WHITE = "#FFFFFF";
 
 export function alpha(hex: string, opacity: number): string {
     const rgb = parseInt(hex.slice(1), 16);
@@ -44,10 +43,10 @@ export const shade = {
 } as const;
 
 export const onAccent = {
-    muted: alpha(WHITE, 0.7),
-    scrim: alpha(WHITE, 0.25),
-    scrimHover: alpha(WHITE, 0.4),
-    faint: alpha(WHITE, 0.15),
+    muted: alpha(color.white, 0.7),
+    scrim: alpha(color.white, 0.25),
+    scrimHover: alpha(color.white, 0.4),
+    faint: alpha(color.white, 0.15),
 } as const;
 
 export function hairline(lineColor: string): string {

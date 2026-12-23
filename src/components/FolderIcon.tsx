@@ -21,20 +21,18 @@ const variants: Record<
     FolderVariant,
     {
         width: number;
-        height: number;
         labelSize: string;
         tapScale?: number;
         zIndex?: number;
     }
 > = {
     desktop: {
-        ...ICON_SIZE.folder,
+        width: ICON_SIZE.folder.width,
         labelSize: size.label,
         zIndex: 6,
     },
     mobile: {
         width: 64,
-        height: 52,
         labelSize: size.caption,
         tapScale: 0.95,
     },
@@ -62,7 +60,7 @@ export default function FolderIcon({
 }: FolderIconProps) {
     const [hovered, setHovered] = useState(false);
 
-    const { width, height, labelSize, tapScale, zIndex } =
+    const { width, labelSize, tapScale, zIndex } =
         variants[variant];
     const enter = useEntrance(position ? iconDelay(position) : null);
 
@@ -106,7 +104,6 @@ export default function FolderIcon({
             >
                 <FolderGlyph
                     width={width}
-                    height={height}
                     hovered={hovered}
                 />
             </motion.div>

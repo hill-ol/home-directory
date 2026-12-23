@@ -5,10 +5,11 @@ import { useState } from "react";
 import HoverLabel from "@/components/HoverLabel";
 import IconTile from "@/components/IconTile";
 import StackGlyph from "@/components/glyphs/StackGlyph";
-import { useContent } from "@/components/ContentProvider";
+import { type SiteContent, useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";
 import type { Position } from "@/lib/content/schemas";
 import { iconDelay } from "@/lib/entrance";
+import { ICON_SIZE } from "@/lib/desktop-layout";
 
 function OrbitIcon({
     path,
@@ -17,10 +18,7 @@ function OrbitIcon({
     at,
     hovered,
     onHover,
-}: {
-    path: string;
-    hex: string;
-    label: string;
+}: Pick<SiteContent["stack"][number], "path" | "hex" | "label"> & {
     at: Position;
     hovered: boolean;
     onHover: (label: string | null) => void;
@@ -63,6 +61,7 @@ function OrbitIcon({
                     <StackGlyph
                         path={path}
                         hex={hex}
+                        size={ICON_SIZE.mark}
                         active={hovered}
                     />
                 </IconTile>

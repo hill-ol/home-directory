@@ -121,6 +121,16 @@ button {
   }
 }
 
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.loading-pulse {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
 a,
 button {
   touch-action: manipulation;

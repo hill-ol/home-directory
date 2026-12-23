@@ -32,40 +32,28 @@ export async function GET() {
                     position: "relative",
                 }}
             >
-                {/* Large folder — right side, drawn at native resolution */}
                 <div style={{
                     position: "absolute",
                     right: "80px",
                     top: "50%",
-                    marginTop: "-180px",
+                    marginTop: "-146px",
                     display: "flex",
                 }}>
-                    <FolderGlyph
-                        width={360}
-                        height={292}
-                        preserveAspectRatio="xMidYMid meet"
-                    />
+                    <FolderGlyph width={360} />
                 </div>
 
-                {/* Ghost folder top right */}
                 <div style={{
                     position: "absolute",
                     right: "360px",
-                    top: "72px",
+                    top: "40px",
                     display: "flex",
                     opacity: 0.2,
                 }}>
-                    <FolderGlyph
-                        width={120}
-                        height={98}
-                        preserveAspectRatio="xMidYMid meet"
-                    />
+                    <FolderGlyph width={120} />
                 </div>
 
-                {/* Left content */}
                 <div style={{ display: "flex", flexDirection: "column", maxWidth: "580px" }}>
 
-                    {/* Pink bar */}
                     <div style={{
                         width: "40px",
                         height: "4px",
@@ -74,7 +62,6 @@ export async function GET() {
                         marginBottom: "32px",
                     }} />
 
-                    {/* Name */}
                     <div style={{
                         fontSize: "100px",
                         fontWeight: 400,
@@ -87,7 +74,6 @@ export async function GET() {
                         {bio.name}
                     </div>
 
-                    {/* Role */}
                     <div style={{
                         fontSize: "28px",
                         color: color.inkSecondary,
@@ -99,7 +85,6 @@ export async function GET() {
                         {introInline(bio)}
                     </div>
 
-                    {/* Tags */}
                     <div style={{ display: "flex", gap: "10px" }}>
                         {["TypeScript", "Next.js", "Java", "Python"].map(tag => (
                             <div key={tag} style={{

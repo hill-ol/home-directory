@@ -6,6 +6,7 @@ import FolderGlyph from "@/components/glyphs/FolderGlyph";
 import PillLink from "@/components/ui/PillLink";
 import { color, font, onAccent, text } from "@/lib/theme";
 import FadeIn from "@/components/ui/FadeIn";
+import { ICON_SIZE } from "@/lib/desktop-layout";
 
 export default function NotFound() {
     return (
@@ -22,15 +23,13 @@ export default function NotFound() {
                 textAlign: "center",
             }}
         >
-            {/* Folder — slightly open / tilted */}
             <motion.div
                 initial={{ rotate: -4, scale: 0.9 }}
                 animate={{ rotate: 0, scale: 1 }}
                 transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
                 style={{ marginBottom: "32px" }}
             >
-                <FolderGlyph width={96} height={78}>
-                    {/* Question mark inside folder */}
+                <FolderGlyph width={ICON_SIZE.folder.width}>
                     <text
                         x="48"
                         y="56"
@@ -42,7 +41,6 @@ export default function NotFound() {
                 </FolderGlyph>
             </motion.div>
 
-            {/* Heading */}
             <h1 style={{
                 ...text.h1,
                 color: color.ink,
@@ -50,7 +48,6 @@ export default function NotFound() {
                 margin: "0 0 16px 0",
             }}>this file doesn&apos;t exist</h1>
 
-            {/* Subtext */}
             <p style={{
                 ...text.body,
                 color: color.inkSecondary,
@@ -60,7 +57,6 @@ export default function NotFound() {
                 or never existed in the first place.
             </p>
 
-            {/* Back link */}
             <PillLink href="/" size="md" back>back to desktop</PillLink>
         </FadeIn>
     );

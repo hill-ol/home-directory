@@ -6,9 +6,9 @@ import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";
 import { iconDelay } from "@/lib/entrance";
-import { RESUME_DEFAULT } from "@/lib/desktop-layout";
+import { ICON_SIZE, RESUME_DEFAULT } from "@/lib/desktop-layout";
 import type { Position } from "@/lib/content/schemas";
-import { color, font, size } from "@/lib/theme";
+import { color, text } from "@/lib/theme";
 
 export default function ResumeIcon({
     variant = "desktop",
@@ -46,17 +46,11 @@ export default function ResumeIcon({
                 ...enter.style,
             }}
         >
-            {/*
-             * The wordmark keeps its readable accent rather than swapping on
-             * hover: both brand pinks fall below AA on white. Hover is already
-             * signalled by the 1.06 scale and the filename darkening.
-             */}
-            <PdfGlyph />
+            <PdfGlyph width={ICON_SIZE.pdf.width} />
 
             <span
                 style={{
-                    fontFamily: font.body,
-                    fontSize: desktop ? size.label : size.caption,
+                    ...(desktop ? text.label : text.caption),
                     color: hovered ? color.ink : color.inkSecondary,
                     transition: "color 0.2s ease",
                     whiteSpace: "nowrap",
