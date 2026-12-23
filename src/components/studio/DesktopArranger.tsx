@@ -2,18 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import StackOrbit from "@/components/StackOrbit";
-import OrgIcons from "@/components/OrgIcons";
-import ResumeIcon from "@/components/ResumeIcon";
-import DesktopHero from "@/components/DesktopHero";
-import DesktopCanvas from "@/components/DesktopCanvas";
-import FolderIcon from "@/components/FolderIcon";
+import StackOrbit from "@/components/desktop/StackOrbit";
+import OrgIcons from "@/components/desktop/OrgIcons";
+import ResumeIcon from "@/components/desktop/ResumeIcon";
+import Hero from "@/components/desktop/Hero";
+import DesktopCanvas from "@/components/desktop/DesktopCanvas";
+import FolderIcon from "@/components/desktop/FolderIcon";
 import BackLink from "@/components/ui/BackLink";
 import SaveBar from "@/components/ui/SaveBar";
 import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
 import { useEscape } from "@/hooks/useEscape";
 import { useSave } from "@/hooks/useSave";
-import { useContent } from "@/components/ContentProvider";
+import { useContent } from "@/components/providers/ContentProvider";
 import type { Position } from "@/lib/content/schemas";
 import { saveDesktopLayout } from "@/app/studio/work/actions";
 import {
@@ -27,6 +27,7 @@ import {
 } from "@/lib/desktop-layout";
 import { color, hairline, line, radius, surface, text } from "@/lib/theme";
 import { buttonReset } from "@/lib/styles";
+import { clamp } from "@/lib/clamp";
 
 type Positions = Record<string, Position>;
 
@@ -34,8 +35,6 @@ const ORIGIN: Position = { top: "0%", left: "0%" };
 
 const where = (at: Position) => `top ${at.top}, left ${at.left}`;
 
-const clamp = (value: number, min: number, max: number) =>
-    Math.round(Math.min(max, Math.max(min, value)));
 
 export default function DesktopArranger() {
     const router = useRouter();
@@ -115,8 +114,8 @@ export default function DesktopArranger() {
         if (!item) return;
         const box = itemBox(item, ORIGIN, canvas);
         const at = {
-            top: `${clamp(top, 6, 100 - (box.h / canvas.height) * 100)}%`,
-            left: `${clamp(left, 0, 100 - (box.w / canvas.width) * 100)}%`,
+            top: `${Math.round(clamp(top, 6, 100 - (box.h / canvas.height) * 100))}%`,
+            left: `${Math.round(clamp(left, 0, 100 - (box.w / canvas.width) * 100))}%`,
         };
         setPositions((prev) => ({ ...prev, [id]: at }));
         saving.clear();
@@ -191,7 +190,7 @@ export default function DesktopArranger() {
                                 />
                             );
                         })}
-                        <DesktopHero />
+                        <Hero />
                     </div>
 
                     {picked && (

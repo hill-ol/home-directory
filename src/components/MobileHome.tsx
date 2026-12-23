@@ -1,35 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
 
-import FolderIcon from "@/components/FolderIcon";
-import HoverLabel from "@/components/HoverLabel";
-import IconTile from "@/components/IconTile";
-import OrgTile from "@/components/OrgTile";
-import ResumeIcon from "@/components/ResumeIcon";
+import FolderIcon from "@/components/desktop/FolderIcon";
+import Hero from "@/components/desktop/Hero";
+import HoverLabel from "@/components/desktop/HoverLabel";
+import IconTile from "@/components/desktop/IconTile";
+import OrgTile from "@/components/desktop/OrgTile";
+import ResumeIcon from "@/components/desktop/ResumeIcon";
 import SectionLabel from "@/components/ui/SectionLabel";
 import StackGlyph from "@/components/glyphs/StackGlyph";
-import { type SiteContent, useContent } from "@/components/ContentProvider";
-import { useEntrance } from "@/components/HomeEntrance";
+import { type SiteContent, useContent } from "@/components/providers/ContentProvider";
+import { useEntrance } from "@/components/desktop/HomeEntrance";
 import { ENTER } from "@/lib/entrance";
-import { color, text } from "@/lib/theme";
-import { intro } from "@/lib/bio-text";
-import { ICON_SIZE } from "@/lib/desktop-layout";
+import { color } from "@/lib/theme";
+import { ICON_HOVER, ICON_SIZE } from "@/lib/desktop-layout";
+import { useCanvasIcon } from "@/components/desktop/useCanvasIcon";
 
 type StackMark = Pick<SiteContent["stack"][number], "path" | "hex" | "label">;
 
 function MobileStackIcon({ path, hex, label }: StackMark) {
-    const [active, setActive] = useState(false);
+    const { hovered: active, hover, style } = useCanvasIcon(undefined);
     return (
-        <motion.div
-            style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}
-            whileTap={{ scale: 0.92 }}
-            onPointerEnter={() => setActive(true)}
-            onPointerLeave={() => setActive(false)}
-        >
+        <motion.div style={{ ...style, gap: "4px" }} whileTap={{ scale: 0.92 }} {...hover}>
             <motion.div
-                animate={{ scale: active ? 1.1 : 1 }}
+                animate={{ scale: active ? ICON_HOVER.tile : 1 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
             >
                 <IconTile active={active} accent={hex}>
@@ -46,9 +41,7 @@ interface Props {
 }
 
 export default function MobileHome({ onFolderClick }: Props) {
-    const { bio, orgs, projects, stack } = useContent();
-    const nameEnter = useEntrance(ENTER.name);
-    const introEnter = useEntrance(ENTER.intro);
+    const { orgs, projects, stack } = useContent();
     const projectsEnter = useEntrance(ENTER.icons);
     const stackEnter = useEntrance(ENTER.stack);
     const orgsEnter = useEntrance(ENTER.orgs);
@@ -61,35 +54,7 @@ export default function MobileHome({ onFolderClick }: Props) {
         }}>
             <div style={{ padding: "0 24px", display: "flex", flexDirection: "column", gap: "40px" }}>
 
-                {/* Hero: name + bio */}
-                <div style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: "24px",
-                    paddingTop: "16px",
-                }}>
-                    {/* Name + bio */}
-                    <div style={{ textAlign: "center" }}>
-                        <h1 className={nameEnter.className} style={{
-                            ...text.heading,
-                            fontSize: "44px",
-                            color: color.ink,
-                            lineHeight: 1.0,
-                            margin: "0 0 10px 0",
-                            ...nameEnter.style,
-                        }}>{bio.name}</h1>
-                        <p className={introEnter.className} style={{
-                            ...text.body,
-                            color: color.inkSecondary,
-                            margin: 0,
-                            maxWidth: "320px",
-                            ...introEnter.style,
-                        }}>
-                            {intro(bio)}
-                        </p>
-                    </div>
-                </div>
+                <Hero variant="mobile" />
 
                 {/* Projects */}
                 <div {...projectsEnter}>

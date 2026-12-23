@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
-import Pill from "@/components/Pill";
+import Pill from "@/components/ui/Pill";
 import type { Contribution, Shot, StackGroup } from "@/lib/content/schemas";
 import { CONTENT_WIDTH, PAGE_WIDTH } from "@/components/project/variants";
 import { color, hairline, line, radius, text } from "@/lib/theme";

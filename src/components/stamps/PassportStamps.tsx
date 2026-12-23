@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 
-import { useContent } from "@/components/ContentProvider";
+import { useContent } from "@/components/providers/ContentProvider";
 import Postcard, { type PostcardOrigin } from "@/components/stamps/Postcard";
 import StampFace from "@/components/stamps/StampFace";
 import { stampShadow } from "@/components/stamps/styles";

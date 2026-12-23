@@ -5,7 +5,7 @@ import Link from "next/link";
 import WorkRow from "@/components/work/WorkRow";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
-import { useContent } from "@/components/ContentProvider";
+import { useContent } from "@/components/providers/ContentProvider";
 import FadeIn from "@/components/ui/FadeIn";
 
 export default function WorkPage() {

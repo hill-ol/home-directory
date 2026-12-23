@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import ProjectContent from "@/components/ProjectContent";
+import ProjectContent from "@/components/project/ProjectContent";
 import { findProject } from "@/lib/content/projects";
 import { getSiteContent } from "@/lib/content/site";
 import { pageMetadata } from "@/lib/page-metadata";

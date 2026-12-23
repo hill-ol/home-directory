@@ -43,6 +43,7 @@ export const shade = {
 } as const;
 
 export const shadow = {
+    menu: `0 8px 32px ${alpha(color.ink, 0.18)}, 0 2px 8px ${alpha(color.ink, 0.08)}`,
     dialog: `0 24px 80px ${alpha(color.ink, 0.22)}, 0 4px 16px ${alpha(color.ink, 0.08)}`,
 } as const;
 

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useContent } from "@/components/ContentProvider";
+import { useContent } from "@/components/providers/ContentProvider";
 import { desktopNavLinks, homeLink, navLinks } from "@/content/nav";
 import { accentText } from "@/lib/hover";
 import { color, hairline, layer, line, surface, text } from "@/lib/theme";

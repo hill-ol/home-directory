@@ -7,7 +7,7 @@ import BinderTabs from "@/components/coursework/BinderTabs";
 import { COVER } from "@/components/coursework/semester";
 import SemesterPills from "@/components/coursework/SemesterPills";
 import SemesterSwitch from "@/components/coursework/SemesterSwitch";
-import { useContent } from "@/components/ContentProvider";
+import { useContent } from "@/components/providers/ContentProvider";
 import BackLink from "@/components/ui/BackLink";
 import FadeIn from "@/components/ui/FadeIn";
 import Page from "@/components/ui/Page";

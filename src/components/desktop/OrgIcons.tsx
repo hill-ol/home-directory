@@ -1,7 +1,7 @@
 "use client";
 
-import OrgTile from "@/components/OrgTile";
-import { useContent } from "@/components/ContentProvider";
+import OrgTile from "@/components/desktop/OrgTile";
+import { useContent } from "@/components/providers/ContentProvider";
 import type { Position } from "@/lib/content/schemas";
 
 // `positions` (by label) overrides the stored ones, for /studio/desktop.

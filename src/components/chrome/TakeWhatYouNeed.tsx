@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 import { FOLDER_FILL } from "@/components/glyphs/FolderGlyph";
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
-import { useContent } from "@/components/ContentProvider";
+import { useContent } from "@/components/providers/ContentProvider";
 import { useEscape } from "@/hooks/useEscape";
 import { color, font, hairline, layer, line, radius, surface, text } from "@/lib/theme";
 import { ICON_SIZE } from "@/lib/desktop-layout";

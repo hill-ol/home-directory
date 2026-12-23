@@ -2,11 +2,7 @@ import type { ReactNode, Ref } from "react";
 import { color } from "@/lib/theme";
 import { MENU_BAR_CLEARANCE } from "@/lib/desktop-layout";
 
-/*
- * The desktop homepage's canvas, shared with /studio/desktop so the editor
- * always matches what it arranges. Icons inside are positioned against the
- * inner div; `after` sits outside it, for the context menu or a toolbar.
- */
+// Shared with /studio/desktop. `after` sits outside the positioned area, for a toolbar.
 export default function DesktopCanvas({
     children,
     after,

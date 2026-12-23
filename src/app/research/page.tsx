@@ -2,14 +2,14 @@
 
 import { motion } from "framer-motion";
 
-import PosterImage from "@/components/PosterImage";
-import Pill from "@/components/Pill";
+import PosterImage from "@/components/research/PosterImage";
+import Pill from "@/components/ui/Pill";
 import SectionLabel from "@/components/ui/SectionLabel";
 import BackLink from "@/components/ui/BackLink";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
 import PillLink from "@/components/ui/PillLink";
-import { useContent } from "@/components/ContentProvider";
+import { useContent } from "@/components/providers/ContentProvider";
 import { color, line, size, text } from "@/lib/theme";
 import FadeIn from "@/components/ui/FadeIn";
 

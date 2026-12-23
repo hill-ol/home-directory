@@ -32,6 +32,10 @@ export const ICON_SIZE = {
     mark: 22,
 };
 
+export const ICON_Z = { stack: 5, icon: 6, hero: 10 } as const;
+
+export const ICON_HOVER = { icon: 1.06, tile: 1.08, transition: "transform 0.2s ease" } as const;
+
 const SIZES: Record<ItemKind, { w: number; h: number; char: number }> = {
     project: { w: ICON_SIZE.folder.width, h: ICON_SIZE.folder.height + 22, char: 6.6 },
     stack: { w: ICON_SIZE.tile, h: ICON_SIZE.tile + 18, char: 6 },

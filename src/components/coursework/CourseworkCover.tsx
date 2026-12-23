@@ -2,7 +2,7 @@
 
 import CourseworkEmblem from "@/components/coursework/CourseworkEmblem";
 import type { CourseworkVariant } from "@/components/coursework/semester";
-import { useContent } from "@/components/ContentProvider";
+import { useContent } from "@/components/providers/ContentProvider";
 import { jointMajors } from "@/lib/bio-text";
 import { color, text } from "@/lib/theme";
 

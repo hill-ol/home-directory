@@ -9,14 +9,14 @@ import {
     useState,
 } from "react";
 
-import { useContent } from "@/components/ContentProvider";
-import type { Bio } from "@/lib/content/schemas";
-import type { ContactLink } from "@/lib/content/schemas";
-import { useRestoreFocus } from "@/hooks/useRestoreFocus";
-import { applyStyle } from "@/lib/hover";
-import { uptime } from "@/lib/bio-text";
-import { color, font, hairline, layer, line, media, radius, size, surface, text } from "@/lib/theme";
+import { type SiteContent, useContent } from "@/components/providers/ContentProvider";
 import { useEscape } from "@/hooks/useEscape";
+import { useRestoreFocus } from "@/hooks/useRestoreFocus";
+import { uptime } from "@/lib/bio-text";
+import { clamp } from "@/lib/clamp";
+import { applyStyle } from "@/lib/hover";
+import { color, hairline, layer, line, media, radius, shadow, size, surface, text } from "@/lib/theme";
+import { wrap } from "@/lib/wrap";
 
 interface MenuItem {
     label: string;
@@ -27,13 +27,8 @@ interface MenuItem {
 const MENU_WIDTH = 240;
 const VIEWPORT_PADDING = 16;
 
-/** Matches every actionable row, and nothing that is only there to read. */
 const MENU_ITEM = '[role="menuitem"]';
 
-/*
- * Rows highlight on hover and on keyboard focus, so both share one pair of
- * style setters.
- */
 const highlight = applyStyle<HTMLButtonElement>({
     backgroundColor: color.pink,
 });
@@ -47,22 +42,11 @@ function uptimeLabel(start: string): string {
     return `${totalMonths}mo ${days}d`;
 }
 
-/**
- * Opens a new tab without allowing the destination page to retain a
- * reference to this portfolio through window.opener.
- */
 function openInNewTab(url: string): void {
     window.open(url, "_blank", "noopener,noreferrer");
 }
 
-/*
- * Takes the content rather than importing it, because the content is
- * fetched per request now and this runs at module scope.
- */
-function buildItems(
-    bio: Bio,
-    contact: Record<string, ContactLink>,
-): MenuItem[] {
+function buildItems({ bio, contact }: Pick<SiteContent, "bio" | "contact">): MenuItem[] {
     return [
         { label: bio.name, dividerAfter: true },
         { label: bio.study },
@@ -86,13 +70,16 @@ function buildItems(
     ];
 }
 
-function ActionRow({
-    label,
-    onRun,
-}: {
-    label: string;
-    onRun: () => void;
-}) {
+const row = {
+    display: "block",
+    width: "100%",
+    padding: "6px 12px",
+    borderRadius: radius.card,
+    textAlign: "left",
+    userSelect: "none",
+} as const;
+
+function ActionRow({ label, onRun }: { label: string; onRun: () => void }) {
     return (
         <button
             type="button"
@@ -106,46 +93,28 @@ function ActionRow({
             onFocus={highlight}
             onBlur={clearHighlight}
             style={{
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                padding: "6px 12px",
-                cursor: "pointer",
+                ...row,
+                ...text.label,
                 color: color.ink,
                 backgroundColor: "transparent",
                 border: "none",
-                borderRadius: radius.card,
-                ...text.label,
-                textAlign: "left",
+                cursor: "pointer",
                 transition: "background-color 0.1s ease",
-                userSelect: "none",
             }}
         >
-            <span>{label}</span>
+            {label}
         </button>
     );
 }
 
-function InfoRow({
-    label,
-    heading = false,
-}: {
-    label: string;
-    heading?: boolean;
-}) {
+function InfoRow({ label, heading = false }: { label: string; heading?: boolean }) {
     return (
         <div
             role="presentation"
             style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "6px 12px",
-                borderRadius: radius.card,
-                fontFamily: heading ? font.display : font.body,
-                fontSize: heading ? size.body : size.label,
+                ...row,
+                ...(heading ? { ...text.heading, fontSize: size.body } : text.label),
                 color: heading ? color.ink : color.inkSecondary,
-                userSelect: "none",
             }}
         >
             {label}
@@ -224,16 +193,8 @@ export default function ContextMenu() {
             window.innerHeight - menu.offsetHeight - VIEWPORT_PADDING;
 
         setPosition((current) => {
-            const x = Math.max(
-                VIEWPORT_PADDING,
-                Math.min(current.x, maxX),
-            );
-
-            const y = Math.max(
-                VIEWPORT_PADDING,
-                Math.min(current.y, maxY),
-            );
-
+            const x = clamp(current.x, VIEWPORT_PADDING, maxX);
+            const y = clamp(current.y, VIEWPORT_PADDING, maxY);
             // Bail out when already in bounds, or this would loop.
             return x === current.x && y === current.y
                 ? current
@@ -261,20 +222,14 @@ export default function ContextMenu() {
             rows[index].focus();
         };
 
-        if (event.key === "ArrowDown") {
-            focus(current < 0 ? 0 : (current + 1) % rows.length);
-        }
-
-        if (event.key === "ArrowUp") {
-            focus(current <= 0 ? rows.length - 1 : current - 1);
-        }
+        if (event.key === "ArrowDown") focus(current < 0 ? 0 : wrap(current + 1, rows.length));
+        if (event.key === "ArrowUp") focus(current < 0 ? rows.length - 1 : wrap(current - 1, rows.length));
 
         if (event.key === "Home") focus(0);
         if (event.key === "End") focus(rows.length - 1);
 
         if (event.key === "Tab") {
-            // A context menu is a temporary interaction surface. Allow Tab
-            // to continue normally, but close the menu as focus leaves it.
+            // Tab moves on normally, and the menu closes behind it.
             setVisible(false);
         }
     };
@@ -291,13 +246,8 @@ export default function ContextMenu() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: -4 }}
                     transition={{ duration: 0.12, ease: "easeOut" }}
-                    onClick={(event) => {
-                        /*
-                         * Prevent the global click listener from closing the
-                         * menu before an action button handles its click.
-                         */
-                        event.stopPropagation();
-                    }}
+                    // Keeps the window click listener from closing the menu before a row runs.
+                    onClick={(event) => event.stopPropagation()}
                     onKeyDown={handleMenuKeyDown}
                     style={{
                         position: "fixed",
@@ -314,43 +264,26 @@ export default function ContextMenu() {
                         WebkitBackdropFilter: "blur(20px)",
                         border: hairline(line.card),
                         borderRadius: radius.panel,
-                        boxShadow:
-                            "0 8px 32px rgba(28,25,23,0.18), " +
-                            "0 2px 8px rgba(28,25,23,0.08)",
+                        boxShadow: shadow.menu,
                     }}
                 >
-                    {buildItems(bio, contact).map((item, index) => (
-                        <div key={item.label}>
-                            {item.action ? (
+                    {buildItems({ bio, contact }).map(({ label, action, dividerAfter }, index) => (
+                        <div key={label}>
+                            {action ? (
                                 <ActionRow
-                                    label={item.label}
+                                    label={label}
                                     onRun={() => {
-                                        /*
-                                         * Run synchronously from the user
-                                         * gesture. Browsers block
-                                         * window.open if it is deferred
-                                         * until after a state update.
-                                         */
-                                        item.action!();
+                                        // Synchronous, or browsers block window.open as not from a gesture.
+                                        action();
                                         setVisible(false);
                                     }}
                                 />
                             ) : (
-                                <InfoRow
-                                    label={item.label}
-                                    heading={index === 0}
-                                />
+                                <InfoRow label={label} heading={index === 0} />
                             )}
 
-                            {item.dividerAfter && (
-                                <div
-                                    role="separator"
-                                    style={{
-                                        height: "0.5px",
-                                        margin: "4px 0",
-                                        backgroundColor: line.card,
-                                    }}
-                                />
+                            {dividerAfter && (
+                                <div role="separator" style={{ margin: "4px 0", borderTop: hairline(line.card) }} />
                             )}
                         </div>
                     ))}

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import Pill from "@/components/Pill";
+import Pill from "@/components/ui/Pill";
 import type { Project } from "@/lib/content/schemas";
 import { color, font, hairline, line, size, text } from "@/lib/theme";
 

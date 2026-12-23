@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import MenuBar, { MobileNav } from "@/components/MenuBar";
-import TakeWhatYouNeed from "@/components/TakeWhatYouNeed";
-import MotionProvider from "@/components/MotionProvider";
+import MenuBar, { MobileNav } from "@/components/chrome/MenuBar";
+import TakeWhatYouNeed from "@/components/chrome/TakeWhatYouNeed";
+import MotionProvider from "@/components/providers/MotionProvider";
 import { siteUrl } from "@/lib/site";
 import { color } from "@/lib/theme";
 import { getSiteContent } from "@/lib/content/site";
-import { ContentProvider } from "@/components/ContentProvider";
+import { ContentProvider } from "@/components/providers/ContentProvider";
 import "./globals.css";
 import { introWithClass, metaDescription } from "@/lib/bio-text";
 
