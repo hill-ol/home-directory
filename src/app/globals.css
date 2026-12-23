@@ -16,6 +16,7 @@
   --color-pink: #F0A8CF;
   --color-pink-dark: #D47BAD;
   --color-pink-text: #7A2D5A;
+  --color-surface-sunken: #E8E4DC;
 
   --font-sans: var(--font-body);
   --font-serif: var(--font-heading);
@@ -141,4 +142,23 @@ button {
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+.pill-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-pink-text) var(--color-surface-sunken);
+}
+
+.pill-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.pill-scroll::-webkit-scrollbar-track {
+  background: var(--color-surface-sunken);
+  border-radius: 2px;
+}
+
+.pill-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-pink-text);
+  border-radius: 2px;
 }

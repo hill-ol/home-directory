@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/ssr";
 import { useEffect, useState } from "react";
@@ -9,8 +9,9 @@ import PassportStamps from "@/components/PassportStamps";
 import TextIcon from "@/components/ui/TextIcon";
 import { useContent } from "@/components/ContentProvider";
 import { accentText, hoverSwapChild } from "@/lib/hover";
-import { color, hairline, line, radius, text } from "@/lib/theme";
-import { readmeHeading } from "@/lib/bio-text";
+import { color, hairline, line, media, radius, text } from "@/lib/theme";
+import { readmeHeading, uptime } from "@/lib/bio-text";
+import FadeIn from "@/components/ui/FadeIn";
 
 
 /*
@@ -20,22 +21,17 @@ import { readmeHeading } from "@/lib/bio-text";
  */
 function UptimeCounter() {
     const { bio } = useContent();
-    const [uptime, setUptime] = useState("");
+    const [label, setLabel] = useState("");
     useEffect(() => {
-        const start = new Date(bio.uptimeStart);
         const update = () => {
-            const now = new Date();
-            const diff = now.getTime() - start.getTime();
-            const years  = Math.floor(diff / (365.25 * 24 * 3600 * 1000));
-            const months = Math.floor((diff % (365.25 * 24 * 3600 * 1000)) / (30.44 * 24 * 3600 * 1000));
-            const days   = Math.floor((diff % (30.44 * 24 * 3600 * 1000)) / (24 * 3600 * 1000));
-            setUptime(`${years} years, ${months} months, ${days} days`);
+            const { years, months, days } = uptime(bio.uptimeStart);
+            setLabel(`${years} years, ${months} months, ${days} days`);
         };
         update();
         const id = setInterval(update, 1000);
         return () => clearInterval(id);
     }, [bio.uptimeStart]);
-    return <span>{uptime}</span>;
+    return <span>{label}</span>;
 }
 
 // Screen readers get the whole string at once. The typing is visual only, and skipped under reduced motion.
@@ -80,11 +76,7 @@ export default function ReadmePage() {
     const contactLinks = Object.values(contact);
     const { bioParagraphs, currently, neofetch, lastModified } = readme;
     return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-        >
+        <FadeIn>
             <style>{`
                 @keyframes blink {
                     0%, 100% { opacity: 1; }
@@ -107,7 +99,7 @@ export default function ReadmePage() {
                             src="/readme/Headshot.jpg"
                             alt="Olivia Hill"
                             fill
-                            sizes="(min-width: 768px) 40vw, 100vw"
+                            sizes={`${media.md} 40vw, 100vw`}
                             style={{ objectFit: "cover", objectPosition: "center top" }}
                             priority
                         />
@@ -254,6 +246,6 @@ export default function ReadmePage() {
                 <div aria-hidden="true" className="h-20 md:hidden" />
 
             </main>
-        </motion.div>
+        </FadeIn>
     );
 }

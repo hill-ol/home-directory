@@ -3,205 +3,106 @@
 import { motion } from "framer-motion";
 import type { CSSProperties } from "react";
 
+import { type CourseworkVariant, TINT } from "@/components/coursework/semester";
 import type { Semester } from "@/lib/content/schemas";
-import { color, font, line, size, text } from "@/lib/theme";
+import { alpha, color, line, text } from "@/lib/theme";
 
-/*
- * The ruled line height. Every block on the page is a whole multiple of it so
- * the text sits on the rules instead of floating between them. Changing this
- * changes the whole grid.
- */
-export const LINE_HEIGHT = 28;
+// Every block is a whole multiple of this, so text sits on the rules.
+const LINE_HEIGHT = 28;
 
-type CourseworkVariant = "mobile" | "desktop";
-
-/*
- * Both layouts render the same notebook page at two densities. The desktop
- * binder is roomier and carries the wider letter spacing; the mobile card is
- * tighter and pads itself, because its wrapper is the card rather than a
- * scrolling pane.
- */
-const variants: Record<
-    CourseworkVariant,
-    {
-        ruleAlpha: string;
-        marginLeft: string;
-        contentPadding?: string;
-        labelSize: string;
-        vibeSize: string;
-        courseSize: string;
-        stagger: number;
-        duration: number;
-    }
-> = {
+const variants = {
     mobile: {
-        ruleAlpha: "0.05",
         marginLeft: "36px",
         contentPadding: `0 20px ${LINE_HEIGHT}px 48px`,
         labelSize: "18px",
-        vibeSize: size.caption,
-        courseSize: size.label,
+        labelGap: "8px",
+        vibeText: text.caption,
+        courseText: text.label,
         stagger: 0.06,
         duration: 0.2,
     },
     desktop: {
-        ruleAlpha: "0.06",
         marginLeft: "40px",
+        contentPadding: `0 32px ${LINE_HEIGHT * 2}px 52px`,
         labelSize: "22px",
-        vibeSize: size.label,
-        courseSize: size.meta,
+        labelGap: "10px",
+        vibeText: text.label,
+        courseText: text.meta,
         stagger: 0.07,
         duration: 0.22,
     },
-};
+} satisfies Record<CourseworkVariant, object>;
 
-/** One ruled row, so the course rows and the spacers stay on the grid. */
 const row: CSSProperties = {
-    height: `${LINE_HEIGHT}px`,
-    display: "flex",
-    alignItems: "center",
+    minHeight: `${LINE_HEIGHT}px`,
+    lineHeight: `${LINE_HEIGHT}px`,
 };
 
-interface SemesterPageProps {
-    semester: Semester;
-    variant: CourseworkVariant;
-}
+const spacer = <div style={{ height: `${LINE_HEIGHT}px` }} />;
 
 export default function SemesterPage({
     semester,
     variant,
-}: SemesterPageProps) {
-    const {
-        ruleAlpha,
-        marginLeft,
-        contentPadding,
-        labelSize,
-        vibeSize,
-        courseSize,
-        stagger,
-        duration,
-    } = variants[variant];
+}: {
+    semester: Semester;
+    variant: CourseworkVariant;
+}) {
+    const v = variants[variant];
 
     return (
-        <>
-            {/* Ruled paper */}
+        <div style={{ position: "relative", minHeight: "100%", padding: v.contentPadding }}>
             <div
                 style={{
                     position: "absolute",
                     inset: 0,
-                    backgroundImage: `repeating-linear-gradient(transparent,transparent ${LINE_HEIGHT - 1}px,rgba(28,25,23,${ruleAlpha}) ${LINE_HEIGHT - 1}px,rgba(28,25,23,${ruleAlpha}) ${LINE_HEIGHT}px)`,
+                    backgroundImage: `repeating-linear-gradient(transparent, transparent ${LINE_HEIGHT - 1}px, ${line.divider} ${LINE_HEIGHT - 1}px, ${line.divider} ${LINE_HEIGHT}px)`,
                     backgroundSize: `100% ${LINE_HEIGHT}px`,
                     pointerEvents: "none",
                 }}
             />
-
-            {/* Margin line, tinted to the semester */}
             <div
                 style={{
                     position: "absolute",
                     top: 0,
                     bottom: 0,
-                    left: marginLeft,
+                    left: v.marginLeft,
                     width: "1px",
-                    backgroundColor: `${semester.color}50`,
+                    backgroundColor: alpha(semester.color, TINT.margin),
                     pointerEvents: "none",
                 }}
             />
-
-            <div
-                style={{
-                    position: "relative",
-                    padding: contentPadding,
-                }}
-            >
-                {/* Header spans two rules */}
-                <div
-                    style={{
-                        height: `${LINE_HEIGHT * 2}px`,
-                        display: "flex",
-                        alignItems: "flex-end",
-                        paddingBottom: "5px",
-                    }}
-                >
-                    <span
-                        style={{
-                            marginRight:
-                                variant === "desktop" ? "10px" : "8px",
-                            color: color.ink,
-                            fontFamily: font.display,
-                            fontSize: labelSize,
-                            letterSpacing: "-0.01em",
-                        }}
-                    >
+            <div style={{ position: "relative" }}>
+                <div style={{ ...row, paddingTop: `${LINE_HEIGHT}px` }}>
+                    <span style={{ ...text.heading, fontSize: v.labelSize, marginRight: v.labelGap, color: color.ink }}>
                         {semester.label}
                     </span>
-
-                    <span
-                        style={{
-                            color: color.inkSecondary,
-                            fontFamily: font.body,
-                            fontSize: vibeSize,
-                        }}
-                    >
+                    <span style={{ ...v.vibeText, color: color.inkSecondary }}>
                         {semester.vibe}, {semester.location}
                     </span>
                 </div>
-
-                <div style={{ height: `${LINE_HEIGHT}px` }} />
-
+                {spacer}
                 {semester.courses.map((course, index) => (
                     <motion.div
                         key={course.name}
                         initial={{ opacity: 0, x: -6 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                            delay: index * stagger,
-                            duration,
-                        }}
+                        transition={{ delay: index * v.stagger, duration: v.duration }}
                     >
-                        <div
-                            style={{
-                                ...row,
-                                color: color.ink,
-                                fontFamily: font.body,
-                                fontSize: courseSize,
-                                fontWeight: 400,
-                            }}
-                        >
+                        <div style={{ ...row, ...v.courseText, color: color.ink }}>
                             {course.name}
                         </div>
-
-                        <div
-                            style={{
-                                ...row,
-                                color: color.inkSecondary,
-                                ...text.label,
-                            }}
-                        >
+                        <div style={{ ...row, ...text.label, color: color.inkSecondary }}>
                             {course.note}
                         </div>
-
-                        <div style={{ height: `${LINE_HEIGHT}px` }} />
+                        {spacer}
                     </motion.div>
                 ))}
-
-                <div
-                    style={{
-                        ...row,
-                        // A dashed hairline, so hairline() does not fit.
-                        borderTop: `0.5px dashed ${line.card}`,
-                    }}
-                >
-                    <span
-                        style={{
-                            color: color.inkSecondary,
-                            ...text.label,
-                        }}
-                    >
-                        {semester.courses.length} courses
+                <div style={{ ...row, borderTop: `0.5px dashed ${line.card}` }}>
+                    <span style={{ ...text.label, color: color.inkSecondary }}>
+                        {semester.courses.length} {semester.courses.length === 1 ? "course" : "courses"}
                     </span>
                 </div>
             </div>
-        </>
+        </div>
     );
 }

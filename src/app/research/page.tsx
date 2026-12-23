@@ -11,15 +11,12 @@ import PageHeader from "@/components/ui/PageHeader";
 import PillLink from "@/components/ui/PillLink";
 import { useContent } from "@/components/ContentProvider";
 import { color, line, size, text } from "@/lib/theme";
+import FadeIn from "@/components/ui/FadeIn";
 
 export default function ResearchPage() {
     const { research } = useContent();
     return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
-        >
+        <FadeIn>
             <Page>
                 <BackLink href="/">back to desktop</BackLink>
 
@@ -164,6 +161,6 @@ export default function ResearchPage() {
                         </motion.article>
                     ))}
             </Page>
-        </motion.div>
+        </FadeIn>
     );
 }

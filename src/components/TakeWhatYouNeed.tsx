@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/ContentProvider";
+import { useEscape } from "@/hooks/useEscape";
 import { color, font, hairline, line, radius, surface, text } from "@/lib/theme";
 
 const rotations = [-14, -5, 5, 15];
@@ -24,16 +25,10 @@ export default function TakeWhatYouNeed() {
     }
 
     const buttonRef = useRef<HTMLButtonElement>(null);
-    useEffect(() => {
-        if (!open) return;
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key !== "Escape") return;
-            setOpen(false);
-            buttonRef.current?.focus();
-        };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [open]);
+    useEscape(() => {
+        setOpen(false);
+        buttonRef.current?.focus();
+    }, open);
 
     return (
         <>

@@ -18,7 +18,7 @@ export const color = {
 
 const WHITE = "#FFFFFF";
 
-function alpha(hex: string, opacity: number): string {
+export function alpha(hex: string, opacity: number): string {
     const rgb = parseInt(hex.slice(1), 16);
     return `rgba(${rgb >> 16},${(rgb >> 8) & 255},${rgb & 255},${opacity})`;
 }
@@ -47,6 +47,7 @@ export const onAccent = {
     muted: alpha(WHITE, 0.7),
     scrim: alpha(WHITE, 0.25),
     scrimHover: alpha(WHITE, 0.4),
+    faint: alpha(WHITE, 0.15),
 } as const;
 
 export function hairline(lineColor: string): string {
@@ -101,3 +102,8 @@ export const radius = {
     pill: "999px",
     round: "50%",
 } as const;
+
+export const media = {
+    md: "(min-width: 768px)",
+    belowMd: "(max-width: 767px)",
+};

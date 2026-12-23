@@ -4,6 +4,7 @@ import { MagnifyingGlassPlus, X } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import {
+    type CSSProperties,
     type MouseEvent as ReactMouseEvent,
     useCallback,
     useRef,
@@ -14,7 +15,7 @@ import IconButton from "@/components/ui/IconButton";
 import type { ResearchEntry } from "@/lib/content/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { color, hairline, line, radius, shade, surface, text } from "@/lib/theme";
+import { color, hairline, line, media, radius, shade, surface, text } from "@/lib/theme";
 
 function ClosePosterButton({
     onClose,
@@ -35,6 +36,50 @@ function ClosePosterButton({
     );
 }
 
+const DESKTOP_WIDTH = "min(92vw, 1100px)";
+
+const mobileDialog: CSSProperties = {
+    position: "fixed",
+    inset: 0,
+    zIndex: 201,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "24px",
+};
+
+const desktopDialog: CSSProperties = {
+    position: "fixed",
+    top: "50vh",
+    left: "50vw",
+    zIndex: 201,
+    width: DESKTOP_WIDTH,
+    aspectRatio: "16 / 9",
+    marginTop: `calc(${DESKTOP_WIDTH} * -9 / 32)`,
+    marginLeft: `calc(${DESKTOP_WIDTH} * -1 / 2)`,
+    overflow: "hidden",
+    cursor: "zoom-out",
+    backgroundColor: color.surfaceSunken,
+    borderRadius: radius.card,
+    boxShadow: "0 32px 80px rgba(28,25,23,0.6)",
+};
+
+const mobileHint: CSSProperties = {
+    bottom: "40px",
+    left: "50%",
+    padding: "6px 16px",
+    ...text.label,
+    transform: "translateX(-50%)",
+};
+
+const desktopHint: CSSProperties = {
+    top: "14px",
+    right: "54px",
+    zIndex: 3,
+    padding: "4px 12px",
+    ...text.caption,
+};
+
 export default function PosterImage({
     entry,
 }: {
@@ -48,7 +93,7 @@ export default function PosterImage({
     });
 
     const dialogRef = useRef<HTMLDivElement>(null);
-    const isMobile = useMediaQuery("(max-width: 767px)");
+    const isMobile = useMediaQuery(media.belowMd);
 
     const closeZoom = useCallback(() => {
         setZoomed(false);
@@ -78,6 +123,7 @@ export default function PosterImage({
     };
 
     const posterAlt = `${entry.title} research poster`;
+    const dialogScale = isMobile ? 0.96 : 0.94;
 
     return (
         <>
@@ -233,54 +279,31 @@ export default function PosterImage({
                             }}
                         />
 
-                        {isMobile ? (
-                            <motion.div
-                                ref={dialogRef}
-                                key="poster-mobile-dialog"
-                                role="dialog"
-                                aria-modal="true"
-                                aria-label={`${entry.title} poster viewer`}
-                                tabIndex={-1}
-                                initial={{
-                                    opacity: 0,
-                                    scale: 0.96,
-                                }}
-                                animate={{
-                                    opacity: 1,
-                                    scale: 1,
-                                }}
-                                exit={{
-                                    opacity: 0,
-                                    scale: 0.96,
-                                }}
-                                transition={{
-                                    duration: 0.25,
-                                    ease: [0.32, 0.72, 0, 1],
-                                }}
-                                onClick={closeZoom}
-                                style={{
-                                    position: "fixed",
-                                    inset: 0,
-                                    zIndex: 201,
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    padding: "24px",
-                                }}
-                            >
-                                <ClosePosterButton
-                                    onClose={closeZoom}
-                                />
+                        <motion.div
+                            ref={dialogRef}
+                            key={isMobile ? "poster-mobile-dialog" : "poster-desktop-dialog"}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label={`${entry.title} poster viewer`}
+                            tabIndex={-1}
+                            initial={{ opacity: 0, scale: dialogScale }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: dialogScale }}
+                            transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
+                            onMouseMove={isMobile ? undefined : handleMouseMove}
+                            onClick={closeZoom}
+                            style={isMobile ? mobileDialog : desktopDialog}
+                        >
+                            <ClosePosterButton onClose={closeZoom} />
 
+                            {isMobile ? (
                                 <div
                                     style={{
                                         width: "100%",
                                         overflow: "hidden",
-                                        backgroundColor:
-                                            color.surfaceSunken,
+                                        backgroundColor: color.surfaceSunken,
                                         borderRadius: radius.card,
-                                        boxShadow:
-                                            "0 16px 48px rgba(28,25,23,0.5)",
+                                        boxShadow: "0 16px 48px rgba(28,25,23,0.5)",
                                     }}
                                 >
                                     <Image
@@ -298,77 +321,7 @@ export default function PosterImage({
                                         }}
                                     />
                                 </div>
-
-                                <div
-                                    aria-hidden="true"
-                                    style={{
-                                        position: "absolute",
-                                        bottom: "40px",
-                                        left: "50%",
-                                        padding: "6px 16px",
-                                        color: color.inkSecondary,
-                                        backgroundColor:
-                                            surface.panel,
-                                        borderRadius: radius.pill,
-                                        ...text.label,
-                                        transform:
-                                            "translateX(-50%)",
-                                        whiteSpace: "nowrap",
-                                    }}
-                                >
-                                    tap to close
-                                </div>
-                            </motion.div>
-                        ) : (
-                            <motion.div
-                                ref={dialogRef}
-                                key="poster-desktop-dialog"
-                                role="dialog"
-                                aria-modal="true"
-                                aria-label={`${entry.title} poster viewer`}
-                                tabIndex={-1}
-                                initial={{
-                                    opacity: 0,
-                                    scale: 0.94,
-                                }}
-                                animate={{
-                                    opacity: 1,
-                                    scale: 1,
-                                }}
-                                exit={{
-                                    opacity: 0,
-                                    scale: 0.94,
-                                }}
-                                transition={{
-                                    duration: 0.25,
-                                    ease: [0.32, 0.72, 0, 1],
-                                }}
-                                onMouseMove={handleMouseMove}
-                                onClick={closeZoom}
-                                style={{
-                                    position: "fixed",
-                                    top: "50vh",
-                                    left: "50vw",
-                                    zIndex: 201,
-                                    width: "min(92vw, 1100px)",
-                                    aspectRatio: "16 / 9",
-                                    marginTop:
-                                        "calc(min(92vw, 1100px) * -9 / 32)",
-                                    marginLeft:
-                                        "calc(min(92vw, 1100px) * -1 / 2)",
-                                    overflow: "hidden",
-                                    cursor: "zoom-out",
-                                    backgroundColor:
-                                        color.surfaceSunken,
-                                    borderRadius: radius.card,
-                                    boxShadow:
-                                        "0 32px 80px rgba(28,25,23,0.6)",
-                                }}
-                            >
-                                <ClosePosterButton
-                                    onClose={closeZoom}
-                                />
-
+                            ) : (
                                 <Image
                                     src={entry.poster}
                                     alt={posterAlt}
@@ -387,27 +340,23 @@ export default function PosterImage({
                                         userSelect: "none",
                                     }}
                                 />
+                            )}
 
-                                <div
-                                    aria-hidden="true"
-                                    style={{
-                                        position: "absolute",
-                                        top: "14px",
-                                        right: "54px",
-                                        zIndex: 3,
-                                        padding: "4px 12px",
-                                        color: color.inkSecondary,
-                                        backgroundColor:
-                                            surface.panel,
-                                        borderRadius: radius.pill,
-                                        ...text.caption,
-                                        pointerEvents: "none",
-                                    }}
-                                >
-                                    move to pan, click to close
-                                </div>
-                            </motion.div>
-                        )}
+                            <div
+                                aria-hidden="true"
+                                style={{
+                                    position: "absolute",
+                                    color: color.inkSecondary,
+                                    backgroundColor: surface.panel,
+                                    borderRadius: radius.pill,
+                                    pointerEvents: "none",
+                                    whiteSpace: "nowrap",
+                                    ...(isMobile ? mobileHint : desktopHint),
+                                }}
+                            >
+                                {isMobile ? "tap to close" : "move to pan, click to close"}
+                            </div>
+                        </motion.div>
                     </>
                 )}
             </AnimatePresence>

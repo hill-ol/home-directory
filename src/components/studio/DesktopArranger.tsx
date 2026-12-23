@@ -12,6 +12,7 @@ import BackLink from "@/components/ui/BackLink";
 import Button from "@/components/ui/Button";
 import StatusText from "@/components/ui/StatusText";
 import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
+import { useEscape } from "@/hooks/useEscape";
 import { useContent } from "@/components/ContentProvider";
 import type { ContactLink, Position } from "@/lib/content/schemas";
 import { saveDesktopLayout } from "@/app/studio/work/actions";
@@ -58,16 +59,10 @@ export default function DesktopArranger() {
     // Click to pick up, click the canvas to place: the single-pointer alternative to dragging (WCAG 2.5.7).
     const [picked, setPicked] = useState<string | null>(null);
 
-    useEffect(() => {
-        if (!picked) return;
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key !== "Escape") return;
-            setPicked(null);
-            setAnnouncement("Cancelled.");
-        };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [picked]);
+    useEscape(() => {
+        setPicked(null);
+        setAnnouncement("Cancelled.");
+    }, picked !== null);
 
     function place(event: React.MouseEvent<HTMLDivElement>) {
         const item = items.find((i) => i.id === picked);

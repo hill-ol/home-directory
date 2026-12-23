@@ -181,7 +181,10 @@ const courseworkSchema = z
             location: nonEmpty,
             color: hex,
             darkColor: hex,
-            courses: z.array(courseSchema).min(1),
+            courses: z.array(courseSchema).min(1).superRefine(uniqueBy("name")),
+        }).refine((s) => s.label.toLowerCase().replace(/\s+/g, "") === s.id, {
+            path: ["label"],
+            message: 'must match the id, so "fall2024" is "Fall 2024"',
         }),
     )
     .min(1)

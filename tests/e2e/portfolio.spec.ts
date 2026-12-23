@@ -42,9 +42,9 @@ test("an open coursework semester has no automated violations", async ({ page })
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/coursework", { waitUntil: "networkidle" });
 
-    const semester = page.getByRole("button", { name: "Spring 2025", exact: true }).locator("visible=true");
+    const semester = page.getByRole("tab", { name: "Spring 2025", exact: true }).locator("visible=true");
     await semester.click();
-    await expect(semester).toHaveAttribute("aria-pressed", "true");
+    await expect(semester).toHaveAttribute("aria-selected", "true");
     await page.waitForTimeout(800);
 
     const results = await new AxeBuilder({ page })

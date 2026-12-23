@@ -20,6 +20,24 @@ export function metaDescription(bio: Bio): string {
     ].join(" ");
 }
 
+export function jointMajors(bio: Bio): string {
+    return bio.majors.join(" and ");
+}
+
+export function courseworkSubtitle(bio: Bio): string {
+    return `${jointMajors(bio)} combined major, ${bio.school}, ${bio.gradClass}`;
+}
+
 export function readmeHeading(bio: Bio): string {
     return `Hi, I'm ${bio.name.split(" ")[0]}.`;
+}
+
+export function uptime(start: string, now = new Date()) {
+    const from = new Date(start);
+    let totalMonths = (now.getFullYear() - from.getFullYear()) * 12 + now.getMonth() - from.getMonth();
+    if (now.getDate() < from.getDate()) totalMonths--;
+    const anchor = new Date(from);
+    anchor.setMonth(from.getMonth() + totalMonths);
+    const days = Math.max(0, Math.floor((now.getTime() - anchor.getTime()) / 86_400_000));
+    return { totalMonths, years: Math.floor(totalMonths / 12), months: totalMonths % 12, days };
 }

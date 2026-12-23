@@ -6,16 +6,13 @@ import WorkRow from "@/components/work/WorkRow";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
 import { useContent } from "@/components/ContentProvider";
+import FadeIn from "@/components/ui/FadeIn";
 
 export default function WorkPage() {
     const { projects } = useContent();
 
     return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-        >
+        <FadeIn>
             <Page>
                 <PageHeader title="Projects">
                     A selection of things I&apos;ve built: full-stack products,
@@ -39,6 +36,6 @@ export default function WorkPage() {
                     ))}
                 </div>
             </Page>
-        </motion.div>
+        </FadeIn>
     );
 }

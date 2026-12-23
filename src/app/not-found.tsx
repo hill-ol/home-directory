@@ -5,13 +5,12 @@ import { motion } from "framer-motion";
 import FolderGlyph from "@/components/glyphs/FolderGlyph";
 import PillLink from "@/components/ui/PillLink";
 import { color, font, onAccent, text } from "@/lib/theme";
+import FadeIn from "@/components/ui/FadeIn";
 
 export default function NotFound() {
     return (
-        <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
+        <FadeIn
+            as="main"
             style={{
                 minHeight: "100vh",
                 backgroundColor: color.cream,
@@ -63,6 +62,6 @@ export default function NotFound() {
 
             {/* Back link */}
             <PillLink href="/" size="md" back>back to desktop</PillLink>
-        </motion.main>
+        </FadeIn>
     );
 }

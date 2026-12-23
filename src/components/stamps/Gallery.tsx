@@ -7,10 +7,10 @@ import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 import { buttonReset } from "@/components/stamps/styles";
 import IconButton from "@/components/ui/IconButton";
 import type { StampPhoto } from "@/lib/content/schemas";
-import { color, radius, text } from "@/lib/theme";
+import { color, media, radius, text } from "@/lib/theme";
 
 const FRAME = "min(400px, 48vh)";
-const SIZES = "(min-width: 768px) 440px, 90vw";
+const SIZES = `${media.md} 440px, 90vw`;
 const THUMB = "48px";
 const CAPTION_HEIGHT = "39px";
 const SLIDE_DISTANCE = 90;

@@ -14,7 +14,9 @@ import type { Bio } from "@/lib/content/schemas";
 import type { ContactLink } from "@/lib/content/schemas";
 import { useRestoreFocus } from "@/hooks/useRestoreFocus";
 import { applyStyle } from "@/lib/hover";
-import { color, font, hairline, line, radius, size, surface, text } from "@/lib/theme";
+import { uptime } from "@/lib/bio-text";
+import { color, font, hairline, line, media, radius, size, surface, text } from "@/lib/theme";
+import { useEscape } from "@/hooks/useEscape";
 
 interface MenuItem {
     label: string;
@@ -40,15 +42,9 @@ const clearHighlight = applyStyle<HTMLButtonElement>({
     backgroundColor: "transparent",
 });
 
-function calculateUptime(uptimeStart: string): string {
-    const start = new Date(uptimeStart).getTime();
-    const elapsed = Date.now() - start;
-    const totalDays = Math.floor(
-        elapsed / (1000 * 60 * 60 * 24),
-    );
-    const months = Math.floor(totalDays / 30);
-
-    return `${months}mo ${totalDays % 30}d`;
+function uptimeLabel(start: string): string {
+    const { totalMonths, days } = uptime(start);
+    return `${totalMonths}mo ${days}d`;
 }
 
 /**
@@ -85,7 +81,7 @@ function buildItems(
             action: () => openInNewTab(contact.linkedin.href),
             dividerAfter: true,
         },
-        { label: `Uptime: ${calculateUptime(bio.uptimeStart)}` },
+        { label: `Uptime: ${uptimeLabel(bio.uptimeStart)}` },
         { label: "Build: Next.js 16 on Vercel" },
     ];
 }
@@ -164,6 +160,8 @@ export default function ContextMenu() {
 
     const menuRef = useRef<HTMLDivElement>(null);
 
+    useEscape(() => setVisible(false), visible);
+
     useRestoreFocus({
         open: visible,
         containerRef: menuRef,
@@ -173,7 +171,7 @@ export default function ContextMenu() {
     useEffect(() => {
         const handleContextMenu = (event: MouseEvent) => {
             if (
-                !window.matchMedia("(min-width: 768px)").matches
+                !window.matchMedia(media.md).matches
             ) {
                 return;
             }
@@ -201,15 +199,8 @@ export default function ContextMenu() {
             setVisible(false);
         };
 
-        const handleWindowKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") {
-                setVisible(false);
-            }
-        };
-
         window.addEventListener("contextmenu", handleContextMenu);
         window.addEventListener("click", handleWindowClick);
-        window.addEventListener("keydown", handleWindowKeyDown);
 
         return () => {
             window.removeEventListener(
@@ -217,10 +208,6 @@ export default function ContextMenu() {
                 handleContextMenu,
             );
             window.removeEventListener("click", handleWindowClick);
-            window.removeEventListener(
-                "keydown",
-                handleWindowKeyDown,
-            );
         };
     }, []);
 

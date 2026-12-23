@@ -1,222 +1,54 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
-import CourseworkCover from "@/components/coursework/CourseworkCover";
+import Binder from "@/components/coursework/Binder";
+import BinderTabs from "@/components/coursework/BinderTabs";
+import { COVER } from "@/components/coursework/semester";
+import SemesterPills from "@/components/coursework/SemesterPills";
+import SemesterSwitch from "@/components/coursework/SemesterSwitch";
+import { useContent } from "@/components/ContentProvider";
 import BackLink from "@/components/ui/BackLink";
+import FadeIn from "@/components/ui/FadeIn";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
-import SemesterPage, {
-    LINE_HEIGHT,
-} from "@/components/coursework/SemesterPage";
-import { useContent } from "@/components/ContentProvider";
-import { hoverSwap } from "@/lib/hover";
-import { color, font, hairline, line, radius, size, text } from "@/lib/theme";
-
-/** Desktop tab width, height, and the overlap between stacked tabs. */
-const TW = 32;
-const TH = 100;
-const TO = 20;
-
-const pageVariants = {
-    enter:  (d: number) => ({ x: d > 0 ?  48 : -48, opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit:   (d: number) => ({ x: d > 0 ? -48 :  48, opacity: 0 }),
-};
+import { courseworkSubtitle } from "@/lib/bio-text";
 
 export default function CourseworkPage() {
     const { bio, coursework: semesters } = useContent();
-    const [activeIdx, setActiveIdx] = useState<number | null>(null);
+    const [selectedId, setSelectedId] = useState(COVER.id);
     const [direction, setDirection] = useState(1);
 
-    const go = (idx: number) => {
-        setDirection(activeIdx === null ? 1 : idx > activeIdx ? 1 : -1);
-        setActiveIdx(idx);
+    const entries = [COVER, ...semesters];
+    const active = semesters.find((s) => s.id === selectedId) ?? null;
+    const activeId = active?.id ?? COVER.id;
+    const indexOf = (id: string) => entries.findIndex((e) => e.id === id);
+
+    const select = (id: string) => {
+        setDirection(indexOf(id) >= indexOf(activeId) ? 1 : -1);
+        setSelectedId(id);
     };
 
-    const active = activeIdx !== null ? semesters[activeIdx] : null;
+    const tabs = { entries, activeId, onSelect: select };
 
     return (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+        <FadeIn>
             <Page maxWidth="760px">
                 <BackLink href="/readme">back to readme</BackLink>
 
-                <PageHeader title="Coursework">
-                    {`${bio.majors.join(" and ")} combined major, ${bio.school}, ${bio.gradClass}`}
-                </PageHeader>
+                <PageHeader title="Coursework">{courseworkSubtitle(bio)}</PageHeader>
 
-                    {/* ── MOBILE ── */}
-                    <div className="block md:hidden">
-                        {/* Scrolling pill tabs */}
-                        <div style={{ marginBottom: "20px" }}>
-                            <div style={{
-                                display: "flex", gap: "8px",
-                                overflowX: "auto", paddingBottom: "8px",
-                                scrollbarWidth: "thin",
-                                scrollbarColor: `${color.pinkText} ${color.surfaceSunken}`,
-                            }} className="pill-scroll">
-                                <style>{`
-                                .pill-scroll::-webkit-scrollbar { height: 3px; }
-                                .pill-scroll::-webkit-scrollbar-track { background: ${color.surfaceSunken}; border-radius: 2px; }
-                                .pill-scroll::-webkit-scrollbar-thumb { background: ${color.pink}; border-radius: 2px; }
-                                `}</style>
-                                {semesters.map((sem, idx) => {
-                                    const isActive = activeIdx === idx;
-                                    return (
-                                        <button
-                                            key={sem.id}
-                                            aria-pressed={isActive}
-                                            onClick={() => go(idx)}
-                                            style={{
-                                                flexShrink: 0,
-                                                padding: "6px 14px",
-                                                borderRadius: radius.pill,
-                                                border: hairline(isActive ? sem.darkColor : line.card),
-                                                backgroundColor: isActive ? sem.color : "transparent",
-                                                fontFamily: isActive ? font.display : font.body,
-                                                fontSize: size.label,
-                                                color: isActive ? color.ink : color.inkSecondary,
-                                                cursor: "pointer",
-                                                transition: "background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease",
-                                                whiteSpace: "nowrap",
-                                            }}
-                                        >{sem.label}</button>
-                                    );
-                                })}
-                            </div>
-                        </div>
+                <div className="block md:hidden">
+                    <SemesterPills {...tabs} variant="mobile" />
+                    <SemesterSwitch active={active} activeId={activeId} direction={direction} variant="mobile" />
+                </div>
 
-                        {/* Mobile content */}
-                        <AnimatePresence mode="wait" custom={direction}>
-                            {active === null ? (
-                                <motion.div
-                                    key="cover-mobile"
-                                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                    style={{
-                                        backgroundColor: color.card,
-                                        border: hairline(line.card),
-                                        borderRadius: radius.card,
-                                        padding: "40px 24px",
-                                        textAlign: "center",
-                                        display: "flex", flexDirection: "column",
-                                        alignItems: "center", gap: "16px",
-                                    }}
-                                >
-                                    <CourseworkCover variant="mobile" />
-                                </motion.div>
-                            ) : (
-                                <motion.div
-                                    key={active.id + "-mobile"}
-                                    custom={direction}
-                                    variants={pageVariants}
-                                    initial="enter" animate="center" exit="exit"
-                                    transition={{ duration: 0.28, ease: "easeOut" }}
-                                    style={{
-                                        backgroundColor: color.card,
-                                        border: hairline(line.card),
-                                        borderRadius: radius.card,
-                                        overflow: "hidden",
-                                        position: "relative",
-                                    }}
-                                >
-                                    <SemesterPage semester={active} variant="mobile" />
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-
-                    {/* ── DESKTOP: binder ── */}
-                    <div className="hidden md:block">
-                        <div style={{ position: "relative" }}>
-                            <div style={{ display: "flex", alignItems: "stretch", filter: "drop-shadow(0 8px 32px rgba(28,25,23,0.13)) drop-shadow(0 2px 8px rgba(28,25,23,0.07))" }}>
-
-                                {/* Spine */}
-                                <div style={{ width: "28px", background: `linear-gradient(90deg,${color.pinkDark},${color.pink})`, borderRadius: `${radius.card} 0 0 ${radius.card}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "32px", flexShrink: 0 }}>
-                                    {[0,1,2].map(i => <div key={i} style={{ width: "15px", height: "15px", borderRadius: radius.round, border: "2px solid rgba(255,255,255,.7)", backgroundColor: "rgba(255,255,255,.15)" }}/>)}
-                                </div>
-
-                                {/* Depth layers — a two step ramp, each one further back and darker */}
-                                <div style={{ position: "absolute", top: "6px", left: "28px", right: "-5px", bottom: "-6px", backgroundColor: color.surfaceSunken, borderRadius: `0 ${radius.card} ${radius.card} 0`, zIndex: 0 }}/>
-                                <div style={{ position: "absolute", top: "3px", left: "28px", right: "-2px", bottom: "-3px", backgroundColor: color.surfaceSunken, borderRadius: `0 ${radius.card} ${radius.card} 0`, zIndex: 0 }}/>
-
-                                {/* Body */}
-                                <div style={{ flex: 1, backgroundColor: color.card, border: hairline(line.card), borderLeft: "none", borderRadius: `0 ${radius.card} ${radius.card} 0`, position: "relative", minHeight: "640px", zIndex: 1 }}>
-
-                                    {/* Clipped content */}
-                                    <div style={{ overflow: "hidden", borderRadius: `0 ${radius.card} ${radius.card} 0`, minHeight: "640px", position: "relative" }}>
-                                        <AnimatePresence mode="wait" custom={direction}>
-                                            {active === null ? (
-                                                <motion.div key="cover"
-                                                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                                            transition={{ duration: 0.25 }}
-                                                            style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "24px", padding: "48px", textAlign: "center" }}
-                                                >
-                                                    <CourseworkCover variant="desktop" />
-                                                </motion.div>
-                                            ) : (
-                                                <motion.div key={active.id}
-                                                            custom={direction}
-                                                            variants={pageVariants}
-                                                            initial="enter" animate="center" exit="exit"
-                                                            transition={{ duration: 0.28, ease: "easeOut" }}
-                                                            style={{ position: "absolute", inset: 0, overflowY: "auto", paddingLeft: "52px", paddingRight: "32px", paddingTop: 0, paddingBottom: `${LINE_HEIGHT * 2}px` }}
-                                                >
-                                                    <SemesterPage semester={active} variant="desktop" />
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
-                                    </div>
-
-                                    {/* Desktop tabs */}
-                                    <div style={{ position: "absolute", top: "24px", right: `-${TW + 1}px`, display: "flex", flexDirection: "column", zIndex: 10 }}>
-                                        {semesters.map((sem, idx) => {
-                                            const isActive = activeIdx === idx;
-                                            return (
-                                                <div key={sem.id} style={{ marginTop: idx === 0 ? 0 : `-${TO}px`, zIndex: isActive ? 20 : semesters.length - idx, position: "relative" }}>
-                                                    <button
-                                                        aria-pressed={isActive}
-                                                        onClick={() => go(idx)}
-                                                        style={{
-                                                            width: `${TW}px`, height: `${TH}px`,
-                                                            backgroundColor: isActive ? sem.color : `${sem.color}70`,
-                                                            border: "none",
-                                                            borderTop: hairline(isActive ? sem.darkColor : line.tile),
-                                                            borderRight: hairline(isActive ? sem.darkColor : line.tile),
-                                                            borderBottom: hairline(isActive ? sem.darkColor : line.tile),
-                                                            borderLeft: "none",
-                                                            borderRadius: `0 ${radius.card} ${radius.card} 0`,
-                                                            cursor: "pointer",
-                                                            display: "flex", alignItems: "center", justifyContent: "center",
-                                                            transition: "background-color .2s ease, border-color .2s ease, box-shadow .2s ease",
-                                                            boxShadow: isActive ? `2px 0 10px ${sem.color}50` : "1px 0 4px rgba(28,25,23,.06)",
-                                                        }}
-                                                        {...(isActive
-                                                            ? {}
-                                                            : hoverSwap(
-                                                                { backgroundColor: `${sem.color}95` },
-                                                                { backgroundColor: `${sem.color}70` },
-                                                            ))}
-                                                    >
-                            <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                              <span style={{ ...text.caption, color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", whiteSpace: "nowrap", position: "absolute", opacity: isActive ? 0 : 1, transition: "opacity 0.4s ease" }}>
-                                {sem.label}
-                              </span>
-                              <span aria-hidden="true" style={{ fontFamily: font.display, fontSize: size.label, color: color.ink, writingMode: "vertical-rl", textOrientation: "mixed", transform: "rotate(180deg)", whiteSpace: "nowrap", opacity: isActive ? 1 : 0, transition: "opacity 0.4s ease" }}>
-                                {sem.label}
-                              </span>
-                            </span>
-                                                    </button>
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div className="hidden md:block">
+                    <Binder tabs={<BinderTabs {...tabs} variant="desktop" />}>
+                        <SemesterSwitch active={active} activeId={activeId} direction={direction} variant="desktop" />
+                    </Binder>
+                </div>
             </Page>
-        </motion.div>
+        </FadeIn>
     );
 }
