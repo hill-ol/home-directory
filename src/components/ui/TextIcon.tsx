@@ -1,6 +1,5 @@
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 
-// A Phosphor icon sized and aligned to the text around it, such as the arrow on a link.
 export default function TextIcon({
     icon: Icon,
     side,
@@ -14,7 +13,6 @@ export default function TextIcon({
             size="1em"
             weight="light"
             style={{
-                // Tailwind's preflight makes every svg a block, which drops the icon onto its own line.
                 display: "inline-block",
                 verticalAlign: "-0.125em",
                 flexShrink: 0,

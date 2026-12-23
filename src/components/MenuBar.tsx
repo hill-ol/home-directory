@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useContent } from "@/components/ContentProvider";
 import { desktopNavLinks, homeLink, navLinks } from "@/content/nav";
 import { accentText } from "@/lib/hover";
-import { color, hairline, line, surface, text } from "@/lib/theme";
+import { color, hairline, layer, line, surface, text } from "@/lib/theme";
 
 /**
  * Treat project-detail routes as part of the Work section.
@@ -76,8 +76,9 @@ export default function MenuBar() {
 
     return (
         <header
-            className="fixed top-0 left-0 right-0 z-50"
+            className="fixed top-0 left-0 right-0"
             style={{
+                zIndex: layer.chrome,
                 backgroundColor: surface.panel,
                 backdropFilter: "blur(12px)",
                 WebkitBackdropFilter: "blur(12px)",
@@ -271,8 +272,9 @@ export function MobileNav() {
     return (
         <nav
             aria-label="Mobile navigation"
-            className="fixed bottom-0 left-0 right-0 md:hidden z-50"
+            className="fixed bottom-0 left-0 right-0 md:hidden"
             style={{
+                zIndex: layer.chrome,
                 paddingBottom: "env(safe-area-inset-bottom)",
                 backgroundColor: surface.bar,
                 backdropFilter: "blur(12px)",

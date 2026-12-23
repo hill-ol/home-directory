@@ -11,11 +11,12 @@ import {
     useState,
 } from "react";
 
+import { Backdrop } from "@/components/ui/Dialog";
 import IconButton from "@/components/ui/IconButton";
 import type { ResearchEntry } from "@/lib/content/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { color, hairline, line, media, radius, shade, surface, text } from "@/lib/theme";
+import { color, hairline, layer, line, media, radius, surface, text } from "@/lib/theme";
 import { buttonReset } from "@/lib/styles";
 
 function ClosePosterButton({
@@ -42,7 +43,7 @@ const DESKTOP_WIDTH = "min(92vw, 1100px)";
 const mobileDialog: CSSProperties = {
     position: "fixed",
     inset: 0,
-    zIndex: 201,
+    zIndex: layer.dialog + 1,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -53,7 +54,7 @@ const desktopDialog: CSSProperties = {
     position: "fixed",
     top: "50vh",
     left: "50vw",
-    zIndex: 201,
+    zIndex: layer.dialog + 1,
     width: DESKTOP_WIDTH,
     aspectRatio: "16 / 9",
     marginTop: `calc(${DESKTOP_WIDTH} * -9 / 32)`,
@@ -258,25 +259,7 @@ export default function PosterImage({
             <AnimatePresence>
                 {zoomed && (
                     <>
-                        <motion.div
-                            key="poster-backdrop"
-                            aria-hidden="true"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                            onClick={closeZoom}
-                            style={{
-                                position: "fixed",
-                                inset: 0,
-                                zIndex: 200,
-                                backgroundColor:
-                                    shade.heavy,
-                                backdropFilter: "blur(10px)",
-                                WebkitBackdropFilter:
-                                    "blur(10px)",
-                            }}
-                        />
+                        <Backdrop key="poster-backdrop" tone="heavy" blur onClick={closeZoom} />
 
                         <motion.div
                             ref={dialogRef}

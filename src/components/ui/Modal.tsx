@@ -3,40 +3,22 @@
 import { X } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useRef } from "react";
+import { Backdrop, DialogLayer } from "@/components/ui/Dialog";
 import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { color, hairline, line, radius, shade, text } from "@/lib/theme";
+import { color, hairline, line, radius, shadow, text } from "@/lib/theme";
 
-/*
- * The plain dialog shell: scrim, centred panel, close button, title.
- *
- * `useDialogA11y` supplies the scroll lock, the Tab trap, Escape, and focus
- * returning to whatever opened it.
- *
- * PosterImage and ProjectOverlay keep their own shells on purpose. Their
- * animation is the point (one scales out of a measured DOMRect), so folding
- * them in here would mean a prop for every difference.
- */
 export default function Modal({
     open,
     onClose,
     title,
     closeLabel,
-    closeOnBackdrop = false,
-    width = "760px",
     children,
 }: {
     open: boolean;
     onClose: () => void;
     title: string;
-    /** What a screen reader announces for the close button. */
     closeLabel: string;
-    /**
-     * Off by default. The poster viewer closes on a backdrop click because it
-     * has nothing to lose; a stray click beside a long form does.
-     */
-    closeOnBackdrop?: boolean;
-    width?: string;
     children: React.ReactNode;
 }) {
     const dialogRef = useRef<HTMLDivElement>(null);
@@ -48,44 +30,9 @@ export default function Modal({
         <AnimatePresence>
             {open && (
                 <>
-                    <motion.div
-                        key="modal-backdrop"
-                        aria-hidden="true"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        onClick={closeOnBackdrop ? onClose : undefined}
-                        style={{
-                            position: "fixed",
-                            inset: 0,
-                            zIndex: 200,
-                            backgroundColor: shade.heavy,
-                            backdropFilter: "blur(10px)",
-                            WebkitBackdropFilter: "blur(10px)",
-                        }}
-                    />
+                    <Backdrop key="modal-backdrop" tone="heavy" blur />
 
-                    {/*
-                      * Centred by this flex layer rather than by
-                      * translate(-50%, -50%). Framer Motion writes the
-                      * panel's transform itself to animate `scale`, so a
-                      * translate in `style` is silently overwritten and the
-                      * panel lands off-centre.
-                      */}
-                    <div
-                        key="modal-layer"
-                        style={{
-                            position: "fixed",
-                            inset: 0,
-                            zIndex: 201,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            padding: "16px",
-                            pointerEvents: "none",
-                        }}
-                    >
+                    <DialogLayer key="modal-layer" style={{ padding: "16px" }}>
                         <motion.div
                             ref={dialogRef}
                             key="modal-panel"
@@ -100,7 +47,7 @@ export default function Modal({
                             style={{
                                 position: "relative",
                                 pointerEvents: "auto",
-                                width: `min(${width}, 100%)`,
+                                width: "min(760px, 100%)",
                                 maxHeight: "86vh",
                                 display: "flex",
                                 flexDirection: "column",
@@ -108,13 +55,9 @@ export default function Modal({
                                 backgroundColor: color.card,
                                 border: hairline(line.card),
                                 borderRadius: radius.small,
-                                boxShadow: "0 24px 80px rgba(28,25,23,0.22)",
+                                boxShadow: shadow.dialog,
                             }}
                         >
-                            {/*
-                              * Pinned to the panel, not to the scrolling
-                              * body, so it stays reachable in a long form.
-                              */}
                             <IconButton
                                 icon={X}
                                 label={closeLabel}
@@ -134,13 +77,12 @@ export default function Modal({
                                     ...text.h2,
                                     color: color.ink,
                                     margin: 0,
-                                    lineHeight: 1.2,
                                 }}>{title}</h2>
 
                                 {children}
                             </div>
                         </motion.div>
-                    </div>
+                    </DialogLayer>
                 </>
             )}
         </AnimatePresence>

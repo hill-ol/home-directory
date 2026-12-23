@@ -1,27 +1,22 @@
 "use client";
 
-import { animate, AnimatePresence, motion, usePresence, useReducedMotion } from "framer-motion";
+import { animate, AnimatePresence, usePresence, useReducedMotion } from "framer-motion";
 import { X } from "@phosphor-icons/react/ssr";
-import {
-    useEffect,
-    useId,
-    useLayoutEffect,
-    useRef,
-    useState,
-    type KeyboardEvent,
-    type RefObject,
-} from "react";
+import { useEffect, useId, useLayoutEffect, useRef, type RefObject } from "react";
 
-import Gallery from "@/components/stamps/Gallery";
 import StampFace from "@/components/stamps/StampFace";
 import { hideBackface, stampShadow } from "@/components/stamps/styles";
+import { Backdrop, DialogLayer } from "@/components/ui/Dialog";
+import FactList from "@/components/ui/FactList";
+import Gallery from "@/components/ui/Gallery";
 import IconButton from "@/components/ui/IconButton";
+import StatusText from "@/components/ui/StatusText";
 import PillLink from "@/components/ui/PillLink";
 import type { Stamp } from "@/lib/content/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { color, font, hairline, line, radius, shade, text } from "@/lib/theme";
+import { useGallery } from "@/hooks/useGallery";
+import { color, font, radius, shadow, text } from "@/lib/theme";
 import { placementOf } from "@/lib/stamp-layout";
-import { wrap } from "@/lib/wrap";
 
 export type PostcardOrigin = { x: number; y: number; width: number; height: number };
 
@@ -41,14 +36,6 @@ const CLOSE = {
     flip: { duration: 0.4, delay: 0.15, ease: [0.6, 0, 0.4, 1] },
 } as const;
 const REDUCED = { duration: 0.2 };
-
-const rowStyle = {
-    ...text.meta,
-    color: color.inkSecondary,
-    borderBottom: hairline(line.card),
-    padding: "8px 0",
-    margin: 0,
-} as const;
 
 function shutPlace(card: HTMLElement, origin: PostcardOrigin | null, rotation: number): string {
     if (!origin) return "translate(0px, 0px) rotate(0deg) scale(0.2, 0.2)";
@@ -85,16 +72,20 @@ function WritingSide({ stamp, titleId, index, total }: { stamp: Stamp; titleId: 
                 </div>
             </div>
 
-            <h2 id={titleId} style={{ ...text.title, lineHeight: 1.1, color: color.ink, margin: 0 }}>
+            <h2 id={titleId} style={{ ...text.title, color: color.ink, margin: 0 }}>
                 Greetings from {stamp.city}
             </h2>
 
-            <div>
-                {[stamp.country, stamp.detail, stamp.season].map((row) => (
-                    <p key={row} style={rowStyle}>{row}</p>
-                ))}
-                {stamp.note && <p style={{ ...rowStyle, color: color.ink }}>{stamp.note}</p>}
-            </div>
+            <FactList
+                variant="rows"
+                showLabels={false}
+                facts={[
+                    { label: "Country", value: stamp.country, muted: true },
+                    { label: "Program", value: stamp.detail, muted: true },
+                    { label: "Season", value: stamp.season, muted: true },
+                    ...(stamp.note ? [{ label: "Note", value: stamp.note }] : []),
+                ]}
+            />
 
             {stamp.link && (
                 <PillLink href={stamp.link.href} external>
@@ -103,9 +94,9 @@ function WritingSide({ stamp, titleId, index, total }: { stamp: Stamp; titleId: 
             )}
 
             {total > 1 && (
-                <p aria-live="polite" style={{ ...text.label, color: color.inkSecondary, margin: "auto 0 0" }}>
-                    {index + 1} / {total}
-                </p>
+                <div style={{ marginTop: "auto" }}>
+                    <StatusText>{index + 1} / {total}</StatusText>
+                </div>
             )}
         </div>
     );
@@ -123,29 +114,14 @@ function PostcardLayer({
     dialogRef: RefObject<HTMLDivElement | null>;
 }) {
     const titleId = useId();
-    const ringId = useId();
     const [isPresent, safeToRemove] = usePresence();
     const reduce = useReducedMotion();
     const placeRef = useRef<HTMLDivElement>(null);
     const flipRef = useRef<HTMLDivElement>(null);
     const shut = useRef("");
-    const [view, setView] = useState({ index: 0, direction: 1 });
-
     const photos = stamp.photos ?? [];
     const hasPhotos = photos.length > 0;
-
-    const select = (index: number) =>
-        setView((v) => ({ index, direction: index >= v.index ? 1 : -1 }));
-    const step = (by: number) =>
-        setView((v) => ({ index: wrap(v.index + by, photos.length), direction: by }));
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-        if (photos.length < 2) return;
-        if (event.key === "ArrowRight") step(1);
-        else if (event.key === "ArrowLeft") step(-1);
-        else return;
-        event.preventDefault();
-    };
+    const gallery = useGallery(photos.length);
 
     useLayoutEffect(() => {
         const place = placeRef.current;
@@ -182,26 +158,9 @@ function PostcardLayer({
 
     return (
         <>
-            <motion.div
-                aria-hidden="true"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0.4 } }}
-                transition={{ duration: 0.35 }}
-                onClick={onClose}
-                style={{ position: "fixed", inset: 0, zIndex: 200, backgroundColor: shade.light }}
-            />
+            <Backdrop duration={0.35} exitDuration={0.4} onClick={onClose} />
 
-            <div style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 201,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                perspective: "1600px",
-                pointerEvents: "none",
-            }}>
+            <DialogLayer style={{ perspective: "1600px" }}>
                 <div
                     ref={placeRef}
                     style={{
@@ -218,7 +177,7 @@ function PostcardLayer({
                             aria-modal="true"
                             aria-labelledby={titleId}
                             tabIndex={-1}
-                            onKeyDown={handleKeyDown}
+                            onKeyDown={gallery.onKeyDown}
                             className={hasPhotos ? "grid md:grid-cols-[3fr_2fr]" : undefined}
                             style={{
                                 ...hideBackface,
@@ -227,7 +186,7 @@ function PostcardLayer({
                                 overflowY: "auto",
                                 backgroundColor: color.card,
                                 borderRadius: radius.card,
-                                boxShadow: "0 24px 80px rgba(28,25,23,0.25), 0 4px 16px rgba(28,25,23,0.08)",
+                                boxShadow: shadow.dialog,
                             }}
                         >
                             <IconButton
@@ -240,19 +199,12 @@ function PostcardLayer({
                             />
 
                             {hasPhotos && (
-                                <div style={{ backgroundColor: color.cream, padding: "20px", minWidth: 0 }}>
-                                    <Gallery
-                                        photos={photos}
-                                        index={view.index}
-                                        direction={view.direction}
-                                        ringId={ringId}
-                                        onStep={step}
-                                        onSelect={select}
-                                    />
+                                <div style={{ padding: "20px", minWidth: 0 }}>
+                                    <Gallery images={photos} state={gallery} />
                                 </div>
                             )}
 
-                            <WritingSide stamp={stamp} titleId={titleId} index={view.index} total={photos.length} />
+                            <WritingSide stamp={stamp} titleId={titleId} index={gallery.index} total={photos.length} />
                         </div>
 
                         <div aria-hidden="true" style={{
@@ -266,7 +218,7 @@ function PostcardLayer({
                         </div>
                     </div>
                 </div>
-            </div>
+            </DialogLayer>
         </>
     );
 }

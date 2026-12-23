@@ -1,39 +1,24 @@
-import type { ReactNode } from "react";
-
-import SectionLabel from "@/components/SectionLabel";
+import FactList, { type Fact } from "@/components/ui/FactList";
+import InlineLink from "@/components/ui/InlineLink";
 import { caseStudy } from "@/lib/content/projects";
 import type { Project } from "@/lib/content/schemas";
 
 import { projectVariants, type ProjectVariant } from "./variants";
-import { accentText } from "@/lib/hover";
-import { color, hairline, line, text } from "@/lib/theme";
-
-type Field = { label: string; value: ReactNode; muted?: boolean; wide?: boolean };
+import { hairline, line } from "@/lib/theme";
 
 export default function ProjectMetaRow({ project, variant }: { project: Project; variant: ProjectVariant }) {
     const { rhythm } = projectVariants[variant];
     const page = variant === "page";
     const { client, team } = project;
-    const fields: Field[] = [];
+    const fields: Fact[] = [];
 
     if (client) {
         fields.push({
             label: "Client",
             value: client.href ? (
-                <a
-                    href={client.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                        color: color.pinkText,
-                        textDecoration: "underline",
-                        textUnderlineOffset: "3px",
-                        transition: "color 0.2s ease",
-                    }}
-                    {...accentText}
-                >
+                <InlineLink href={client.href} external>
                     {client.name}
-                </a>
+                </InlineLink>
             ) : (
                 client.name
             ),
@@ -46,30 +31,9 @@ export default function ProjectMetaRow({ project, variant }: { project: Project;
     if (page && team) fields.push({ label: "Team", value: team, wide: true });
 
     return (
-        <div
-            style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "20px 32px",
-                marginBottom: rhythm,
-                paddingBottom: rhythm,
-                borderBottom: hairline(line.card),
-            }}
-        >
-            {fields.map(({ label, value, muted, wide }) => (
-                <div key={label} style={wide ? { flexBasis: "100%" } : undefined}>
-                    <SectionLabel style={{ marginBottom: "4px" }}>{label}</SectionLabel>
-
-                    <div
-                        style={{
-                            color: muted ? color.inkSecondary : color.ink,
-                            ...text.meta,
-                        }}
-                    >
-                        {value}
-                    </div>
-                </div>
-            ))}
-        </div>
+        <FactList
+            facts={fields}
+            style={{ marginBottom: rhythm, paddingBottom: rhythm, borderBottom: hairline(line.card) }}
+        />
     );
 }

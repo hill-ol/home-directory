@@ -3,17 +3,6 @@
 import { color, font, hairline, line, radius, text } from "@/lib/theme";
 import { capitalize } from "@/lib/strings";
 
-/*
- * A labelled text control.
- *
- * The label and the control live in one component so the `htmlFor` and `id`
- * pairing cannot be forgotten, and so the three hand-rolled copies of this
- * style stop diverging: they had already picked 13px against 14px, cream
- * against card, and three different paddings.
- *
- * `onChange` hands back the value rather than the event, because no caller
- * wanted anything else off it.
- */
 export default function Field({
     name,
     label,
@@ -28,12 +17,10 @@ export default function Field({
     autoComplete,
 }: {
     name: string;
-    /** Defaults to the name, capitalized. */
     label?: string;
     hint?: string;
     value: string;
     onChange: (value: string) => void;
-    /** Keeps ids unique when two forms sit on one page. */
     idPrefix?: string;
     multiline?: boolean;
     rows?: number;
@@ -45,8 +32,6 @@ export default function Field({
 
     const controlStyle: React.CSSProperties = {
         fontFamily: font.body,
-        fontWeight: 400,
-        lineHeight: multiline ? 1.5 : undefined,
         color: color.ink,
         backgroundColor: color.cream,
         border: hairline(line.card),
@@ -77,8 +62,6 @@ export default function Field({
                     required={required}
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
-                    // 16px on phones, or iOS zooms the page when the field is focused.
-                    className="text-base md:text-[15px]"
                     style={controlStyle}
                 />
             ) : (
@@ -89,7 +72,6 @@ export default function Field({
                     autoComplete={autoComplete}
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
-                    className="text-base md:text-[15px] md:leading-normal"
                     style={controlStyle}
                 />
             )}

@@ -44,7 +44,6 @@ export default function NotFound() {
             <h1 style={{
                 ...text.h1,
                 color: color.ink,
-                lineHeight: 1.1,
                 margin: "0 0 16px 0",
             }}>this file doesn&apos;t exist</h1>
 

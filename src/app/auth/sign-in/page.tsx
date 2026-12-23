@@ -63,7 +63,6 @@ export default function SignInPage() {
                 <h1 style={{
                     ...text.title,
                     color: color.ink,
-                    lineHeight: 1.1,
                     margin: "0 0 8px 0",
                 }}>Sign in</h1>
 

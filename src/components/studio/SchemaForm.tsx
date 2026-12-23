@@ -294,7 +294,6 @@ function ChoiceNode({
                 {variants.map((variant, index) => (
                     <Button
                         key={index}
-                        type="button"
                         variant={index === current ? "primary" : "quiet"}
                         aria-pressed={index === current}
                         onClick={() => {
@@ -315,7 +314,7 @@ function Removable({ action, onRemove, children }: { action: string; onRemove: (
     return (
         <div style={{ display: "grid", gap: "8px", justifyItems: "start" }}>
             <div style={{ width: "100%" }}>{children}</div>
-            <Button type="button" variant="quiet" onClick={onRemove}>
+            <Button variant="quiet" onClick={onRemove}>
                 {action}
             </Button>
         </div>
@@ -412,13 +411,13 @@ function Controls({
 }) {
     return (
         <div style={{ display: "flex", gap: "4px", flexShrink: 0 }}>
-            <Button type="button" variant="quiet" style={iconButton} disabled={first} aria-label={`Move ${name} up`} onClick={onUp}>
+            <Button variant="quiet" style={iconButton} disabled={first} aria-label={`Move ${name} up`} onClick={onUp}>
                 <ArrowUp weight="light" size={14} aria-hidden />
             </Button>
-            <Button type="button" variant="quiet" style={iconButton} disabled={last} aria-label={`Move ${name} down`} onClick={onDown}>
+            <Button variant="quiet" style={iconButton} disabled={last} aria-label={`Move ${name} down`} onClick={onDown}>
                 <ArrowDown weight="light" size={14} aria-hidden />
             </Button>
-            <Button type="button" variant="quiet" style={iconButton} aria-label={`Remove ${name}`} onClick={onRemove}>
+            <Button variant="quiet" style={iconButton} aria-label={`Remove ${name}`} onClick={onRemove}>
                 <Trash weight="light" size={14} aria-hidden />
             </Button>
         </div>
@@ -428,7 +427,6 @@ function Controls({
 function AddButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
     return (
         <Button
-            type="button"
             variant="quiet"
             onClick={onClick}
             style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { addProject, type NewProject } from "@/app/studio/work/actions";
 import Button from "@/components/ui/Button";
+import ButtonRow from "@/components/ui/ButtonRow";
 import Field from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 import TextIcon from "@/components/ui/TextIcon";
@@ -133,17 +134,17 @@ export default function AddProjectForm() {
                         desktop, which you can move at studio/desktop.
                     </p>
 
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                    <ButtonRow>
                         <Button type="submit" disabled={saving.pending}>
                             {saving.pending ? "Adding…" : "Add project"}
                         </Button>
 
-                        <Button type="button" variant="quiet" disabled={saving.pending} onClick={close}>
+                        <Button variant="quiet" disabled={saving.pending} onClick={close}>
                             Cancel
                         </Button>
 
                         <StatusText tone="error">{saving.error}</StatusText>
-                    </div>
+                    </ButtonRow>
                 </form>
             </Modal>
         </div>

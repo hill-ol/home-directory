@@ -11,11 +11,6 @@ const SIZES = {
     md: { fontSize: size.meta, padding: "8px 24px" },
 };
 
-/*
- * The outlined pill link: project links, the research link, the 404 way home.
- * `back` puts a left arrow before the label. Nothing follows a label.
- * External links open in a new tab.
- */
 export default function PillLink({
     href,
     children,
@@ -47,12 +42,13 @@ export default function PillLink({
         <><TextIcon icon={ArrowLeft} />{children}</>
     ) : children;
 
-    return external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" style={style} {...accentPill}>
-            {content}
-        </a>
-    ) : (
-        <Link href={href} style={style} {...accentPill}>
+    return (
+        <Link
+            href={href}
+            style={style}
+            {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+            {...accentPill}
+        >
             {content}
         </Link>
     );

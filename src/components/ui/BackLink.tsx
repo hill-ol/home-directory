@@ -22,7 +22,6 @@ export default function BackLink({
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "6px",
-                // A 44px tap target without moving anything: the padding is paid back in margin.
                 padding: "13px 0",
                 margin: "-13px 0 35px",
                 color: color.inkSecondary,

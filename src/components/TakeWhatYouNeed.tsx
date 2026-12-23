@@ -8,7 +8,7 @@ import { FOLDER_FILL } from "@/components/glyphs/FolderGlyph";
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/ContentProvider";
 import { useEscape } from "@/hooks/useEscape";
-import { color, font, hairline, line, radius, surface, text } from "@/lib/theme";
+import { color, font, hairline, layer, line, radius, surface, text } from "@/lib/theme";
 import { ICON_SIZE } from "@/lib/desktop-layout";
 
 const rotations = [-14, -5, 5, 15];
@@ -45,7 +45,7 @@ export default function TakeWhatYouNeed() {
                     backdropFilter: open ? "blur(10px)" : "none",
                     WebkitBackdropFilter: open ? "blur(10px)" : "none",
                     backgroundColor: open ? surface.scrim : surface.scrimClear,
-                    zIndex: 40,
+                    zIndex: layer.scrim,
                     pointerEvents: open ? "auto" : "none",
                     transition: "backdrop-filter 0.5s ease, background-color 0.5s ease",
                 }}
@@ -62,7 +62,7 @@ export default function TakeWhatYouNeed() {
                     transform: open
                         ? "translate(-50%, -50%) scale(1)"
                         : "translate(-50%, -48%) scale(0.96)",
-                    zIndex: 50,
+                    zIndex: layer.chrome,
                     width: "340px",
                     height: "300px",
                     opacity: open ? 1 : 0,
@@ -183,7 +183,7 @@ export default function TakeWhatYouNeed() {
                 className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-8"
                 style={{
                     right: "40px",
-                    zIndex: 50,
+                    zIndex: layer.chrome,
                     display: "flex",
                     alignItems: "center",
                     gap: "8px",

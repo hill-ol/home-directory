@@ -33,7 +33,7 @@ Tokens live in `src/lib/theme.ts`: `import { color, font, hairline, line } from 
 Everything is styled with inline `style` objects, so hover comes from `src/lib/hover.ts` (`accentText`, `accentPill`, `hoverSwap`, `hoverSwapChild`, `applyStyle`), spread onto the element. These mutate `element.style` on purpose so hover costs no re-render. Do not convert them to state or `motion`.
 
 ### Shared chrome: `src/components/ui`
-`Page`, `PageHeader`, `BackLink`, `PillLink`, `InlineLink`, `Button`, `Field`, `Modal`, `StatusText`, `SaveBar`, `TextIcon`, `IconButton`. Use these instead of hand-rolling a page shell, heading, back link, prose link, input, button, status line or save row. Studio editors save through `useSave` and `SaveBar`, and Server Actions wrap their body in `attempt()`. No third-party component kit: inline styles are what `hover.ts` and satori depend on.
+`Page`, `PageHeader`, `SectionLabel`, `BackLink`, `PillLink`, `InlineLink`, `Button`, `ButtonRow`, `Field`, `FactList`, `Gallery`, `Modal`, `Backdrop` / `DialogLayer`, `StatusText`, `SaveBar`, `TextIcon`, `IconButton`. Use these instead of hand-rolling a page shell, heading, back link, prose link, input, button, status line, save row, label/value list, image viewer or dialog backdrop. `Gallery` takes any `Image[]` and its state from `useGallery`. Every page-wide stacking level lives in `layer.*`, and dialogs cast `shadow.dialog`. Studio editors save through `useSave` and `SaveBar`, and Server Actions wrap their body in `attempt()`. No third-party component kit: inline styles are what `hover.ts` and satori depend on.
 
 Deliberately outside the kit: the homepage canvas, `MobileHome`, `/readme`, `not-found`, and the `PosterImage` / `ProjectOverlay` shells.
 

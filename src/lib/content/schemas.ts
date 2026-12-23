@@ -34,16 +34,20 @@ function uniqueBy<K extends string>(field: K) {
     };
 }
 
-const shotSchema = z.strictObject({
+const imageSchema = z.strictObject({
+    src: z.string(),
+    alt: nonEmpty,
+    width: z.int().positive(),
+    height: z.int().positive(),
+    caption: nonEmpty.optional(),
+});
+
+const shotSchema = imageSchema.extend({
     src: z.union([
         z.string().regex(/^\/[^/]/, "must be a path under public/, such as /projects/toggo/1.png"),
         z.url({ protocol: /^https$/, hostname: /\.storage\.[a-z0-9.-]+\.neon\.tech$/ }),
     ]),
-    alt: nonEmpty,
-    width: z.int().positive(),
-    height: z.int().positive(),
     title: nonEmpty.optional(),
-    caption: nonEmpty.optional(),
 }).meta({ title: "Screenshot" });
 
 const projectSchema = z.strictObject({
@@ -112,12 +116,8 @@ const hex = z
     .string()
     .regex(/^#[0-9A-Fa-f]{6}$/, 'must be a hex colour such as "#A8D4C8"');
 
-const stampPhotoSchema = z.strictObject({
+const stampPhotoSchema = imageSchema.extend({
     src: z.string().startsWith("/stamps/", 'must start with "/stamps/"'),
-    alt: nonEmpty,
-    width: z.int().positive(),
-    height: z.int().positive(),
-    caption: nonEmpty.optional(),
 }).meta({ title: "Photo" });
 
 const stampSchema = z.strictObject({
@@ -236,6 +236,7 @@ export type ContentKey = keyof ContentMap;
 export type Position = z.infer<typeof position>;
 export type Project = z.infer<typeof projectSchema>;
 export type PlacedProject = Project & { home: NonNullable<Project["home"]> };
+export type Image = z.infer<typeof imageSchema>;
 export type Shot = z.infer<typeof shotSchema>;
 export type Contribution = NonNullable<Project["contributions"]>[number];
 export type StackGroup = NonNullable<Project["stackGroups"]>[number];

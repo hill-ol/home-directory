@@ -95,7 +95,6 @@ export default function ContentEditor({
                 {(["form", "json"] as const).map((view) => (
                     <Button
                         key={view}
-                        type="button"
                         variant={mode === view ? "primary" : "quiet"}
                         aria-pressed={mode === view}
                         disabled={view === "form" && !parsed.ok}

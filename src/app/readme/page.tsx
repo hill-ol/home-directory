@@ -146,7 +146,7 @@ export default function ReadmePage() {
 
                         {/* Passport stamps — mobile */}
                         <div className="block md:hidden">
-                            <h2 style={{ ...text.h2, lineHeight: 1.2, color: color.ink, margin: "8px 0 16px" }}>Global Scholar</h2>
+                            <h2 style={{ ...text.h2, color: color.ink, margin: "8px 0 16px" }}>Global Scholar</h2>
                             <PassportStamps variant="mobile" />
                         </div>
                     </div>
@@ -191,7 +191,7 @@ export default function ReadmePage() {
                 {/* CURRENTLY */}
                 <div style={{ padding: "0 0 64px" }}>
                     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px" }}>
-                        <h2 style={{ ...text.h2, lineHeight: 1.2, color: color.ink, margin: "0 0 24px" }}>Currently</h2>
+                        <h2 style={{ ...text.h2, color: color.ink, margin: "0 0 24px" }}>Currently</h2>
                         <div className="grid grid-cols-2 md:grid-cols-3" style={{ border: hairline(line.tile), borderRadius: radius.card, overflow: "hidden" }}>
                             {currently.map(({ field, value }) => (
                                 <div key={field} style={{ padding: "20px 22px", borderRight: hairline(line.tile), borderBottom: hairline(line.tile), backgroundColor: color.cream }}>
@@ -219,7 +219,7 @@ export default function ReadmePage() {
                 {/* CONTACT */}
                 <div style={{ borderTop: hairline(line.divider), padding: "48px 0 64px" }}>
                     <div style={{ maxWidth: "860px", margin: "0 auto", padding: "0 24px" }}>
-                        <h2 style={{ ...text.h2, lineHeight: 1.2, color: color.ink, margin: "0 0 24px" }}>Contact</h2>
+                        <h2 style={{ ...text.h2, color: color.ink, margin: "0 0 24px" }}>Contact</h2>
                         <div style={{ display: "flex", flexDirection: "column" }}>
                             {contactLinks.map(({ label, href, display, external }) => (
                                 <a key={label} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}

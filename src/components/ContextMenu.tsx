@@ -15,7 +15,7 @@ import type { ContactLink } from "@/lib/content/schemas";
 import { useRestoreFocus } from "@/hooks/useRestoreFocus";
 import { applyStyle } from "@/lib/hover";
 import { uptime } from "@/lib/bio-text";
-import { color, font, hairline, line, media, radius, size, surface, text } from "@/lib/theme";
+import { color, font, hairline, layer, line, media, radius, size, surface, text } from "@/lib/theme";
 import { useEscape } from "@/hooks/useEscape";
 
 interface MenuItem {
@@ -303,7 +303,7 @@ export default function ContextMenu() {
                         position: "fixed",
                         top: position.y,
                         left: position.x,
-                        zIndex: 999,
+                        zIndex: layer.menu,
                         width: `${MENU_WIDTH}px`,
                         maxHeight: `calc(100vh - ${VIEWPORT_PADDING * 2}px)`,
                         padding: "4px",

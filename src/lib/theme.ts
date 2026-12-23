@@ -42,6 +42,18 @@ export const shade = {
     heavy: alpha(color.ink, 0.88),
 } as const;
 
+export const shadow = {
+    dialog: `0 24px 80px ${alpha(color.ink, 0.22)}, 0 4px 16px ${alpha(color.ink, 0.08)}`,
+} as const;
+
+export const layer = {
+    scrim: 40,
+    chrome: 50,
+    overlay: 100,
+    dialog: 200,
+    menu: 300,
+} as const;
+
 export const onAccent = {
     muted: alpha(color.white, 0.7),
     scrim: alpha(color.white, 0.25),
@@ -77,9 +89,9 @@ const heading = {
 
 export const text = {
     heading,
-    h1: { ...heading, fontSize: size.h1 },
-    title: { ...heading, fontSize: size.title },
-    h2: { ...heading, fontSize: size.h2 },
+    h1: { ...heading, fontSize: size.h1, lineHeight: 1.1 },
+    title: { ...heading, fontSize: size.title, lineHeight: 1.1 },
+    h2: { ...heading, fontSize: size.h2, lineHeight: 1.2 },
     h3: { ...heading, fontSize: size.h3 },
     body: {
         fontFamily: font.body,

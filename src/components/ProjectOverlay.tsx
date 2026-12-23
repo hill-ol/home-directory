@@ -9,9 +9,10 @@ import ProjectLinks from "@/components/project/ProjectLinks";
 import ProjectMetaRow from "@/components/project/ProjectMetaRow";
 import { PAGE_WIDTH, proseStyle } from "@/components/project/variants";
 import type { Project } from "@/lib/content/schemas";
+import { Backdrop } from "@/components/ui/Dialog";
 import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
-import { color, radius, shade } from "@/lib/theme";
+import { color, layer, radius, shadow } from "@/lib/theme";
 
 const START_SCALE = 0.2;
 const ESTIMATED_HEIGHT = 520;
@@ -49,28 +50,14 @@ export default function ProjectOverlay({
         <AnimatePresence>
             {project && collapsed && (
                 <>
-                    <motion.div
-                        key="project-backdrop"
-                        aria-hidden={true}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        onClick={onClose}
-                        style={{
-                            position: "fixed",
-                            inset: 0,
-                            zIndex: 100,
-                            backgroundColor: shade.light,
-                        }}
-                    />
+                    <Backdrop key="project-backdrop" level="overlay" duration={0.25} onClick={onClose} />
 
                     <div
                         style={{
                             position: "fixed",
                             top: "5vh",
                             left: "50%",
-                            zIndex: 101,
+                            zIndex: layer.overlay + 1,
                             width: `min(${PAGE_WIDTH}px, 92vw)`,
                             transform: "translateX(-50%)",
                         }}
@@ -109,9 +96,7 @@ export default function ProjectOverlay({
                                 overflow: "hidden",
                                 backgroundColor: color.card,
                                 borderRadius: radius.panel,
-                                boxShadow:
-                                    "0 24px 80px rgba(28,25,23,0.22), " +
-                                    "0 4px 16px rgba(28,25,23,0.08)",
+                                boxShadow: shadow.dialog,
                             }}
                         >
                             <ProjectHeader

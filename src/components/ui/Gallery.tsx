@@ -3,15 +3,15 @@
 import Image from "next/image";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
+import { useId } from "react";
 
 import { buttonReset } from "@/lib/styles";
 import { wrap } from "@/lib/wrap";
 import IconButton from "@/components/ui/IconButton";
-import type { StampPhoto } from "@/lib/content/schemas";
+import type { GalleryState } from "@/hooks/useGallery";
+import type { Image as GalleryImage } from "@/lib/content/schemas";
 import { color, media, radius, text } from "@/lib/theme";
 
-const FRAME = "min(400px, 48vh)";
-const SIZES = `${media.md} 440px, 90vw`;
 const THUMB = "48px";
 const CAPTION_HEIGHT = "39px";
 const SLIDE_DISTANCE = 90;
@@ -28,24 +28,21 @@ const slide = {
 const arrowPlace = { position: "absolute", top: "50%", marginTop: "-16px", zIndex: 1 } as const;
 
 export default function Gallery({
-    photos,
-    index,
-    direction,
-    ringId,
-    onStep,
-    onSelect,
+    images,
+    state: { index, direction, step: onStep, select: onSelect },
+    height = "min(400px, 48vh)",
+    sizes = `${media.md} 440px, 90vw`,
 }: {
-    photos: StampPhoto[];
-    index: number;
-    direction: number;
-    ringId: string;
-    onStep: (by: number) => void;
-    onSelect: (index: number) => void;
+    images: GalleryImage[];
+    state: GalleryState;
+    height?: string;
+    sizes?: string;
 }) {
-    const current = photos[index];
-    const many = photos.length > 1;
+    const ringId = useId();
+    const current = images[index];
+    const many = images.length > 1;
     const neighbours = many
-        ? [photos[wrap(index + 1, photos.length)], photos[wrap(index - 1, photos.length)]]
+        ? [images[wrap(index + 1, images.length)], images[wrap(index - 1, images.length)]]
         : [];
 
     const handleDragEnd = (_: unknown, { offset, velocity }: PanInfo) => {
@@ -55,7 +52,7 @@ export default function Gallery({
 
     return (
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-            <div style={{ position: "relative", height: FRAME, overflow: "hidden" }}>
+            <div style={{ position: "relative", height, overflow: "hidden" }}>
                 <AnimatePresence initial={false} custom={direction}>
                     <motion.div
                         key={current.src}
@@ -84,7 +81,7 @@ export default function Gallery({
                             alt={current.alt}
                             width={current.width}
                             height={current.height}
-                            sizes={SIZES}
+                            sizes={sizes}
                             loading="eager"
                             fetchPriority="high"
                             draggable={false}
@@ -92,7 +89,7 @@ export default function Gallery({
                                 width: "auto",
                                 height: "auto",
                                 maxWidth: "100%",
-                                maxHeight: FRAME,
+                                maxHeight: height,
                                 border: `6px solid ${color.card}`,
                                 boxShadow: "0 2px 10px rgba(28,25,23,0.12)",
                                 userSelect: "none",
@@ -103,19 +100,19 @@ export default function Gallery({
 
                 {many && (
                     <>
-                        <IconButton icon={CaretLeft} label="Previous photo" onClick={() => onStep(-1)} outlined style={{ ...arrowPlace, left: 0 }} />
-                        <IconButton icon={CaretRight} label="Next photo" onClick={() => onStep(1)} outlined style={{ ...arrowPlace, right: 0 }} />
+                        <IconButton icon={CaretLeft} label="Previous image" onClick={() => onStep(-1)} outlined style={{ ...arrowPlace, left: 0 }} />
+                        <IconButton icon={CaretRight} label="Next image" onClick={() => onStep(1)} outlined style={{ ...arrowPlace, right: 0 }} />
                     </>
                 )}
             </div>
 
             <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0, pointerEvents: "none" }}>
-                {neighbours.map((photo) => (
-                    <Image key={photo.src} src={photo.src} alt="" width={photo.width} height={photo.height} sizes={SIZES} loading="eager" />
+                {neighbours.map((image) => (
+                    <Image key={image.src} src={image.src} alt="" width={image.width} height={image.height} sizes={sizes} loading="eager" />
                 ))}
             </div>
 
-            {photos.some((photo) => photo.caption) && (
+            {images.some((image) => image.caption) && (
                 <div style={{ minHeight: CAPTION_HEIGHT, display: "flex", justifyContent: "center" }}>
                     <AnimatePresence mode="wait" initial={false}>
                         <motion.p
@@ -140,12 +137,12 @@ export default function Gallery({
 
             {many && (
                 <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
-                    {photos.map((photo, i) => (
+                    {images.map((image, i) => (
                         <button
-                            key={photo.src}
+                            key={image.src}
                             type="button"
                             onClick={() => onSelect(i)}
-                            aria-label={`Photo ${i + 1} of ${photos.length}`}
+                            aria-label={`Image ${i + 1} of ${images.length}`}
                             aria-current={i === index}
                             style={{ ...buttonReset, position: "relative", width: THUMB, height: THUMB }}
                         >
@@ -157,7 +154,7 @@ export default function Gallery({
                                 opacity: i === index ? 1 : 0.55,
                                 transition: "opacity 0.25s ease",
                             }}>
-                                <Image src={photo.src} alt="" fill sizes={THUMB} style={{ objectFit: "cover" }} />
+                                <Image src={image.src} alt="" fill sizes={THUMB} style={{ objectFit: "cover" }} />
                             </span>
                             {i === index && (
                                 <motion.span

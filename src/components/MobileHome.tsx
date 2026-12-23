@@ -8,7 +8,7 @@ import HoverLabel from "@/components/HoverLabel";
 import IconTile from "@/components/IconTile";
 import OrgTile from "@/components/OrgTile";
 import ResumeIcon from "@/components/ResumeIcon";
-import SectionLabel from "@/components/SectionLabel";
+import SectionLabel from "@/components/ui/SectionLabel";
 import StackGlyph from "@/components/glyphs/StackGlyph";
 import { type SiteContent, useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";

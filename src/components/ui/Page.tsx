@@ -1,21 +1,5 @@
 import { color } from "@/lib/theme";
 
-/**
- * The two full-screen shapes this site uses, switched by `variant` the same
- * way `FolderIcon` and `WorkRow` switch theirs.
- *
- * `column` is a centred reading column under the fixed menu bar: `/work`,
- * `/research`, `/coursework`, and the studio pages. The 80px top padding is
- * what clears the bar.
- *
- * `centered` is a single block in the middle of the viewport: sign-in and the
- * loading screen.
- *
- * Not every surface belongs here. The homepage is an absolutely positioned
- * canvas, `/readme` is a full-bleed two column hero, and `not-found` animates
- * its own `main`. Forcing those through a shared shell would mean a prop per
- * difference, which is the trade `PosterImage` already declines.
- */
 export default function Page({
     variant = "column",
     maxWidth = "900px",

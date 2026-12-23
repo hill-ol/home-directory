@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 import PosterImage from "@/components/PosterImage";
 import Pill from "@/components/Pill";
-import SectionLabel from "@/components/SectionLabel";
+import SectionLabel from "@/components/ui/SectionLabel";
 import BackLink from "@/components/ui/BackLink";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
