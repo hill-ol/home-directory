@@ -1,14 +1,14 @@
 import { bio } from "@/content/bio";
-import type { NeofetchRow } from "@/lib/schemas";
+import type { NeofetchRow, Readme } from "@/lib/content/schemas";
 
-export const bioParagraphs = [
+const bioParagraphs = [
     "I'm a CS and Math student at Northeastern, currently on co-op at Chewy, where I build the frontend for a feature that lets vets fill prescriptions through Chewy.com alongside their own pharmacies. I also build at Generate Product Development Studio, where I'm a software engineer on Tomoji, a platform connecting developer-tool companies with creators, built with a real startup client. Last semester I helped ship Toggo, a trip planning app.",
     "Graduate-level Algorithms taught me to sit with a hard problem for hours, sketching it out until I could build a solution, and I try to bring that same patience to what I build outside of work. When I have time, I pick up small side projects, from a geo-tagged art commission platform to Co-op Scout, a job aggregator that scrapes co-op postings from Northeastern's portal.",
     "When I'm not at my desk, I'm usually running, exploring Boston, reading, or planning my next trip. I'm looking for a Fall 2027 SWE co-op, ideally full-stack work on a product people use every day.",
 ];
 
 // Currently Grid
-export const currently = [
+const currently = [
     { field: "building",  value: "this portfolio"           },
     { field: "reading",   value: "Seven Brief Lessons on Physics" },
     { field: "listening", value: "Lorde"                    },
@@ -18,7 +18,7 @@ export const currently = [
 ];
 
 // The fake neofetch readout.3
-export const neofetch: NeofetchRow[] = [
+const neofetch: NeofetchRow[] = [
     { key: "OS",        value: bio.school,                    kind: "text"       },
     { key: "Host",      value: `CS + Math, ${bio.gradClass}`, kind: "text"       },
     { key: "Uptime",    value: "",                            kind: "uptime"     },
@@ -29,4 +29,6 @@ export const neofetch: NeofetchRow[] = [
     { key: "Interests", value: "fashion · traveling · running", kind: "typewriter" },
 ];
 
-export const lastModified = "September 2026";
+const lastModified = "September 2026";
+
+export const readme: Readme = { bioParagraphs, currently, neofetch, lastModified };

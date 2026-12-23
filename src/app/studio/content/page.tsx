@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth/server";
 import { getContentForWrite } from "@/lib/content";
-import { WRITABLE_KEYS, formSchemaFor, isWritableKey } from "@/lib/schemas";
+import { CONTENT_KEYS, formSchemaFor, isContentKey } from "@/lib/content/schemas";
 import ContentEditor from "@/components/studio/ContentEditor";
 import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
@@ -22,8 +22,8 @@ export default async function StudioContentPage({
     const user = await currentUser();
     if (!user) notFound();
 
-    const { key = WRITABLE_KEYS[0] } = await searchParams;
-    if (!isWritableKey(key)) notFound();
+    const { key = CONTENT_KEYS[0] } = await searchParams;
+    if (!isContentKey(key)) notFound();
 
     const data = await getContentForWrite(key);
 
@@ -37,7 +37,7 @@ export default async function StudioContentPage({
             <ContentEditor
                 key={key}
                 contentKey={key}
-                keys={WRITABLE_KEYS}
+                keys={CONTENT_KEYS}
                 initial={JSON.stringify(data, null, 2)}
                 base={JSON.stringify(data)}
                 schema={formSchemaFor(key)}

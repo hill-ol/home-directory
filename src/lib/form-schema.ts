@@ -1,9 +1,8 @@
-import type { SaveIssue } from "@/lib/save-result";
+import type { Path, SaveIssue } from "@/lib/content/save-result";
+import { capitalize } from "@/lib/strings";
 
-/*
- * The subset of JSON Schema that z.toJSONSchema produces for the content
- * schemas, plus the three `.meta()` keys the form reads.
- */
+export type { Path };
+
 export type JsonSchema = {
     type?: string | string[];
     properties?: Record<string, JsonSchema>;
@@ -18,9 +17,7 @@ export type JsonSchema = {
     multiline?: boolean;
 };
 
-export type Path = (string | number)[];
-
-export type Shape =
+type Shape =
     | { kind: "string" }
     | { kind: "number" }
     | { kind: "boolean" }
@@ -117,7 +114,6 @@ export function variantLabel(
     return own ? labelFor(own, variant.properties?.[own]) : `Option ${index + 1}`;
 }
 
-/* What a newly added field or item starts as: required keys only. */
 export function emptyFor(schema: JsonSchema): unknown {
     if (schema.const !== undefined) return schema.const;
 
@@ -144,7 +140,6 @@ export function emptyFor(schema: JsonSchema): unknown {
     }
 }
 
-/* Keeps whatever the old value and the new variant have in common. */
 export function switchVariant(value: unknown, variant: JsonSchema): unknown {
     const fresh = emptyFor(variant);
     if (!isRecord(value) || !isRecord(fresh)) return fresh;
@@ -161,10 +156,6 @@ export function labelFor(key: string, schema?: JsonSchema): string {
     return capitalize(key.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase());
 }
 
-export function capitalize(text: string): string {
-    return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
 export function singular(label: string): string {
     const lower = label.toLowerCase();
     if (lower.endsWith("ies")) return `${lower.slice(0, -3)}y`;
@@ -174,7 +165,6 @@ export function singular(label: string): string {
 
 const SUMMARY_KEYS = ["title", "name", "label", "city", "field", "key", "project", "slug", "id", "alt"];
 
-/* The text a collapsed card shows. */
 export function summaryOf(item: unknown): string | undefined {
     if (!isRecord(item)) return undefined;
 

@@ -17,10 +17,10 @@ import StampFace from "@/components/stamps/StampFace";
 import { hideBackface, stampShadow } from "@/components/stamps/styles";
 import IconButton from "@/components/ui/IconButton";
 import PillLink from "@/components/ui/PillLink";
-import type { Stamp } from "@/lib/schemas";
+import type { Stamp } from "@/lib/content/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { color, font, hairline, line, radius, shade, text } from "@/lib/theme";
-import {placementOf} from "@/components/stamps/layout";
+import { placementOf } from "@/lib/stamp-layout";
 
 export type PostcardOrigin = { x: number; y: number; width: number; height: number };
 

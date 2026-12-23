@@ -1,4 +1,4 @@
-import type { Org } from "@/lib/schemas";
+import type { Org } from "@/lib/content/schemas";
 
 export const orgs: Org[] = [
     { label: "Chewy",          src: "/orgs/chewy.png",        desktop: { top: "57%", left: "88%" } },

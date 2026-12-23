@@ -1,16 +1,5 @@
-import type { Bio } from "@/lib/schemas";
+import type { Bio } from "@/lib/content/schemas";
 
-/*
- * The three phrasings of the same two facts, plus the search description.
- *
- * These stay in code rather than moving into the database, because the
- * database holds atoms and these are sentences composed from them. Storing
- * the sentences would reintroduce exactly the duplication bio.ts was written
- * to remove.
- *
- * Kept in their own module, free of "server-only", so the edge OG route can
- * use them without pulling in the database layer.
- */
 export function intro(bio: Bio): string {
     return `${bio.study}. ${bio.tagline}`;
 }

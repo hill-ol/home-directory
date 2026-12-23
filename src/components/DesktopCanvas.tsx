@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import { color } from "@/lib/theme";
+import { MENU_BAR_CLEARANCE } from "@/lib/desktop-layout";
 
 /*
  * The desktop homepage's canvas, shared with /studio/desktop so the editor
@@ -33,7 +34,7 @@ export default function DesktopCanvas({
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    paddingTop: "48px",
+                    paddingTop: `${MENU_BAR_CLEARANCE}px`,
                 }}
             >
                 {children}

@@ -6,7 +6,8 @@ import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";
 import { iconDelay } from "@/lib/entrance";
-import { RESUME_DEFAULT, type Position } from "@/lib/desktop-layout";
+import { RESUME_DEFAULT } from "@/lib/desktop-layout";
+import type { Position } from "@/lib/content/schemas";
 import { color, font, size } from "@/lib/theme";
 
 export default function ResumeIcon({

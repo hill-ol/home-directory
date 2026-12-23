@@ -13,7 +13,7 @@ import Button from "@/components/ui/Button";
 import StatusText from "@/components/ui/StatusText";
 import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
 import { useContent } from "@/components/ContentProvider";
-import type { ContactLink } from "@/lib/schemas";
+import type { ContactLink, Position } from "@/lib/content/schemas";
 import { saveDesktopLayout } from "@/app/studio/work/actions";
 import {
     REFERENCE,
@@ -23,7 +23,6 @@ import {
     layoutItems,
     placeMissing,
     type ItemKind,
-    type Position,
 } from "@/lib/desktop-layout";
 import { color, font, hairline, line, radius, surface, text } from "@/lib/theme";
 

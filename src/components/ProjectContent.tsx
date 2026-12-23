@@ -21,7 +21,7 @@ import {
     projectDescriptionStyle,
     projectTaglineStyle,
 } from "@/components/project/variants";
-import type { Project } from "@/lib/schemas";
+import type { Project } from "@/lib/content/schemas";
 import { accentText } from "@/lib/hover";
 import { color, radius, text } from "@/lib/theme";
 

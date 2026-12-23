@@ -1,4 +1,4 @@
-import type { ResearchSource } from "@/lib/schemas";
+import type { ResearchSource } from "@/lib/content/schemas";
 
 /*
  * Exported so the seed script can write the unresolved entries. What goes

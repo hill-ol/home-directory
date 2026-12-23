@@ -1,6 +1,6 @@
-import type { Position } from "@/lib/desktop-layout";
+import type { Position } from "@/lib/content/schemas";
 
-// Seconds. The hero goes first, and the icons wait for it to settle.
+// Seconds
 export const ENTER = {
     name: 0,
     intro: 0.55,
@@ -12,7 +12,6 @@ export const ENTER = {
 const RIPPLE = 1.5;
 const CENTRE = 50;
 
-// Icons further from the centre text come in later.
 export function iconDelay(at: Position): number {
     const dx = parseFloat(at.left) - CENTRE;
     const dy = parseFloat(at.top) - CENTRE;

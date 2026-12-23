@@ -1,5 +1,6 @@
 
 import { color, font, line } from "@/lib/theme";
+import { ICON_SIZE } from "@/lib/desktop-layout";
 /*
  * The resume document icon: a page with a folded corner, two ruled lines, and
  * a PDF wordmark. Previously drawn three separate ways, which had already
@@ -20,8 +21,8 @@ export default function PdfGlyph({
     return (
         <svg
             aria-hidden="true"
-            width="44"
-            height="52"
+            width={ICON_SIZE.pdf.width}
+            height={ICON_SIZE.pdf.height}
             viewBox="0 0 44 52"
             fill="none"
             style={{ display: "block" }}

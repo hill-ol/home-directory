@@ -1,16 +1,14 @@
-// Geometry of the desktop canvas. Pure, so the server and the studio editor share it.
+import type { ContactLink, Org, Position, Project, StoredStackItem } from "@/lib/content/schemas";
 
-export type Position = { top: string; left: string };
 type Box = { x: number; y: number; w: number; h: number };
 type Size = { width: number; height: number };
 
-// Placement is judged at a typical laptop size; positions are stored as percentages.
 export const REFERENCE: Size = { width: 1440, height: 900 };
 export const RESUME_DEFAULT: Position = { top: "15%", left: "47%" };
 
 export type ItemKind = "project" | "stack" | "org" | "resume";
 
-export type LayoutItem = {
+type LayoutItem = {
     id: string;
     kind: ItemKind;
     key: string;
@@ -20,12 +18,24 @@ export type LayoutItem = {
 
 const GAP = 24;
 
-// Icon and label sizes in px, matching FolderIcon, IconTile + HoverLabel, and ResumeIcon.
+const SCAN = { top: { from: 10, to: 86 }, left: { from: 2, to: 92 } };
+
+export const MENU_BAR_CLEARANCE = 48;
+
+const HERO = { min: 48, vw: 7, max: 88 };
+export const HERO_FONT_SIZE = `clamp(${HERO.min}px, ${HERO.vw}vw, ${HERO.max}px)`;
+
+export const ICON_SIZE = {
+    folder: { width: 96, height: 78 },
+    tile: 44,
+    pdf: { width: 44, height: 52 },
+};
+
 const SIZES: Record<ItemKind, { w: number; h: number; char: number }> = {
-    project: { w: 96, h: 100, char: 6.6 },
-    stack: { w: 44, h: 62, char: 6 },
-    org: { w: 44, h: 62, char: 6 },
-    resume: { w: 44, h: 72, char: 6.6 },
+    project: { w: ICON_SIZE.folder.width, h: ICON_SIZE.folder.height + 22, char: 6.6 },
+    stack: { w: ICON_SIZE.tile, h: ICON_SIZE.tile + 18, char: 6 },
+    org: { w: ICON_SIZE.tile, h: ICON_SIZE.tile + 18, char: 6 },
+    resume: { w: ICON_SIZE.pdf.width, h: ICON_SIZE.pdf.height + 20, char: 6.6 },
 };
 
 const pct = (value: string) => parseFloat(value) / 100;
@@ -40,18 +50,18 @@ export function itemBox(item: Pick<LayoutItem, "kind" | "label">, at: Position, 
     };
 }
 
-export function heroBox(name: string, canvas: Size): Box {
-    const fontSize = Math.min(88, Math.max(48, canvas.width * 0.07));
+function heroBox(name: string, canvas: Size): Box {
+    const fontSize = Math.min(HERO.max, Math.max(HERO.min, (canvas.width * HERO.vw) / 100));
     const w = Math.max(name.length * fontSize * 0.55, 340) + 40;
     const h = 220;
-    return { x: canvas.width / 2 - w / 2, y: (canvas.height + 48) / 2 - h / 2, w, h };
+    return { x: canvas.width / 2 - w / 2, y: (canvas.height + MENU_BAR_CLEARANCE) / 2 - h / 2, w, h };
 }
 
 export function layoutItems(content: {
-    projects: { slug: string; filename: string; home?: Position }[];
-    stack: { label: string; desktop: Position }[];
-    orgs: { label: string; desktop: Position }[];
-    resume: { display: string; desktop?: Position };
+    projects: Pick<Project, "slug" | "filename" | "home">[];
+    stack: Pick<StoredStackItem, "label" | "desktop">[];
+    orgs: Pick<Org, "label" | "desktop">[];
+    resume: Pick<ContactLink, "display" | "desktop">;
 }): LayoutItem[] {
     return [
         ...content.projects.map((p) => ({
@@ -89,7 +99,6 @@ function distance(a: Box, b: Box): number {
     return Math.hypot(dx, dy);
 }
 
-// Boxes for the hero and every placed item except `skip`.
 export function boxesExcept(
     items: LayoutItem[],
     heroName: string,
@@ -105,17 +114,16 @@ export function boxesExcept(
     return boxes;
 }
 
-// The clear spot furthest from everything, edges included, so a new item lands in open space.
-export function findFreeSpot(item: LayoutItem, others: Box[], canvas: Size = REFERENCE): Position {
+function findFreeSpot(item: LayoutItem, others: Box[], canvas: Size = REFERENCE): Position {
     let best: { at: Position; score: number } | null = null;
 
-    for (let top = 10; top <= 86; top++) {
-        for (let left = 2; left <= 92; left++) {
+    for (let top = SCAN.top.from; top <= SCAN.top.to; top++) {
+        for (let left = SCAN.left.from; left <= SCAN.left.to; left++) {
             const at = { top: `${top}%`, left: `${left}%` };
             const box = itemBox(item, at, canvas);
             const edge = Math.min(
                 box.x,
-                box.y - 48,
+                box.y - MENU_BAR_CLEARANCE,
                 canvas.width - (box.x + box.w),
                 canvas.height - (box.y + box.h),
             );
@@ -127,10 +135,9 @@ export function findFreeSpot(item: LayoutItem, others: Box[], canvas: Size = REF
         }
     }
 
-    return best?.at ?? { top: "86%", left: "2%" };
+    return best?.at ?? { top: `${SCAN.top.to}%`, left: `${SCAN.left.from}%` };
 }
 
-// A spot for every item with no position, one after another so they avoid each other too.
 export function placeMissing(items: LayoutItem[], heroName: string, canvas: Size = REFERENCE) {
     const others = boxesExcept(items, heroName, canvas);
     const placed = new Map<string, Position>();

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { getSiteContent } from "@/lib/site-content";
+import { getSiteContent } from "@/lib/content/site";
 
 /*
  * generateMetadata rather than a static object: bio.name now comes from

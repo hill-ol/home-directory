@@ -1,1 +1,1 @@
-export const siteUrl = "https://home-directory.vercel.app";
+export const siteUrl = "https://oliviahill.dev";

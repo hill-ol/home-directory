@@ -65,14 +65,14 @@ Deliberately outside the kit: the homepage canvas, `MobileHome`, `/readme`, `not
 
 Site data lives in the Neon `content` table, one `jsonb` row per key. `src/content/*.ts` holds only the **seed and fallback** data, not the live source and not the types.
 
-**`src/lib/schemas.ts` is the single source for every content shape.** Types (`Project`, `Stamp`, `Bio`, `ContentMap`, ...) are `z.infer`red from the Zod schemas there. To add or change a field, edit the schema. Never hand-write a content type. Client components import these with `import type` so Zod stays out of the bundle. Runtime helpers live in `src/lib/projects.ts` and `src/lib/research.ts`.
+**`src/lib/content/schemas.ts` is the single source for every content shape.** Types (`Project`, `Stamp`, `Bio`, `ContentMap`, ...) are `z.infer`red from the Zod schemas there. To add or change a field, edit the schema. Never hand-write a content type. Client components import these with `import type` so Zod stays out of the bundle. Runtime helpers live in `src/lib/content/projects.ts` and `src/lib/content/research.ts`.
 
-- **Read** through `src/lib/content.ts` (`getAllContent`, `getContent`), cached under the `content` tag with a one-day backstop. A missing key falls back to its seed; an unreachable database falls back entirely. `src/lib/site-content.ts` adds derived values (intros from `bio-text.ts`, resolved stack icons, resolved research). The root layout hands it to `ContentProvider`, and client components call `useContent()`. Never import `src/content` for live data in a component. `sitemap.ts`, `robots.ts` and the OG route call `getContent()` directly.
-- **Write** only through `setContent()` in `src/lib/content-write.ts`: `requireSession()`, then the schema, then `assertReferencesHold()`, then the write, then `updateTag()`. Read-modify-write uses `getContentForWrite()`, which is uncached and throws instead of falling back.
+- **Read** through `src/lib/content/index.ts` (`getAllContent`, `getContent`), cached under the `content` tag with a one-day backstop. A missing row, or one that fails its schema, falls back to its seed; an unreachable database falls back entirely. `src/lib/content/site.ts` resolves stack icons and research entries. Sentences from `bio-text.ts` are computed where they are used. The root layout hands it to `ContentProvider`, and client components call `useContent()`. Never import `src/content` for live data in a component. `sitemap.ts`, `robots.ts` and the OG route call `getContent()` directly.
+- **Write** only through `setContent()` in `src/lib/content/write.ts`: `requireSession()`, then the schema, then `assertReferencesHold()`, then the write, then `updateTag()`. Read-modify-write uses `getContentForWrite()`, which is uncached and throws instead of falling back.
 - **Content keys are declared only in the `schemas` map** in `schemas.ts`. `ContentMap` is inferred from it, so a key cannot exist without a schema. The form reads `.meta()` keys `title`, `multiline` and `hidden`.
-- **Server Actions return errors** (via `src/lib/save-result.ts`) instead of throwing, since a thrown error gives the browser a blank screen.
+- **Server Actions return errors** (via `src/lib/content/save-result.ts`) instead of throwing, since a thrown error gives the browser a blank screen.
 - `stack` rows store `iconSlug`. `src/lib/stack-icons.ts` resolves it and **must stay server-side**, or the whole `simple-icons` set ships to the browser.
-- `nav.ts` is code, not content. Stamp positions live in `STAMP_LAYOUT` (`src/components/stamps/layout.ts`), not in the stamps content.
+- `nav.ts` is code, not content. Stamp positions live in `STAMP_LAYOUT` (`src/lib/stamp-layout.ts`), not in the stamps content.
 - Bio is stored as facts (`name`, `study`, `coop`, ...), and sentences are composed in `bio-text.ts`. Do not store composed sentences.
 - A research entry either names a `project` slug (and takes its prose from that project) or carries its own prose, never both. A slug research points at cannot be removed or renamed.
 - `projects` array order is reverse chronological and drives `/work`, the mobile grid and `sitemap.ts`.
@@ -106,4 +106,4 @@ Declared in `neon.ts`, applied with `neon deploy` (which also pulls env into `.e
 
 ## Metadata
 
-The canonical origin is `siteUrl` in `src/lib/site.ts`, read by `layout.tsx`, `robots.ts` and `sitemap.ts`. Never hardcode the origin. Switching to the custom domain is a one-line change there (no trailing slash).
+The canonical origin is `siteUrl` in `src/lib/site.ts`, read by `layout.tsx`, `robots.ts` and `sitemap.ts`. Never hardcode the origin. It is `https://oliviahill.dev`, with no trailing slash.

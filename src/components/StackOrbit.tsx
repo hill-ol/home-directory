@@ -7,7 +7,7 @@ import IconTile from "@/components/IconTile";
 import StackGlyph from "@/components/glyphs/StackGlyph";
 import { useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";
-import type { Position } from "@/lib/desktop-layout";
+import type { Position } from "@/lib/content/schemas";
 import { iconDelay } from "@/lib/entrance";
 
 function OrbitIcon({

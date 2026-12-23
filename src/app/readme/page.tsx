@@ -10,6 +10,7 @@ import TextIcon from "@/components/ui/TextIcon";
 import { useContent } from "@/components/ContentProvider";
 import { accentText, hoverSwapChild } from "@/lib/hover";
 import { color, hairline, line, radius, text } from "@/lib/theme";
+import { readmeHeading } from "@/lib/bio-text";
 
 
 /*
@@ -74,7 +75,9 @@ function TypewriterText({ text, delay = 800 }: { text: string; delay?: number })
 }
 
 export default function ReadmePage() {
-    const { contactLinks, readme, readmeHeading: heading } = useContent();
+    const { bio, contact, readme } = useContent();
+    const heading = readmeHeading(bio);
+    const contactLinks = Object.values(contact);
     const { bioParagraphs, currently, neofetch, lastModified } = readme;
     return (
         <motion.div

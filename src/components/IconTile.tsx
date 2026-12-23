@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { hairline, line, radius } from "@/lib/theme";
+import { ICON_SIZE } from "@/lib/desktop-layout";
 
 interface IconTileProps {
     active?: boolean;
@@ -18,8 +19,8 @@ export default function IconTile({
         <div
             style={{
                 position: "relative",
-                width: "44px",
-                height: "44px",
+                width: `${ICON_SIZE.tile}px`,
+                height: `${ICON_SIZE.tile}px`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

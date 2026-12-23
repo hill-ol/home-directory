@@ -7,7 +7,7 @@ import HoverLabel from "@/components/HoverLabel";
 import IconTile from "@/components/IconTile";
 import { useEntrance } from "@/components/HomeEntrance";
 import { iconDelay } from "@/lib/entrance";
-import type { Position } from "@/lib/desktop-layout";
+import type { Position } from "@/lib/content/schemas";
 
 export default function OrgTile({
     label,

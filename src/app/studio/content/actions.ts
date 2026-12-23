@@ -1,9 +1,9 @@
 "use server";
 
 import { getContentForWrite } from "@/lib/content";
-import { setContent } from "@/lib/content-write";
-import { describeSaveError, saveIssues, type SaveIssue } from "@/lib/save-result";
-import { isWritableKey } from "@/lib/schemas";
+import { setContent } from "@/lib/content/write";
+import { describeSaveError, saveIssues, type SaveIssue } from "@/lib/content/save-result";
+import { isContentKey } from "@/lib/content/schemas";
 
 /*
  * Saves one whole content row from the JSON editor.
@@ -31,7 +31,7 @@ export async function saveContent(
     text: string,
     base: string,
 ): Promise<ContentSaveResult> {
-    if (!isWritableKey(key)) {
+    if (!isContentKey(key)) {
         return { ok: false, error: `"${key}" is not a content key.` };
     }
 

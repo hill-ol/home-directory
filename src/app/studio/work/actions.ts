@@ -1,9 +1,10 @@
 "use server";
 
 import { getContentForWrite } from "@/lib/content";
-import { setContent } from "@/lib/content-write";
-import { layoutItems, placeMissing, type Position } from "@/lib/desktop-layout";
-import { describeSaveError as describe, type SaveResult } from "@/lib/save-result";
+import { setContent } from "@/lib/content/write";
+import { layoutItems, placeMissing } from "@/lib/desktop-layout";
+import { describeSaveError as describe, type SaveResult } from "@/lib/content/save-result";
+import type { Position } from "@/lib/content/schemas";
 
 /*
  * A save rewrites the whole projects array, since the row holds the array as

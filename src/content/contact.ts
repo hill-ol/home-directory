@@ -1,4 +1,4 @@
-import type { ContactLink } from "@/lib/schemas";
+import type { ContactLink } from "@/lib/content/schemas";
 
 /*
  * Single SOT for every outbound personal link on the site.

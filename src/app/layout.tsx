@@ -5,9 +5,10 @@ import TakeWhatYouNeed from "@/components/TakeWhatYouNeed";
 import MotionProvider from "@/components/MotionProvider";
 import { siteUrl } from "@/lib/site";
 import { color } from "@/lib/theme";
-import { getSiteContent } from "@/lib/site-content";
+import { getSiteContent } from "@/lib/content/site";
 import { ContentProvider } from "@/components/ContentProvider";
 import "./globals.css";
+import { introWithClass, metaDescription } from "@/lib/bio-text";
 
 const heading = localFont({
     src: "../fonts/Gloock-Regular.woff2",
@@ -35,14 +36,14 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-    const { bio, introWithClass, metaDescription } = await getSiteContent();
+    const { bio } = await getSiteContent();
 
     return {
         title: {
             default: bio.name,
             template: `%s | ${bio.name}`,
         },
-        description: metaDescription,
+        description: metaDescription(bio),
         keywords: [
             bio.name,
             "software engineer",
@@ -62,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
             url: siteUrl,
             siteName: bio.name,
             title: bio.name,
-            description: introWithClass,
+            description: introWithClass(bio),
             images: [
                 {
                     url: "/og",
@@ -75,7 +76,7 @@ export async function generateMetadata(): Promise<Metadata> {
         twitter: {
             card: "summary_large_image",
             title: bio.name,
-            description: introWithClass,
+            description: introWithClass(bio),
             images: ["/og"],
         },
         icons: {

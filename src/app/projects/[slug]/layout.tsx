@@ -1,5 +1,5 @@
-import { findProject } from "@/lib/projects";
-import { getSiteContent } from "@/lib/site-content";
+import { findProject } from "@/lib/content/projects";
+import { getSiteContent } from "@/lib/content/site";
 import type { Metadata } from "next";
 
 export async function generateMetadata({

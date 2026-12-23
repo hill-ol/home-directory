@@ -11,7 +11,7 @@ import {
     projectDescriptionStyle,
     projectTaglineStyle,
 } from "@/components/project/variants";
-import type { Project } from "@/lib/schemas";
+import type { Project } from "@/lib/content/schemas";
 import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { color, radius, shade } from "@/lib/theme";

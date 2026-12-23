@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { SiteContent } from "@/lib/site-content";
+import type { SiteContent } from "@/lib/content/site";
 
 /*
  * The type is imported type-only, so the server module it comes from is

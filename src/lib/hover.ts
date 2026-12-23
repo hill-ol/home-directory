@@ -18,9 +18,14 @@ type StyleEvent<T extends HTMLElement> = MouseEvent<T> | FocusEvent<T>;
 
 export function applyStyle<T extends HTMLElement = HTMLElement>(
     styles: InlineStyle,
+    selector?: string,
 ) {
     return (event: StyleEvent<T>) => {
-        Object.assign(event.currentTarget.style, styles);
+        const target = selector
+            ? event.currentTarget.querySelector<HTMLElement>(selector)
+            : event.currentTarget;
+
+        if (target) Object.assign(target.style, styles);
     };
 }
 
@@ -39,16 +44,9 @@ export function hoverSwapChild<T extends HTMLElement = HTMLElement>(
     on: InlineStyle,
     off: InlineStyle,
 ) {
-    const apply = (event: MouseEvent<T>, styles: InlineStyle) => {
-        const child =
-            event.currentTarget.querySelector<HTMLElement>(selector);
-
-        if (child) Object.assign(child.style, styles);
-    };
-
     return {
-        onMouseEnter: (event: MouseEvent<T>) => apply(event, on),
-        onMouseLeave: (event: MouseEvent<T>) => apply(event, off),
+        onMouseEnter: applyStyle<T>(on, selector),
+        onMouseLeave: applyStyle<T>(off, selector),
     };
 }
 

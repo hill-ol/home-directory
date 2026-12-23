@@ -1,5 +1,5 @@
 import { color } from "@/lib/theme";
-import type { Stamp, StampPhoto } from "@/lib/schemas";
+import type { Stamp, StampPhoto } from "@/lib/content/schemas";
 
 const photo = (
     city: string,

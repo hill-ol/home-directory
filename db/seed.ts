@@ -1,8 +1,8 @@
 // npm run db:seed. Inserts missing keys, never touches existing rows.
 // npm run db:seed -- --replace <key> overwrites that one row with the seed.
 import { db } from "@/lib/db";
-import { seed } from "@/lib/content-seed";
-import { isWritableKey, validateContent, type ContentKey } from "@/lib/schemas";
+import { seed } from "@/lib/content/seed";
+import { isContentKey, validateContent, type ContentKey } from "@/lib/content/schemas";
 
 async function replace(key: string) {
     if (!(key in seed)) throw new Error(`Unknown key "${key}"`);
@@ -16,7 +16,7 @@ async function replace(key: string) {
 
 async function main() {
     for (const key of Object.keys(seed) as ContentKey[]) {
-        if (isWritableKey(key)) validateContent(key, seed[key]);
+        if (isContentKey(key)) validateContent(key, seed[key]);
     }
 
     const url = process.env.DATABASE_URL;

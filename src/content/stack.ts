@@ -1,5 +1,5 @@
 import type { SimpleIcon } from "simple-icons";
-import type { StoredStackItem } from "@/lib/schemas";
+import type { StoredStackItem } from "@/lib/content/schemas";
 import {
     siGit,
     siGo,

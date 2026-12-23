@@ -7,6 +7,8 @@ import FolderGlyph from "@/components/glyphs/FolderGlyph";
 import { useEntrance } from "@/components/HomeEntrance";
 import { iconDelay } from "@/lib/entrance";
 import { color, font, size } from "@/lib/theme";
+import type { Position } from "@/lib/content/schemas";
+import { ICON_SIZE } from "@/lib/desktop-layout";
 
 export type FolderVariant = "desktop" | "mobile";
 
@@ -26,8 +28,7 @@ const variants: Record<
     }
 > = {
     desktop: {
-        width: 96,
-        height: 78,
+        ...ICON_SIZE.folder,
         labelSize: size.label,
         zIndex: 6,
     },
@@ -49,7 +50,7 @@ interface FolderIconProps {
      * Absolute placement on the desktop canvas. The mobile grid omits this
      * and lets the folder sit in normal flow.
      */
-    position?: { top: string; left: string };
+    position?: Position;
 }
 
 export default function FolderIcon({

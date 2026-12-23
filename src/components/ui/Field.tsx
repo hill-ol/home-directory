@@ -1,6 +1,7 @@
 "use client";
 
 import { color, font, hairline, line, radius, text } from "@/lib/theme";
+import { capitalize } from "@/lib/strings";
 
 /*
  * A labelled text control.
@@ -66,7 +67,7 @@ export default function Field({
                     marginBottom: "6px",
                 }}
             >
-                {label ?? name.charAt(0).toUpperCase() + name.slice(1)}{hint ? ` (${hint})` : ""}
+                {label ?? capitalize(name)}{hint ? ` (${hint})` : ""}
             </label>
 
             {multiline ? (

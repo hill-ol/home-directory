@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth/server";
-import { getSiteContent } from "@/lib/site-content";
+import { getSiteContent } from "@/lib/content/site";
 import WorkRow from "@/components/work/WorkRow";
 import DescriptionEditor from "@/components/work/DescriptionEditor";
 import AddProjectForm from "@/components/work/AddProjectForm";

@@ -1,4 +1,4 @@
-import type { Bio } from "@/lib/schemas";
+import type { Bio } from "@/lib/content/schemas";
 
 export const bio: Bio = {
     name: "Olivia Hill",

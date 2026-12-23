@@ -1,5 +1,5 @@
 import { color } from "@/lib/theme";
-import type { Semester } from "@/lib/schemas";
+import type { Semester } from "@/lib/content/schemas";
 
 export const semesters: Semester[] = [
     {

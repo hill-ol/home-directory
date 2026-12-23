@@ -7,10 +7,10 @@ import OrgIcons from "@/components/OrgIcons";
 import ResumeIcon from "@/components/ResumeIcon";
 import MobileHome from "@/components/MobileHome";
 import ProjectOverlay from "@/components/ProjectOverlay";
-import { findProject } from "@/lib/projects";
+import { findProject, placedProjects } from "@/lib/content/projects";
 import { useContent } from "@/components/ContentProvider";
 import ContextMenu from "@/components/ContextMenu";
-import type { Project } from "@/lib/schemas";
+import type { Project } from "@/lib/content/schemas";
 import DesktopCanvas from "@/components/DesktopCanvas";
 import DesktopHero from "@/components/DesktopHero";
 import HomeEntrance from "@/components/HomeEntrance";
@@ -18,7 +18,8 @@ import HomeEntrance from "@/components/HomeEntrance";
 const PROJECT_HISTORY_KEY = "portfolioProjectSlug";
 
 export default function Home() {
-    const { projects, desktopProjects } = useContent();
+    const { projects } = useContent();
+    const desktopProjects = placedProjects(projects);
     const [activeProject, setActiveProject] = useState<Project | null>(null);
     const [folderRect, setFolderRect] = useState<DOMRect | null>(null);
 

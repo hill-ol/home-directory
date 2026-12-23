@@ -6,7 +6,7 @@ import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 
 import { buttonReset } from "@/components/stamps/styles";
 import IconButton from "@/components/ui/IconButton";
-import type { StampPhoto } from "@/lib/schemas";
+import type { StampPhoto } from "@/lib/content/schemas";
 import { color, radius, text } from "@/lib/theme";
 
 const FRAME = "min(400px, 48vh)";

@@ -7,9 +7,9 @@ import { useContent } from "@/components/ContentProvider";
 import Postcard, { type PostcardOrigin } from "@/components/stamps/Postcard";
 import StampFace from "@/components/stamps/StampFace";
 import { buttonReset, stampShadow } from "@/components/stamps/styles";
-import type { Stamp } from "@/lib/schemas";
+import type { Stamp } from "@/lib/content/schemas";
 import { color, font, radius, size, text } from "@/lib/theme";
-import {placementOf} from "@/components/stamps/layout";
+import { placementOf } from "@/lib/stamp-layout";
 
 const SCATTER = { width: "320px", height: "440px" } as const;
 const LIFT = "rotate(0deg) scale(1.05)";

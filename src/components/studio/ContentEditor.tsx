@@ -10,8 +10,9 @@ import StatusText from "@/components/ui/StatusText";
 import { useUnsavedWarning } from "@/hooks/useUnsavedWarning";
 import type { JsonSchema } from "@/lib/form-schema";
 import { accentText } from "@/lib/hover";
-import type { SaveIssue } from "@/lib/save-result";
+import type { SaveIssue } from "@/lib/content/save-result";
 import { color, text } from "@/lib/theme";
+import { capitalize } from "@/lib/strings";
 
 /**
  * The content editor at `/studio/content`, one row at a time.
@@ -127,7 +128,7 @@ export default function ContentEditor({
                     value={parsed.data}
                     onChange={(next) => setValue(JSON.stringify(next, null, 2))}
                     issues={issues}
-                    label={contentKey.charAt(0).toUpperCase() + contentKey.slice(1)}
+                    label={capitalize(contentKey)}
                 />
             ) : (
                 <Field

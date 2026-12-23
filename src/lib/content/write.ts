@@ -2,8 +2,9 @@ import "server-only";
 import { updateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth/server";
+import { findIcon } from "@/lib/stack-icons";
 import { CONTENT_TAG, getContentForWrite } from "@/lib/content";
-import { validateContent, type ContentKey, type ContentMap } from "@/lib/schemas";
+import { validateContent, type ContentKey, type ContentMap } from "@/lib/content/schemas";
 
 function orphanedSlugs(
     research: ContentMap["research"],
@@ -11,28 +12,29 @@ function orphanedSlugs(
 ): string[] {
     const slugs = new Set(projects.map((project) => project.slug));
 
-    return research
-        .filter((source) => "project" in source && !slugs.has(source.project))
-        .map((source) => ("project" in source ? source.project : ""));
+    return research.flatMap((source) =>
+        "project" in source && !slugs.has(source.project) ? [source.project] : [],
+    );
 }
 
 function quoted(slugs: string[]): string {
     return slugs.map((slug) => `"${slug}"`).join(", ");
 }
 
-/*
- * Rules that span two rows, so a schema cannot express them.
- *
- * A research entry that names a project resolves against it at render time,
- * and a slug that matches nothing takes /research down. The rule is checked
- * from both sides: a projects write may not remove a slug research still
- * names, and a research write may not name a slug that does not exist. Each
- * side reads the other row uncached, so the check runs against what is stored.
- */
-export async function assertReferencesHold<K extends ContentKey>(
+async function assertReferencesHold<K extends ContentKey>(
     key: K,
     data: ContentMap[K],
 ): Promise<void> {
+    if (key === "stack") {
+        const unknown = (data as ContentMap["stack"])
+            .map((item) => item.iconSlug)
+            .filter((slug) => !findIcon(slug));
+
+        if (unknown.length > 0) {
+            throw new Error(`Refusing the write: simple-icons has no icon ${quoted(unknown)}.`);
+        }
+    }
+
     if (key === "projects") {
         const orphaned = orphanedSlugs(
             await getContentForWrite("research"),
@@ -63,22 +65,6 @@ export async function assertReferencesHold<K extends ContentKey>(
     }
 }
 
-/*
- * The only way content is written.
- *
- * requireSession() first, always: there is no row-level security behind this,
- * so this call is the authorization boundary. Then the shape, then the rules
- * that span rows, then the write, then updateTag.
- *
- * `data` is deliberately `unknown`. It arrives from a form, so the type it
- * claims to have is not evidence of anything; validateContent is what turns
- * it into ContentMap[K].
- *
- * updateTag rather than revalidateTag because it gives read-your-own-writes:
- * the save returns with the new value already visible, not eventually. It is
- * only valid inside a Server Action, so the editor must save through one
- * rather than through a route handler.
- */
 export async function setContent<K extends ContentKey>(
     key: K,
     data: unknown,

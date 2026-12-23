@@ -2,7 +2,7 @@
 
 import OrgTile from "@/components/OrgTile";
 import { useContent } from "@/components/ContentProvider";
-import type { Position } from "@/lib/desktop-layout";
+import type { Position } from "@/lib/content/schemas";
 
 // `positions` (by label) overrides the stored ones, for /studio/desktop.
 export default function OrgIcons({ positions }: { positions?: Record<string, Position> }) {

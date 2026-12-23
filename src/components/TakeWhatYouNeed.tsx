@@ -11,7 +11,8 @@ import { color, font, hairline, line, radius, surface, text } from "@/lib/theme"
 const rotations = [-14, -5, 5, 15];
 
 export default function TakeWhatYouNeed() {
-    const { contactLinks } = useContent();
+    const { contact } = useContent();
+    const contactLinks = Object.values(contact);
     const [open, setOpen] = useState(false);
     const [hovered, setHovered] = useState<string | null>(null);
     const pathname = usePathname();

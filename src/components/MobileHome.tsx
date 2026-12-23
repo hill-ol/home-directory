@@ -14,6 +14,7 @@ import { useContent } from "@/components/ContentProvider";
 import { useEntrance } from "@/components/HomeEntrance";
 import { ENTER } from "@/lib/entrance";
 import { color, text } from "@/lib/theme";
+import { intro } from "@/lib/bio-text";
 
 function MobileStackIcon({ path, hex, label }: { path: string; hex: string; label: string }) {
     const [active, setActive] = useState(false);
@@ -42,7 +43,7 @@ interface Props {
 }
 
 export default function MobileHome({ onFolderClick }: Props) {
-    const { bio, intro, orgs, projects, stack } = useContent();
+    const { bio, orgs, projects, stack } = useContent();
     const nameEnter = useEntrance(ENTER.name);
     const introEnter = useEntrance(ENTER.intro);
     const projectsEnter = useEntrance(ENTER.icons);
@@ -82,7 +83,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                             maxWidth: "320px",
                             ...introEnter.style,
                         }}>
-                            {intro}
+                            {intro(bio)}
                         </p>
                     </div>
                 </div>
