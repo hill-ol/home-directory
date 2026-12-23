@@ -1,12 +1,4 @@
-export type ContactLink = {
-    label: string;
-    href: string;
-    display: string;
-    icon: string | null;
-    external: boolean;
-    /** Desktop canvas position. Only the resume has an icon there. */
-    desktop?: { top: string; left: string };
-};
+import type { ContactLink } from "@/lib/schemas";
 
 /*
  * Single SOT for every outbound personal link on the site.
@@ -41,10 +33,3 @@ export const contact = {
         external: true,
     },
 } satisfies Record<string, ContactLink>;
-
-export const contactLinks: ContactLink[] = [
-    contact.email,
-    contact.linkedin,
-    contact.github,
-    contact.resume,
-];

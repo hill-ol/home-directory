@@ -1,19 +1,5 @@
 import { color } from "@/lib/theme";
-
-export type Course = {
-    name: string;
-    note: string;
-};
-
-export type Semester = {
-    id: string;
-    label: string;
-    vibe: string;
-    location: string;
-    color: string;
-    darkColor: string;
-    courses: Course[];
-};
+import type { Semester } from "@/lib/schemas";
 
 export const semesters: Semester[] = [
     {

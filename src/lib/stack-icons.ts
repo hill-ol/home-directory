@@ -1,7 +1,7 @@
 import "server-only";
 import * as simpleIcons from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
-import type { StoredStackItem } from "@/lib/content";
+import type { StoredStackItem } from "@/lib/schemas";
 
 /*
  * A stack entry as the browser receives it: the icon already resolved to its

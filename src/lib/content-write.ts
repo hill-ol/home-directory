@@ -2,13 +2,8 @@ import "server-only";
 import { updateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth/server";
-import {
-    CONTENT_TAG,
-    getContentForWrite,
-    type ContentKey,
-    type ContentMap,
-} from "@/lib/content";
-import { validateContent } from "@/lib/schemas";
+import { CONTENT_TAG, getContentForWrite } from "@/lib/content";
+import { validateContent, type ContentKey, type ContentMap } from "@/lib/schemas";
 
 function orphanedSlugs(
     research: ContentMap["research"],

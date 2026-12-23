@@ -1,7 +1,7 @@
 "use client";
 
 import PillLink from "@/components/ui/PillLink";
-import type { Project } from "@/content/projects";
+import type { Project } from "@/lib/schemas";
 
 import type { ProjectVariant } from "./variants";
 

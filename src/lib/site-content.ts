@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { getAllContent, type ContentMap } from "@/lib/content";
+import { getAllContent } from "@/lib/content";
 import {
     intro,
     introInline,
@@ -9,9 +9,9 @@ import {
     readmeHeading,
 } from "@/lib/bio-text";
 import { resolveStackIcons, type ResolvedStackItem } from "@/lib/stack-icons";
-import { placedProjects, type PlacedProject } from "@/content/projects";
-import { resolveResearch, type ResearchEntry } from "@/content/research";
-import type { ContactLink } from "@/content/contact";
+import { placedProjects } from "@/lib/projects";
+import { resolveResearch } from "@/lib/research";
+import type { ContactLink, ContentMap, PlacedProject, ResearchEntry } from "@/lib/schemas";
 
 /*
  * The content, plus everything that used to be derived at module scope in

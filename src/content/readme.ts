@@ -1,7 +1,5 @@
 import { bio } from "@/content/bio";
-
-/** The heading above the bio, and the long-form prose under it. */
-export const heading = `Hi, I'm ${bio.name.split(" ")[0]}.`;
+import type { NeofetchRow } from "@/lib/schemas";
 
 export const bioParagraphs = [
     "I'm a CS and Math student at Northeastern, currently on co-op at Chewy, where I build the frontend for a feature that lets vets fill prescriptions through Chewy.com alongside their own pharmacies. I also build at Generate Product Development Studio, where I'm a software engineer on Tomoji, a platform connecting developer-tool companies with creators, built with a real startup client. Last semester I helped ship Toggo, a trip planning app.",
@@ -20,12 +18,6 @@ export const currently = [
 ];
 
 // The fake neofetch readout.3
-export type NeofetchRow = {
-    key: string;
-    value: string;
-    kind: "text" | "uptime" | "typewriter";
-};
-
 export const neofetch: NeofetchRow[] = [
     { key: "OS",        value: bio.school,                    kind: "text"       },
     { key: "Host",      value: `CS + Math, ${bio.gradClass}`, kind: "text"       },

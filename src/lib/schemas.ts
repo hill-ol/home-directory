@@ -1,6 +1,5 @@
 import { z } from "zod";
-import type { ContentKey, ContentMap } from "@/lib/content";
-import {STAMP_LAYOUT} from "@/components/stamps/layout";
+import { STAMP_LAYOUT } from "@/components/stamps/layout";
 import type { JsonSchema } from "@/lib/form-schema";
 
 /*
@@ -295,11 +294,10 @@ const standaloneEntry = z.strictObject({
 export const researchSchema = z.array(z.union([linkedEntry, standaloneEntry])).min(1);
 
 /*
- * Fails closed. A key with no schema cannot be written at all, rather than
- * being waved through unchecked: an editor for a key arrives together with
- * its schema, never before it.
+ * Every content key, and the only place one is declared. ContentMap is
+ * inferred from this map, so a key cannot exist without a schema.
  */
-const schemas: Partial<Record<ContentKey, z.ZodType>> = {
+const schemas = {
     bio: bioSchema,
     readme: readmeSchema,
     research: researchSchema,
@@ -309,22 +307,34 @@ const schemas: Partial<Record<ContentKey, z.ZodType>> = {
     stack: stackSchema,
     orgs: orgsSchema,
     contact: contactSchema,
-};
+} satisfies Record<string, z.ZodType>;
+
+export type ContentMap = { [K in keyof typeof schemas]: z.infer<(typeof schemas)[K]> };
+export type ContentKey = keyof ContentMap;
+
+export type Project = z.infer<typeof projectSchema>;
+export type PlacedProject = Project & { home: NonNullable<Project["home"]> };
+export type Shot = z.infer<typeof shotSchema>;
+export type Contribution = NonNullable<Project["contributions"]>[number];
+export type StackGroup = NonNullable<Project["stackGroups"]>[number];
+export type StoredStackItem = ContentMap["stack"][number];
+export type Org = ContentMap["orgs"][number];
+export type ContactLink = z.infer<typeof contactLinkSchema>;
+export type Stamp = z.infer<typeof stampSchema>;
+export type StampPhoto = z.infer<typeof stampPhotoSchema>;
+export type Bio = ContentMap["bio"];
+export type Readme = ContentMap["readme"];
+export type NeofetchRow = z.infer<typeof neofetchRowSchema>;
+export type Semester = ContentMap["coursework"][number];
+export type Course = z.infer<typeof courseSchema>;
+export type ResearchSource = ContentMap["research"][number];
+export type ResearchEntry = z.infer<typeof standaloneEntry> & { slug?: string };
 
 export function validateContent<K extends ContentKey>(
     key: K,
     data: unknown,
 ): ContentMap[K] {
-    const schema = schemas[key];
-
-    if (!schema) {
-        throw new Error(
-            `No schema for content key "${key}". Add one to ` +
-            `src/lib/schemas.ts before writing it.`,
-        );
-    }
-
-    return schema.parse(data) as ContentMap[K];
+    return schemas[key].parse(data) as ContentMap[K];
 }
 
 /*
@@ -332,12 +342,10 @@ export function validateContent<K extends ContentKey>(
  * Generated here on the server so the Zod schemas never reach the browser.
  */
 export function formSchemaFor(key: ContentKey): JsonSchema {
-    const schema = schemas[key];
-    if (!schema) throw new Error(`No schema for content key "${key}".`);
-    return z.toJSONSchema(schema, { io: "input" }) as JsonSchema;
+    return z.toJSONSchema(schemas[key], { io: "input" }) as JsonSchema;
 }
 
-/* Every key that can be written, in the order the content editor lists them. */
+/* Every key, in the order the content editor lists them. */
 export const WRITABLE_KEYS = Object.keys(schemas) as ContentKey[];
 
 /*

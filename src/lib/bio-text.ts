@@ -1,4 +1,4 @@
-import type { Bio } from "@/lib/content";
+import type { Bio } from "@/lib/schemas";
 
 /*
  * The three phrasings of the same two facts, plus the search description.

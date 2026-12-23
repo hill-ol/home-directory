@@ -1,14 +1,8 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { db } from "@/lib/db";
-import { seed, type ContentKey, type ContentMap } from "@/lib/content-seed";
-
-export type {
-    Bio,
-    ContentKey,
-    ContentMap,
-    StoredStackItem,
-} from "@/lib/content-seed";
+import { seed } from "@/lib/content-seed";
+import type { ContentKey, ContentMap } from "@/lib/schemas";
 
 /*
  * Every write through setContent() calls updateTag(CONTENT_TAG), which is

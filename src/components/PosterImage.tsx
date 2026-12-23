@@ -11,7 +11,7 @@ import {
 } from "react";
 
 import IconButton from "@/components/ui/IconButton";
-import type { ResearchEntry } from "@/content/research";
+import type { ResearchEntry } from "@/lib/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { color, font, hairline, line, shade, surface } from "@/lib/theme";

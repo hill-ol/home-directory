@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
 import Pill from "@/components/Pill";
-import type { Contribution, Shot, StackGroup } from "@/content/projects";
+import type { Contribution, Shot, StackGroup } from "@/lib/schemas";
 import { color, hairline, line, text } from "@/lib/theme";
 
 const isTall = (shot: Shot) => shot.height > shot.width;

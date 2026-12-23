@@ -1,36 +1,4 @@
-export type Project = {
-    slug: string;
-    filename: string;
-    title: string;
-    tagline: string;
-    description: string;
-    stack: string[];
-    github?: string;
-    live?: string;
-    period: string;
-    role: string;
-    home?: { top: string; left: string };
-    problem?: string;
-    solution?: string;
-    client?: { name: string; href?: string };
-    team?: string;
-    contributions?: Contribution[];
-    gallery?: Shot[];
-    stackGroups?: StackGroup[];
-};
-
-export type Contribution = { title: string; body: string; tags: string[] };
-
-export type Shot = {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-    title?: string;
-    caption?: string;
-};
-
-export type StackGroup = { group: string; items: { name: string; why: string }[] };
+import type { Project } from "@/lib/schemas";
 
 export const projects: Project[] = [
     {
@@ -109,20 +77,3 @@ export const projects: Project[] = [
         home: { top: "40%", left: "77%" },
     },
 ];
-
-export type PlacedProject = Project & {
-    home: NonNullable<Project["home"]>;
-};
-
-export function findProject(
-    list: Project[],
-    slug: string,
-): Project | undefined {
-    return list.find((p) => p.slug === slug);
-}
-
-export function placedProjects(list: Project[]): PlacedProject[] {
-    return list.filter(
-        (project): project is PlacedProject => project.home !== undefined,
-    );
-}

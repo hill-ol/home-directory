@@ -7,7 +7,7 @@ import { useContent } from "@/components/ContentProvider";
 import Postcard, { type PostcardOrigin } from "@/components/stamps/Postcard";
 import StampFace from "@/components/stamps/StampFace";
 import { buttonReset, stampShadow } from "@/components/stamps/styles";
-import type { Stamp } from "@/content/stamps";
+import type { Stamp } from "@/lib/schemas";
 import { color, font } from "@/lib/theme";
 import {placementOf} from "@/components/stamps/layout";
 

@@ -1,31 +1,4 @@
-import { findProject, projects, type Project } from "@/content/projects";
-
-type Presentation = {
-    number: string;
-    poster: string;
-    posterWidth: number;
-    posterHeight: number;
-    posterLabel: string;
-    institution: string;
-    meta: string[];
-    award: string | null;
-    credit: string;
-    link: { href: string; label: string } | null;
-};
-
-type Writeup = {
-    title: string;
-    tagline: string;
-    abstract: string;
-    stack: string[];
-};
-
-export type ResearchEntry = Presentation &
-    Writeup & {
-        slug?: string;
-    };
-
-type ResearchSource = Presentation & ({ project: string } | Writeup);
+import type { ResearchSource } from "@/lib/schemas";
 
 /*
  * Exported so the seed script can write the unresolved entries. What goes
@@ -95,43 +68,3 @@ export const sources: ResearchSource[] = [
         },
     },
 ];
-
-/*
- * Resolves one entry against a projects array. Entries that name a project
- * read their prose off it, so the roughly 800-character abstracts are not
- * duplicated between here and the project entry.
- */
-export function resolveResearchEntry(
-    source: ResearchSource,
-    list: Project[],
-): ResearchEntry {
-    if (!("project" in source)) return source;
-
-    const { project: slug, ...presentation } = source;
-    const match = findProject(list, slug);
-
-    if (!match) {
-        throw new Error(
-            `Research entry ${source.number} references unknown project "${slug}".`,
-        );
-    }
-
-    return {
-        ...presentation,
-        slug: match.slug,
-        title: match.title,
-        tagline: match.tagline,
-        abstract: match.description,
-        stack: match.stack,
-    };
-}
-
-export function resolveResearch(
-    list: ResearchSource[],
-    projectList: Project[],
-): ResearchEntry[] {
-    return list.map((source) => resolveResearchEntry(source, projectList));
-}
-
-/* The seeded set, resolved at import time so a bad slug fails the build. */
-export const research: ResearchEntry[] = resolveResearch(sources, projects);

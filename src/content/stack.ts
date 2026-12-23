@@ -1,4 +1,5 @@
 import type { SimpleIcon } from "simple-icons";
+import type { StoredStackItem } from "@/lib/schemas";
 import {
     siGit,
     siGo,
@@ -13,11 +14,7 @@ import {
     siTypescript,
 } from "simple-icons";
 
-export type StackItem = {
-    label: string;
-    icon: SimpleIcon;
-    desktop: { top: string; left: string };
-};
+type StackItem = Omit<StoredStackItem, "iconSlug"> & { icon: SimpleIcon };
 
 export const stack: StackItem[] = [
     { label: "TypeScript", icon: siTypescript, desktop: { top: "34%", left: "24%" } },

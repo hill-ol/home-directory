@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { memo } from "react";
 
-import type { Stamp } from "@/content/stamps";
+import type { Stamp } from "@/lib/schemas";
 import { color, font, line } from "@/lib/theme";
 
 const W = 130;

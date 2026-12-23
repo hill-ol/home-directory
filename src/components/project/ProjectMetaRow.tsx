@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import SectionLabel from "@/components/SectionLabel";
-import type { Project } from "@/content/projects";
+import type { Project } from "@/lib/schemas";
 
 import { projectVariants, type ProjectVariant } from "./variants";
 import { color, font, hairline, line } from "@/lib/theme";

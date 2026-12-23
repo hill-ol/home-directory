@@ -10,8 +10,8 @@ import {
 } from "react";
 
 import { useContent } from "@/components/ContentProvider";
-import type { Bio } from "@/lib/content";
-import type { ContactLink } from "@/content/contact";
+import type { Bio } from "@/lib/schemas";
+import type { ContactLink } from "@/lib/schemas";
 import { useRestoreFocus } from "@/hooks/useRestoreFocus";
 import { applyStyle } from "@/lib/hover";
 import { color, font, hairline, line, surface } from "@/lib/theme";

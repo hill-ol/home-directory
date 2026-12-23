@@ -1,4 +1,4 @@
-import { findProject } from "@/content/projects";
+import { findProject } from "@/lib/projects";
 import { getSiteContent } from "@/lib/site-content";
 import { notFound } from "next/navigation";
 import ProjectContent from "@/components/ProjectContent";

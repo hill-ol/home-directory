@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import type { CSSProperties } from "react";
 
-import type { Semester } from "@/content/coursework";
+import type { Semester } from "@/lib/schemas";
 import { color, font, line } from "@/lib/theme";
 
 /*

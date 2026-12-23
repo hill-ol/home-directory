@@ -1,12 +1,5 @@
 import { color } from "@/lib/theme";
-
-export type StampPhoto = {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-    caption?: string;
-};
+import type { Stamp, StampPhoto } from "@/lib/schemas";
 
 const photo = (
     city: string,
@@ -20,19 +13,6 @@ const photo = (
     height,
     ...(caption && { caption }),
 });
-
-export type Stamp = {
-    city: string;
-    country: string;
-    detail: string;
-    season: string;
-    color: string;
-    darkColor: string;
-    // The first photo is the one on the stamp. Fallback is illustration.
-    photos?: StampPhoto[];
-    note?: string;
-    link?: { label: string; href: string };
-};
 
 export const stamps: Stamp[] = [
     {

@@ -17,7 +17,7 @@ import StampFace from "@/components/stamps/StampFace";
 import { hideBackface, stampShadow } from "@/components/stamps/styles";
 import IconButton from "@/components/ui/IconButton";
 import PillLink from "@/components/ui/PillLink";
-import type { Stamp } from "@/content/stamps";
+import type { Stamp } from "@/lib/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { color, font, hairline, line, shade, text } from "@/lib/theme";
 import {placementOf} from "@/components/stamps/layout";
