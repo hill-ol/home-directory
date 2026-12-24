@@ -4,8 +4,7 @@
         "country": "United Kingdom",
         "detail": "Global Scholar",
         "season": "Fall 2024",
-        "color": "#C8B8E8",
-        "darkColor": "#9B84C8",
+        "accent": "lavender",
         "photos": [
             {
                 "src": "/stamps/london/phone-box.jpg",
@@ -38,8 +37,7 @@
         "country": "United States",
         "detail": "Global Scholar",
         "season": "Spring 2025",
-        "color": "#F0A8CF",
-        "darkColor": "#D47BAD",
+        "accent": "pink",
         "photos": [
             {
                 "src": "/stamps/oakland/campus.jpg",
@@ -84,8 +82,7 @@
         "country": "Hungary",
         "detail": "Dialogue of Civilizations",
         "season": "Summer 2025",
-        "color": "#A8D4C8",
-        "darkColor": "#6AAFA0",
+        "accent": "mint",
         "photos": [
             {
                 "src": "/stamps/budapest/parliament.jpg",
@@ -128,8 +125,7 @@
         "country": "United States",
         "detail": "Home Base",
         "season": "Fall 2025 - Spring 2028",
-        "color": "#F5C8A0",
-        "darkColor": "#D4926A",
+        "accent": "peach",
         "photos": [
             {
                 "src": "/stamps/boston/public-garden.jpg",

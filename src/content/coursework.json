@@ -4,8 +4,7 @@
         "label": "Fall 2024",
         "vibe": "the beginning",
         "location": "Boston",
-        "color": "#F0A8CF",
-        "darkColor": "#D47BAD",
+        "accent": "pink",
         "courses": [
             {
                 "name": "CS 1802 Fundamentals of Computer Science I",
@@ -30,8 +29,7 @@
         "label": "Spring 2025",
         "vibe": "finding my footing",
         "location": "Oakland",
-        "color": "#A8D4C8",
-        "darkColor": "#6AAFA0",
+        "accent": "mint",
         "courses": [
             {
                 "name": "CS 2510 Fundamentals of Computer Science II",
@@ -56,8 +54,7 @@
         "label": "Summer 2025",
         "vibe": "full send",
         "location": "Budapest",
-        "color": "#F5C8A0",
-        "darkColor": "#D4926A",
+        "accent": "peach",
         "courses": [
             {
                 "name": "PHYS 1151 Physics for Engineering I",
@@ -86,8 +83,7 @@
         "label": "Fall 2025",
         "vibe": "leveling up",
         "location": "Boston",
-        "color": "#C8B8E8",
-        "darkColor": "#9B84C8",
+        "accent": "lavender",
         "courses": [
             {
                 "name": "CS 5800 Algorithms",
@@ -112,8 +108,7 @@
         "label": "Spring 2026",
         "vibe": "in it now",
         "location": "Boston",
-        "color": "#D47BAD",
-        "darkColor": "#A8547E",
+        "accent": "rose",
         "courses": [
             {
                 "name": "CS 4550 Web Development",

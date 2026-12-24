@@ -15,7 +15,7 @@ import PillLink from "@/components/ui/PillLink";
 import type { Stamp } from "@/lib/content/schemas";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useGallery } from "@/hooks/useGallery";
-import { color, font, radius, shadow, text } from "@/lib/theme";
+import { accent, color, font, radius, shadow, text } from "@/lib/theme";
 import { placementOf } from "@/lib/stamp-layout";
 
 export type PostcardOrigin = { x: number; y: number; width: number; height: number };
@@ -46,7 +46,7 @@ function shutPlace(card: HTMLElement, origin: PostcardOrigin | null, rotation: n
 }
 
 function Postmark({ stamp }: { stamp: Stamp }) {
-    const ink = stamp.darkColor;
+    const ink = accent[stamp.accent].dark;
     return (
         <svg aria-hidden="true" width="96" height="64" viewBox="0 0 96 64" style={{ position: "absolute", left: "-80px", bottom: "-22px", opacity: 0.75 }}>
             {[22, 30, 38].map((y) => (

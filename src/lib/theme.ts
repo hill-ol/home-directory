@@ -24,6 +24,17 @@ export function alpha(hex: string, opacity: number): string {
     return `rgba(${rgb >> 16},${(rgb >> 8) & 255},${rgb & 255},${opacity})`;
 }
 
+export const accent = {
+    pink: { fill: color.pink, dark: color.pinkDark },
+    rose: { fill: color.pinkDark, dark: "#A8547E" },
+    lavender: { fill: "#C8B8E8", dark: "#9B84C8" },
+    mint: { fill: "#A8D4C8", dark: "#6AAFA0" },
+    peach: { fill: "#F5C8A0", dark: "#D4926A" },
+} as const;
+
+export type Accent = keyof typeof accent;
+export type AccentPair = { fill: string; dark: string };
+
 export const line = {
     divider: alpha(color.ink, 0.06),
     tile: alpha(color.ink, 0.08),

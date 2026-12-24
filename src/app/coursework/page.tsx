@@ -12,10 +12,11 @@ import Page from "@/components/ui/Page";
 import PageHeader from "@/components/ui/PageHeader";
 import { useGallery } from "@/hooks/useGallery";
 import { courseworkSubtitle } from "@/lib/content/bio-text";
+import { accent } from "@/lib/theme";
 
 export default function CourseworkPage() {
     const { bio, coursework: semesters } = useContent();
-    const entries = [COVER, ...semesters];
+    const entries = [COVER, ...semesters.map(({ id, label, accent: name }) => ({ id, label, ...accent[name] }))];
     const { index, direction, select } = useGallery(entries.length);
 
     const tabs = {

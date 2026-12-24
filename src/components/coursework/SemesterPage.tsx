@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 import { type CourseworkVariant, TINT } from "@/components/coursework/semester";
 import type { Semester } from "@/lib/content/schemas";
-import { alpha, color, line, text } from "@/lib/theme";
+import { accent, alpha, color, line, text } from "@/lib/theme";
 
 // Every block is a whole multiple of this, so text sits on the rules.
 const LINE_HEIGHT = 28;
@@ -67,7 +67,7 @@ export default function SemesterPage({
                     bottom: 0,
                     left: v.marginLeft,
                     width: "1px",
-                    backgroundColor: alpha(semester.color, TINT.margin),
+                    backgroundColor: alpha(accent[semester.accent].fill, TINT.margin),
                     pointerEvents: "none",
                 }}
             />

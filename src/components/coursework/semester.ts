@@ -1,18 +1,18 @@
 import type { KeyboardEvent } from "react";
 
 import type { Semester } from "@/lib/content/schemas";
-import { color } from "@/lib/theme";
+import { color, type AccentPair } from "@/lib/theme";
 import { wrap } from "@/lib/math";
 
 export type CourseworkVariant = "mobile" | "desktop";
 
-export type TabEntry = Pick<Semester, "id" | "label" | "color" | "darkColor">;
+export type TabEntry = Pick<Semester, "id" | "label"> & AccentPair;
 
 export const COVER: TabEntry = {
     id: "cover",
     label: "Cover",
-    color: color.surfaceSunken,
-    darkColor: color.rule,
+    fill: color.surfaceSunken,
+    dark: color.rule,
 };
 
 export const TINT = { margin: 0.31, rest: 0.44, hover: 0.58 } as const;

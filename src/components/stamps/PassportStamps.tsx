@@ -8,7 +8,7 @@ import Postcard, { type PostcardOrigin } from "@/components/stamps/Postcard";
 import StampFace from "@/components/stamps/StampFace";
 import { stampShadow } from "@/components/stamps/styles";
 import type { Stamp } from "@/lib/content/schemas";
-import { buttonReset, color, radius, size, text, transition } from "@/lib/theme";
+import { accent, buttonReset, color, radius, size, text, transition } from "@/lib/theme";
 import { placementOf } from "@/lib/stamp-layout";
 
 const SCATTER = { width: "320px", height: "440px" } as const;
@@ -70,7 +70,7 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                             onClick={(event) => openStamp(stamp, event.currentTarget)}
                             style={{
                                 ...buttonReset,
-                                backgroundColor: stamp.color,
+                                backgroundColor: accent[stamp.accent].fill,
                                 borderRadius: radius.card,
                                 padding: "8px 8px 12px",
                                 display: "flex",

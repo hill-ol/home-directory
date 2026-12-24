@@ -38,8 +38,8 @@ export default function BinderTabs(props: SemesterTabsProps) {
         >
             {entries.map((sem, idx) => {
                 const isActive = sem.id === activeId;
-                const edge = hairline(isActive ? sem.darkColor : line.tile);
-                const rest = alpha(sem.color, TINT.rest);
+                const edge = hairline(isActive ? sem.dark : line.tile);
+                const rest = alpha(sem.fill, TINT.rest);
 
                 return (
                     <button
@@ -51,7 +51,7 @@ export default function BinderTabs(props: SemesterTabsProps) {
                             marginTop: idx === 0 ? 0 : `-${TAB_OVERLAP}px`,
                             width: `${TAB_WIDTH}px`,
                             height: `${TAB_HEIGHT}px`,
-                            backgroundColor: isActive ? sem.color : rest,
+                            backgroundColor: isActive ? sem.fill : rest,
                             border: "none",
                             borderTop: edge,
                             borderRight: edge,
@@ -63,13 +63,13 @@ export default function BinderTabs(props: SemesterTabsProps) {
                             justifyContent: "center",
                             transition: transition(["background-color", "border-color", "box-shadow"]),
                             boxShadow: isActive
-                                ? `2px 0 10px ${alpha(sem.color, TINT.margin)}`
+                                ? `2px 0 10px ${alpha(sem.fill, TINT.margin)}`
                                 : "1px 0 4px rgba(28,25,23,.06)",
                         }}
                         {...(isActive
                             ? {}
                             : hoverSwap(
-                                  { backgroundColor: alpha(sem.color, TINT.hover) },
+                                  { backgroundColor: alpha(sem.fill, TINT.hover) },
                                   { backgroundColor: rest },
                               ))}
                     >

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { STAMP_CITIES } from "@/lib/stamp-layout";
+import { accent, type Accent } from "@/lib/theme";
 
 const nonEmpty = z.string().trim().min(1, "cannot be empty");
 
@@ -106,9 +107,7 @@ const contactSchema = z.object({
     resume: contactLinkSchema,
 });
 
-const hex = z
-    .string()
-    .regex(/^#[0-9A-Fa-f]{6}$/, 'must be a hex colour such as "#A8D4C8"');
+const accentName = z.enum(Object.keys(accent) as [Accent, ...Accent[]]);
 
 const stampPhotoSchema = imageSchema.extend({
     src: z.string().startsWith("/stamps/", 'must start with "/stamps/"'),
@@ -119,8 +118,7 @@ const stampSchema = z.strictObject({
     country: nonEmpty,
     detail: nonEmpty,
     season: nonEmpty,
-    color: hex,
-    darkColor: hex,
+    accent: accentName,
     photos: z.array(stampPhotoSchema).min(1),
     note: nonEmpty.optional(),
     link: z.strictObject({ label: nonEmpty, href: z.url("must be a valid URL") }).optional(),
@@ -173,8 +171,7 @@ const courseworkSchema = z
             label: nonEmpty,
             vibe: nonEmpty,
             location: nonEmpty,
-            color: hex,
-            darkColor: hex,
+            accent: accentName,
             courses: z.array(courseSchema).min(1).superRefine(uniqueBy("name")),
         }).refine((s) => s.label.toLowerCase().replace(/\s+/g, "") === s.id, {
             path: ["label"],

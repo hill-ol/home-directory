@@ -18,11 +18,11 @@ npm run typecheck && npm run lint && npx playwright test
 Tokens live in `src/lib/theme.ts`: `import { color, font, hairline, line } from "@/lib/theme"`. Never type a brand hex in a component.
 
 - **Tokens stay literal hex.** Satori (the OG route) cannot resolve `var()`. Brand colors are also declared in the `@theme` block in `globals.css` for `:focus-visible` and `.skip-link`: change both together.
-- **`color.pink` is for surfaces only** (1.61:1 on cream). All accent text, link hovers, state icons, the focus ring and the skip link use `color.pinkText`. Coursework and stamp `color`/`darkColor` pairs are fills too: text beside them is `ink` or `inkSecondary`. On the pink, text is `ink`, never white.
+- **`color.pink` is for surfaces only** (1.61:1 on cream). All accent text, link hovers, state icons, the focus ring and the skip link use `color.pinkText`. Coursework and stamps pick a named `accent.*` pair (`fill`, `dark`) in content, never a hex. Those are fills too: text beside them is `ink` or `inkSecondary`. On the pink, text is `ink`, never white.
 - The readme terminal sits on `pinkText`. Its row keys are at `0.65` alpha, the lowest that clears 4.5:1.
 - Borders: `line.*` (ink at low alpha, by role) wrapped in `hairline()`. Floating surfaces: `surface.*`. Dialog backdrops: `shade.*`. White on pink: `onAccent.*`.
 - Before adding a color, check it is not within CIELAB deltaE 3 of an existing one. Hover pairs (`pink`/`pinkLight`, `pinkDark`/`pinkDeep`, `cream`/`card`) are the deliberate exception.
-- Inline literal colors are allowed only for one-off drop shadows, one-component palettes (stamps, terminal ramp, traffic lights, award badges), and values inside composite shorthands.
+- Inline literal colors are allowed only for one-off drop shadows, one-component palettes (terminal ramp, traffic lights, award badges), and values inside composite shorthands.
 - Fonts: `font.display` (Gloock) and `font.body` (Public Sans), self-hosted from `src/fonts`. The OG route loads the `.ttf` copies directly.
 - **Type is chosen by role, not by pixel.** Spread a `text.*` style: `caption` (11, icon captions and badges), `label` (13, interface chrome: buttons, nav, field labels, pills), `meta` (15, short reading text: metadata values, captions, links in prose), `body` (17, paragraphs), and the headings `h3`, `h2`, `title`, `h1`. The raw sizes are in `size.*` for variant objects and ternaries. Never type a `fontSize` literal. The only exceptions are SVG drawing text, the OG route, and the one-off display sizes (hero name, project title variants, mobile home name, binder semester label, coursework cover title).
 - **Radius by role:** `radius.control` (buttons, inputs), `small`, `card`, `panel`, `pill`, `round`. Nested surfaces step down, so a card inside a panel is less rounded than the panel.
@@ -32,14 +32,11 @@ Tokens live in `src/lib/theme.ts`: `import { color, font, hairline, line } from 
 Everything is styled with inline `style` objects, so hover comes from `src/lib/hover.ts` (`accentText`, `accentPill`, `hoverSwap`, `hoverSwapChild`, `applyStyle`), spread onto the element. These mutate `element.style` on purpose so hover costs no re-render. Do not convert them to state or `motion`.
 
 ### Shared chrome: `src/components/ui`
-`Page`, `PageHeader`, `SectionLabel`, `BackLink`, `Pill`, `PillLink`, `InlineLink`, `FactList`, `Gallery`, `Reveal`, `Backdrop` / `DialogLayer`, `StatusText`, `TextIcon`, `IconButton`. Use these instead of hand-rolling a page shell, heading, back link, prose link, status line, label/value list, image viewer, scroll reveal or dialog backdrop. `Gallery` takes any `Image[]` and its state from `useGallery`. Every page-wide stacking level lives in `layer.*`, and dialogs cast `shadow.dialog`. No third-party component kit: inline styles are what `hover.ts` and satori depend on.
+Check here before hand-rolling a page shell, heading, link, pill, status line, label/value list, image viewer, scroll reveal or dialog backdrop. Every page-wide stacking level lives in `layer.*`, and dialogs cast `shadow.dialog`. No third-party component kit: inline styles are what `hover.ts` and satori depend on.
 
 Deliberately outside the kit: the homepage canvas, `MobileHome`, `/readme`, `not-found`, and the `PosterImage` / `ProjectOverlay` shells.
 
 ## Architecture
-
-### Components
-`src/components` is grouped by surface: `desktop` (the homepage canvas), `chrome` (menu bar, reach-out), `providers`, `project`, `stamps`, `research`, `coursework`, `work`, `glyphs` and `ui`. Only `MobileHome` sits at the root.
 
 ### Homepage overlay
 `src/app/page.tsx` never unmounts. Clicking a folder captures its `DOMRect`, sets `activeProject`, and calls `window.history.pushState` to `/projects/${slug}`. `ProjectOverlay` animates from the folder's position. Closing pushes `/`, and a `popstate` listener handles Back. **Never use `router.push` for this**: it unmounts the homepage and breaks the animation.
@@ -50,10 +47,10 @@ Deliberately outside the kit: the homepage canvas, `MobileHome`, `/readme`, `not
 `ProjectOverlay` (compact) and `ProjectContent` (roomy) share `src/components/project/`. Every difference lives in `variants.ts` behind `variant: "overlay" | "page"`. Change the variant, never restyle one view alone. Case-study sections render only when their field is set. `problem` and `solution` replace `description` only as a pair. Untitled gallery images are the hero, titled ones are steps.
 
 ### Variant pattern
-`FolderIcon`, `ResumeIcon`, `OrgTile` and `WorkRow` each serve two contexts through a `variant` prop rather than two components. The homepage renders desktop and mobile layouts separately, gated on `md` (768px): keep it `md`. `IconTile` is chrome only, since each of its four users scales differently on purpose.
+A component that serves two contexts takes a `variant` prop rather than becoming two components. Desktop and mobile layouts split on `md` (768px) in CSS: keep it `md`. `IconTile` is chrome only, since each of its users scales differently on purpose.
 
 ### Glyphs
-`src/components/glyphs/` holds `FolderGlyph`, `PdfGlyph` and `StackGlyph`. **`FolderGlyph` must stay free of `"use client"` and hooks**: the OG route renders it through satori. `StackGlyph` takes `path` and `hex`, not a `SimpleIcon`.
+**`FolderGlyph` must stay free of `"use client"` and hooks**: the OG route renders it through satori. `StackGlyph` takes `path` and `hex`, not a `SimpleIcon`.
 
 ### Focus
 `useRestoreFocus` focuses a transient surface on open and restores focus on close. `useDialogA11y` adds the scroll lock and Tab trap, and **must call `useRestoreFocus` last** so the scroll lock is released before focus returns. Focus is taken on the next animation frame, so it will not move in a throttled background tab. `ContextMenu` uses roving focus instead, and clamps itself with a measured `offsetHeight`, not a constant.
@@ -67,10 +64,9 @@ Deliberately outside the kit: the homepage canvas, `MobileHome`, `/readme`, `not
 
 Site data lives in `src/content/`, one JSON file per key (`bio.json`, `projects.json`, ...). Edit the file and commit: there is no editor. The files hold data, not types.
 
-**`src/lib/content/schemas.ts` is the single source for every content shape.** Types (`Project`, `Stamp`, `Bio`, `ContentMap`, ...) are `z.infer`red from the Zod schemas there. To add or change a field, edit the schema. Never hand-write a content type. Client components import these with `import type` so Zod stays out of the bundle. Runtime helpers (`projects.ts`, `research.ts`, `bio-text.ts`, `stack-icons.ts`) live beside it in `src/lib/content/`.
+**`src/lib/content/schemas.ts` is the single source for every content shape.** Types (`Project`, `Stamp`, `Bio`, `ContentMap`, ...) are `z.infer`red from the Zod schemas there. To add or change a field, edit the schema. Never hand-write a content type. Client components import these with `import type` so Zod stays out of the bundle.
 
 - **Read** through `content` in `src/lib/content/index.ts`, which parses every file against its schema at build, so a bad edit fails the build instead of shipping. `src/lib/content/site.ts` builds `siteContent` on top of it, resolving stack icons and research entries. The root layout hands that to `ContentProvider`, and client components call `useContent()`. Never import a content JSON file in a component. `sitemap.ts`, the project page and the OG route read `content` directly.
-- **Content keys are declared in the `schemas` map** in `schemas.ts`. Adding a key means a schema, a JSON file, and an entry in the `files` map in `index.ts`.
 - `stack` entries store `iconSlug`. `src/lib/content/stack-icons.ts` resolves it and **must stay server-side**, or the whole `simple-icons` set ships to the browser.
 - Navigation is code in `src/lib/nav.ts`, not content. Stamp positions live in `STAMP_LAYOUT` (`src/lib/stamp-layout.ts`), not in the stamps content.
 - Bio is stored as facts (`name`, `study`, `coop`, ...), and sentences are composed in `bio-text.ts`. Do not store composed sentences.
@@ -93,4 +89,4 @@ Site data lives in `src/content/`, one JSON file per key (`bio.json`, `projects.
 
 ## Metadata
 
-The canonical origin is `siteUrl` in `src/lib/site.ts`, read by `layout.tsx`, `robots.ts` and `sitemap.ts`. Never hardcode the origin. It is `https://oliviahill.dev`, with no trailing slash.
+The canonical origin is `siteUrl` in `src/lib/site.ts`. Never hardcode it.
