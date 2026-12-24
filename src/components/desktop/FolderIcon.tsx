@@ -25,27 +25,25 @@ export default function FolderIcon({
 }: {
     label: string;
     slug: string;
-    // Omitted in /studio/desktop, which draws the folder without hover or click.
-    onClick?: (slug: string, rect: DOMRect) => void;
+    onClick: (slug: string, rect: DOMRect) => void;
     variant: FolderVariant;
     position?: Position;
 }) {
     const { width, label: labelSize, tapScale } = variants[variant];
     const icon = useCanvasIcon(position);
-    const hovered = onClick ? icon.hovered : false;
-    const Tag = onClick ? "button" : "div";
+    const hovered = icon.hovered;
 
     return (
-        <Tag
+        <button
             className={icon.className}
-            onClick={onClick && ((event) => onClick(slug, event.currentTarget.getBoundingClientRect()))}
-            {...(onClick && icon.hover)}
+            onClick={(event) => onClick(slug, event.currentTarget.getBoundingClientRect())}
+            {...icon.hover}
             style={{
                 ...icon.style,
                 gap: "6px",
                 ...buttonReset,
                 textAlign: "center",
-                cursor: onClick ? "pointer" : "default",
+                cursor: "pointer",
             }}
         >
             {tapScale ? (
@@ -63,6 +61,6 @@ export default function FolderIcon({
             )}
 
             <HoverLabel active={hovered} size={labelSize}>{label}</HoverLabel>
-        </Tag>
+        </button>
     );
 }

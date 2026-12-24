@@ -5,19 +5,12 @@ import HoverLabel from "@/components/desktop/HoverLabel";
 import { useCanvasIcon } from "@/components/desktop/useCanvasIcon";
 import { useContent } from "@/components/providers/ContentProvider";
 import { ICON_HOVER, ICON_SIZE, RESUME_DEFAULT } from "@/lib/desktop-layout";
-import type { Position } from "@/lib/content/schemas";
 import { transition } from "@/lib/theme";
 
-export default function ResumeIcon({
-    variant = "desktop",
-    at,
-}: {
-    variant?: "desktop" | "mobile";
-    at?: Position;
-}) {
+export default function ResumeIcon({ variant = "desktop" }: { variant?: "desktop" | "mobile" }) {
     const { contact } = useContent();
     const desktop = variant === "desktop";
-    const icon = useCanvasIcon(desktop ? (at ?? contact.resume.desktop ?? RESUME_DEFAULT) : undefined);
+    const icon = useCanvasIcon(desktop ? (contact.resume.desktop ?? RESUME_DEFAULT) : undefined);
 
     return (
         <a

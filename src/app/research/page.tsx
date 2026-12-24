@@ -13,138 +13,135 @@ import { color, line, size, text } from "@/lib/theme";
 import FadeIn from "@/components/ui/FadeIn";
 
 export default function ResearchPage() {
-    const { research } = useContent();
+    const { research, pages } = useContent();
     return (
-        <FadeIn>
-            <Page>
+        <Page>
+            <FadeIn>
                 <BackLink href="/">back to desktop</BackLink>
 
-                <PageHeader title="Research">
-                    Undergraduate and pre-collegiate research across quantum
-                    computing, database systems, and environmental chemistry.
-                </PageHeader>
+                <PageHeader title="Research">{pages.research.intro}</PageHeader>
+            </FadeIn>
 
-                {research.map((entry, index) => (
-                    <Reveal
-                        as="article"
-                        key={entry.title}
-                        style={{ marginBottom: index < research.length - 1 ? "80px" : 0 }}
+            {research.map((entry, index) => (
+                <Reveal
+                    as="article"
+                    key={entry.title}
+                    style={{ marginBottom: index < research.length - 1 ? "80px" : 0 }}
+                >
+                    <div
+                        aria-hidden="true"
+                        style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "12px",
+                            marginBottom: "28px",
+                        }}
                     >
+                        <div
+                            style={{
+                                flex: 1,
+                                height: "0.5px",
+                                backgroundColor: line.card,
+                            }}
+                        />
+                    </div>
+
+                    <PosterImage entry={entry} />
+
+                    <div
+                        style={{
+                            marginBottom: "28px",
+                            color: color.inkSecondary,
+                            ...text.label,
+                        }}
+                    >
+                        {entry.credit}
+                    </div>
+
+                    <div
+                        style={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "14px",
+                        }}
+                    >
+                        <h2
+                            style={{
+                                ...text.heading,
+                                margin: 0,
+                                color: color.ink,
+                                fontSize:
+                                    size.h2,
+                                lineHeight: 1.2,
+                            }}
+                        >
+                            {entry.title}
+                        </h2>
+
+                        <SectionLabel>
+                            {entry.institution}
+                        </SectionLabel>
+
+                        <p
+                            style={{
+                                margin: 0,
+                                ...text.body,
+                                color: color.inkSecondary,
+                            }}
+                        >
+                            {entry.tagline}
+                        </p>
+
+                        <p
+                            style={{
+                                margin: 0,
+                                color: color.inkSecondary,
+                                ...text.meta,
+                            }}
+                        >
+                            {entry.meta.join(", ")}
+                        </p>
+
                         <div
                             aria-hidden="true"
                             style={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: "12px",
-                                marginBottom: "28px",
+                                height: "0.5px",
+                                backgroundColor: line.tile,
                             }}
-                        >
-                            <div
-                                style={{
-                                    flex: 1,
-                                    height: "0.5px",
-                                    backgroundColor: line.card,
-                                }}
-                            />
-                        </div>
+                        />
 
-                        <PosterImage entry={entry} />
-
-                        <div
+                        <p
                             style={{
-                                marginBottom: "28px",
+                                margin: 0,
+                                ...text.body,
                                 color: color.inkSecondary,
-                                ...text.label,
                             }}
                         >
-                            {entry.credit}
-                        </div>
+                            {entry.abstract}
+                        </p>
 
                         <div
+                            aria-label="Research methods and technologies"
                             style={{
                                 display: "flex",
-                                flexDirection: "column",
-                                gap: "14px",
+                                flexWrap: "wrap",
+                                gap: "6px",
+                                marginTop: "4px",
                             }}
                         >
-                            <h2
-                                style={{
-                                    ...text.heading,
-                                    margin: 0,
-                                    color: color.ink,
-                                    fontSize:
-                                        size.h2,
-                                    lineHeight: 1.2,
-                                }}
-                            >
-                                {entry.title}
-                            </h2>
-
-                            <SectionLabel>
-                                {entry.institution}
-                            </SectionLabel>
-
-                            <p
-                                style={{
-                                    margin: 0,
-                                    ...text.body,
-                                    color: color.inkSecondary,
-                                }}
-                            >
-                                {entry.tagline}
-                            </p>
-
-                            <p
-                                style={{
-                                    margin: 0,
-                                    color: color.inkSecondary,
-                                    ...text.meta,
-                                }}
-                            >
-                                {entry.meta.join(", ")}
-                            </p>
-
-                            <div
-                                aria-hidden="true"
-                                style={{
-                                    height: "0.5px",
-                                    backgroundColor: line.tile,
-                                }}
-                            />
-
-                            <p
-                                style={{
-                                    margin: 0,
-                                    ...text.body,
-                                    color: color.inkSecondary,
-                                }}
-                            >
-                                {entry.abstract}
-                            </p>
-
-                            <div
-                                aria-label="Research methods and technologies"
-                                style={{
-                                    display: "flex",
-                                    flexWrap: "wrap",
-                                    gap: "6px",
-                                    marginTop: "4px",
-                                }}
-                            >
-                                {entry.stack.map((tag) => (
-                                    <Pill key={tag}>{tag}</Pill>
-                                ))}
-                            </div>
-
-                            {entry.link && (
-                                <PillLink href={entry.link.href} external>
-                                    {entry.link.label}
-                                </PillLink>
-                            )}
+                            {entry.stack.map((tag) => (
+                                <Pill key={tag}>{tag}</Pill>
+                            ))}
                         </div>
-                    </Reveal>
-                ))}
-            </Page>
-        </FadeIn>
+
+                        {entry.link && (
+                            <PillLink href={entry.link.href} external>
+                                {entry.link.label}
+                            </PillLink>
+                        )}
+                    </div>
+                </Reveal>
+            ))}
+        </Page>
     );
 }

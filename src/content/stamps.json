@@ -1,0 +1,166 @@
+[
+    {
+        "city": "London",
+        "country": "United Kingdom",
+        "detail": "Global Scholar",
+        "season": "Fall 2024",
+        "color": "#C8B8E8",
+        "darkColor": "#9B84C8",
+        "photos": [
+            {
+                "src": "/stamps/london/phone-box.jpg",
+                "alt": "A red telephone box overflowing with flowers beside a red post box",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/london/tower.jpg",
+                "alt": "Tower Bridge behind the walls of the Tower of London, a bird mid-flight",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/london/the-mall.jpg",
+                "alt": "Plane trees lining The Mall, autumn leaves on the path",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/london/embankment.jpg",
+                "alt": "Traffic on the Victoria Embankment between rows of trees, seen from above",
+                "width": 1096,
+                "height": 1462
+            }
+        ]
+    },
+    {
+        "city": "Oakland",
+        "country": "United States",
+        "detail": "Global Scholar",
+        "season": "Spring 2025",
+        "color": "#F0A8CF",
+        "darkColor": "#D47BAD",
+        "photos": [
+            {
+                "src": "/stamps/oakland/campus.jpg",
+                "alt": "A grassy hillside under oak trees and a pink sunset sky",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/oakland/bay-beach.jpg",
+                "alt": "Sunset on a crowded beach with the San Francisco skyline across the bay",
+                "width": 1950,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/oakland/yosemite.jpg",
+                "alt": "Olivia and three friends at Tunnel View in Yosemite, El Capitan behind them",
+                "width": 1950,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/oakland/lombard.jpg",
+                "alt": "Olivia in a red hoodie at the top of Lombard Street, Coit Tower in the distance",
+                "width": 1950,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/oakland/bakery.jpg",
+                "alt": "Olivia grinning with a fresh loaf in a paper bag at a bakery",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/oakland/muir-woods.jpg",
+                "alt": "Mossy trees and a wooden cabin in Muir Woods",
+                "width": 1096,
+                "height": 1462
+            }
+        ]
+    },
+    {
+        "city": "Budapest",
+        "country": "Hungary",
+        "detail": "Dialogue of Civilizations",
+        "season": "Summer 2025",
+        "color": "#A8D4C8",
+        "darkColor": "#6AAFA0",
+        "photos": [
+            {
+                "src": "/stamps/budapest/parliament.jpg",
+                "alt": "The Hungarian Parliament under dramatic clouds, an equestrian statue in front",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/budapest/danube.jpg",
+                "alt": "Olivia and two friends hugging by the Danube at sunset",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/budapest/new-york-cafe.jpg",
+                "alt": "The gilded, frescoed ceiling and chandelier of the New York Café",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/budapest/courtyard.jpg",
+                "alt": "A sunlit courtyard café with yellow doors, vines and hanging lanterns",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/budapest/shop.jpg",
+                "alt": "Olivia trying on a pink scarf in a shop full of colourful clothes",
+                "width": 1096,
+                "height": 1462
+            }
+        ],
+        "link": {
+            "label": "Read the story",
+            "href": "https://news.northeastern.edu/2025/08/08/math-heritage-hungary-northeastern-dialogue/"
+        }
+    },
+    {
+        "city": "Boston",
+        "country": "United States",
+        "detail": "Home Base",
+        "season": "Fall 2025 - Spring 2028",
+        "color": "#F5C8A0",
+        "darkColor": "#D4926A",
+        "photos": [
+            {
+                "src": "/stamps/boston/public-garden.jpg",
+                "alt": "The Public Garden lagoon reflecting the Hancock Tower, willows overhead",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/boston/huntington.jpg",
+                "alt": "Brownstones and hydrangeas along Huntington Avenue, the Prudential behind",
+                "width": 1096,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/boston/orchard.jpg",
+                "alt": "Olivia smiling in an apple orchard with autumn hills behind",
+                "width": 2000,
+                "height": 1333
+            },
+            {
+                "src": "/stamps/boston/cape-cod.jpg",
+                "alt": "Six friends leaning out from behind a Keep Off Rocks sign on Cape Cod",
+                "width": 1098,
+                "height": 1462
+            },
+            {
+                "src": "/stamps/boston/kd.jpg",
+                "alt": "Olivia and two friends dressed in white at a KD event",
+                "width": 974,
+                "height": 1462
+            }
+        ]
+    }
+]

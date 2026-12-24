@@ -79,11 +79,9 @@ export default function PassportStamps({ variant }: { variant: "desktop" | "mobi
                                 opacity: away === stamp.city ? 0 : 1,
                             }}
                         >
-                            {stamp.photos?.[0] && (
-                                <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: radius.small, overflow: "hidden", marginBottom: "8px" }}>
-                                    <Image src={stamp.photos[0].src} alt="" fill sizes="45vw" style={{ objectFit: "cover" }} />
-                                </div>
-                            )}
+                            <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: radius.small, overflow: "hidden", marginBottom: "8px" }}>
+                                <Image src={stamp.photos[0].src} alt="" fill sizes="45vw" style={{ objectFit: "cover" }} />
+                            </div>
                             <span style={{ ...text.heading, fontSize: size.body, color: color.ink, padding: "0 4px" }}>{stamp.city}</span>
                             <span style={{ ...text.label, color: color.ink, padding: "0 4px" }}>{stamp.season}</span>
                         </button>

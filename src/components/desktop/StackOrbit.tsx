@@ -40,14 +40,13 @@ function OrbitIcon({
     );
 }
 
-// `positions` (by label) overrides the stored ones, for /studio/desktop.
-export default function StackOrbit({ positions }: { positions?: Record<string, Position> }) {
+export default function StackOrbit() {
     const { stack } = useContent();
 
     return (
         <>
             {stack.map(({ path, hex, label, desktop }) => (
-                <OrbitIcon key={label} path={path} hex={hex} label={label} at={positions?.[label] ?? desktop} />
+                <OrbitIcon key={label} path={path} hex={hex} label={label} at={desktop} />
             ))}
         </>
     );

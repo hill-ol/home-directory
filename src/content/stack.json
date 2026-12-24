@@ -1,0 +1,90 @@
+[
+    {
+        "label": "TypeScript",
+        "iconSlug": "typescript",
+        "desktop": {
+            "top": "30%",
+            "left": "20%"
+        }
+    },
+    {
+        "label": "Python",
+        "iconSlug": "python",
+        "desktop": {
+            "top": "18%",
+            "left": "71%"
+        }
+    },
+    {
+        "label": "React",
+        "iconSlug": "react",
+        "desktop": {
+            "top": "55%",
+            "left": "17%"
+        }
+    },
+    {
+        "label": "Next.js",
+        "iconSlug": "nextdotjs",
+        "desktop": {
+            "top": "60%",
+            "left": "76%"
+        }
+    },
+    {
+        "label": "Node.js",
+        "iconSlug": "nodedotjs",
+        "desktop": {
+            "top": "21%",
+            "left": "37%"
+        }
+    },
+    {
+        "label": "SQL",
+        "iconSlug": "postgresql",
+        "desktop": {
+            "top": "67%",
+            "left": "31%"
+        }
+    },
+    {
+        "label": "Supabase",
+        "iconSlug": "supabase",
+        "desktop": {
+            "top": "73%",
+            "left": "64%"
+        }
+    },
+    {
+        "label": "Git",
+        "iconSlug": "git",
+        "desktop": {
+            "top": "26%",
+            "left": "60%"
+        }
+    },
+    {
+        "label": "MongoDB",
+        "iconSlug": "mongodb",
+        "desktop": {
+            "top": "81%",
+            "left": "23%"
+        }
+    },
+    {
+        "label": "Java",
+        "iconSlug": "openjdk",
+        "desktop": {
+            "top": "15%",
+            "left": "27%"
+        }
+    },
+    {
+        "label": "Go",
+        "iconSlug": "go",
+        "desktop": {
+            "top": "71%",
+            "left": "86%"
+        }
+    }
+]

@@ -1,22 +1,21 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import FolderGlyph from "@/components/glyphs/FolderGlyph";
-import { getContent } from "@/lib/content";
+import { content } from "@/lib/content";
 import { introInline } from "@/lib/content/bio-text";
 import { color } from "@/lib/theme";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
+
+const font = (file: string) => readFile(join(process.cwd(), "src/fonts", file));
 
 export async function GET() {
-    /*
-     * getContent rather than getSiteContent: this route runs on the edge, so
-     * it takes the one key it needs and the plain text helper, not the whole
-     * composed layer with its icon resolution.
-     */
-    const [bio, gloock, publicSans] = await Promise.all([
-        getContent("bio"),
-        fetch(new URL("../../fonts/Gloock-Regular.ttf", import.meta.url)).then(res => res.arrayBuffer()),
-        fetch(new URL("../../fonts/PublicSans-Regular.ttf", import.meta.url)).then(res => res.arrayBuffer()),
+    const { bio } = content;
+    const [gloock, publicSans] = await Promise.all([
+        font("Gloock-Regular.ttf"),
+        font("PublicSans-Regular.ttf"),
     ]);
 
     return new ImageResponse(

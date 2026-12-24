@@ -21,7 +21,6 @@ import { placementOf } from "@/lib/stamp-layout";
 export type PostcardOrigin = { x: number; y: number; width: number; height: number };
 
 const CARD_WIDTH = "min(780px, 94vw)";
-const NARROW_WIDTH = "min(320px, 94vw)";
 const CORNER_STAMP_WIDTH = 78;
 const OPEN_PLACE = "translate(0px, 0px) rotate(0deg) scale(1, 1)";
 const OPEN_FLIP = "rotateY(0deg)";
@@ -119,8 +118,7 @@ function PostcardLayer({
     const placeRef = useRef<HTMLDivElement>(null);
     const flipRef = useRef<HTMLDivElement>(null);
     const shut = useRef("");
-    const photos = stamp.photos ?? [];
-    const hasPhotos = photos.length > 0;
+    const { photos } = stamp;
     const gallery = useGallery(photos.length);
 
     useLayoutEffect(() => {
@@ -165,7 +163,7 @@ function PostcardLayer({
                     ref={placeRef}
                     style={{
                         position: "relative",
-                        width: hasPhotos ? CARD_WIDTH : NARROW_WIDTH,
+                        width: CARD_WIDTH,
                         transformStyle: "preserve-3d",
                         pointerEvents: isPresent ? "auto" : "none",
                     }}
@@ -178,7 +176,7 @@ function PostcardLayer({
                             aria-labelledby={titleId}
                             tabIndex={-1}
                             onKeyDown={gallery.onKeyDown}
-                            className={hasPhotos ? "grid md:grid-cols-[3fr_2fr]" : undefined}
+                            className="grid md:grid-cols-[3fr_2fr]"
                             style={{
                                 ...hideBackface,
                                 position: "relative",
@@ -198,11 +196,9 @@ function PostcardLayer({
                                 style={{ position: "absolute", top: "10px", right: "10px", zIndex: 2 }}
                             />
 
-                            {hasPhotos && (
-                                <div style={{ padding: "20px", minWidth: 0 }}>
-                                    <Gallery images={photos} state={gallery} />
-                                </div>
-                            )}
+                            <div style={{ padding: "20px", minWidth: 0 }}>
+                                <Gallery images={photos} state={gallery} />
+                            </div>
 
                             <WritingSide stamp={stamp} titleId={titleId} index={gallery.index} total={photos.length} />
                         </div>

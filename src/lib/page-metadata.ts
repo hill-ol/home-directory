@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 
-import { getSiteContent } from "@/lib/content/site";
+import { content } from "@/lib/content";
+import type { PageMeta } from "@/lib/content/schemas";
 
-export async function pageMetadata(
-    title: string,
-    description: string,
-    ogDescription: string,
-): Promise<Metadata> {
-    const { bio } = await getSiteContent();
+export function pageMetadata(title: string, { description, ogDescription }: PageMeta): Metadata {
+    const { bio } = content;
 
     return {
         title,

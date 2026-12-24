@@ -156,7 +156,6 @@ test.describe("accessibility", () => {
         "/research",
         "/coursework",
         "/projects/styleboard",
-        "/auth/sign-in",
         "/a-route-that-does-not-exist",
     ];
 

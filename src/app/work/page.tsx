@@ -9,15 +9,12 @@ import FadeIn from "@/components/ui/FadeIn";
 import Reveal from "@/components/ui/Reveal";
 
 export default function WorkPage() {
-    const { projects } = useContent();
+    const { projects, pages } = useContent();
 
     return (
         <Page>
             <FadeIn>
-                <PageHeader title="Projects">
-                    A selection of things I&apos;ve built: full-stack products,
-                    research tools, and everything in between.
-                </PageHeader>
+                <PageHeader title="Projects">{pages.work.intro}</PageHeader>
             </FadeIn>
 
             <div>

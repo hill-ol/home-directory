@@ -132,7 +132,7 @@ export default function MenuBar() {
                             textDecoration: "none",
                         }}
                     >
-                        Olivia Hill
+                        {bio.name}
                     </Link>
                 </div>
 

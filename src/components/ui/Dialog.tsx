@@ -39,21 +39,13 @@ export function Backdrop({
     );
 }
 
-export function DialogLayer({
-    level = "dialog",
-    style,
-    children,
-}: {
-    level?: Level;
-    style?: CSSProperties;
-    children: ReactNode;
-}) {
+export function DialogLayer({ style, children }: { style?: CSSProperties; children: ReactNode }) {
     return (
         <div
             style={{
                 position: "fixed",
                 inset: 0,
-                zIndex: layer[level] + 1,
+                zIndex: layer.dialog + 1,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

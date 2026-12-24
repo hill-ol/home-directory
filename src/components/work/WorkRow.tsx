@@ -21,18 +21,10 @@ const hover = {
     onMouseLeave: slide(0, color.pinkText, color.ink),
 };
 
-export default function WorkRow({
-    project,
-    variant = "read",
-    children,
-}: {
-    project: Project;
-    variant?: "read" | "edit";
-    children?: React.ReactNode;
-}) {
+export default function WorkRow({ project }: { project: Project }) {
     return (
         <div
-            {...(variant === "read" && hover)}
+            {...hover}
             className="md:grid-cols-[1fr_auto]"
             style={{
                 display: "grid",
@@ -57,7 +49,6 @@ export default function WorkRow({
 
                 <p style={{ ...text.body, color: color.inkSecondary, margin: 0 }}>{project.tagline}</p>
 
-                {children}
             </div>
 
             <div className="md:justify-end md:max-w-[200px]" style={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>

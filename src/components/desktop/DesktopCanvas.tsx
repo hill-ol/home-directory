@@ -1,17 +1,8 @@
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 import { color } from "@/lib/theme";
 import { MENU_BAR_CLEARANCE } from "@/lib/desktop-layout";
 
-// Shared with /studio/desktop. `after` sits outside the positioned area, for a toolbar.
-export default function DesktopCanvas({
-    children,
-    after,
-    canvasRef,
-}: {
-    children: ReactNode;
-    after?: ReactNode;
-    canvasRef?: Ref<HTMLDivElement>;
-}) {
+export default function DesktopCanvas({ children, after }: { children: ReactNode; after?: ReactNode }) {
     return (
         <main
             className="hidden md:block"
@@ -23,7 +14,6 @@ export default function DesktopCanvas({
             }}
         >
             <div
-                ref={canvasRef}
                 style={{
                     minHeight: "100vh",
                     position: "relative",

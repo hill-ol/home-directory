@@ -5,7 +5,7 @@ import TakeWhatYouNeed from "@/components/chrome/TakeWhatYouNeed";
 import MotionProvider from "@/components/providers/MotionProvider";
 import { siteUrl } from "@/lib/site";
 import { color } from "@/lib/theme";
-import { getSiteContent } from "@/lib/content/site";
+import { siteContent } from "@/lib/content/site";
 import { ContentProvider } from "@/components/providers/ContentProvider";
 import "./globals.css";
 import { introWithClass, metaDescription } from "@/lib/content/bio-text";
@@ -26,17 +26,12 @@ const body = localFont({
     adjustFontFallback: false,
 });
 
-/*
- * generateMetadata rather than a static object, because the title,
- * description and OG alt all read bio atoms that now live in the database.
- * getSiteContent is request-cached, so this does not cost a second query.
- */
 export const viewport: Viewport = {
     themeColor: color.cream,
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-    const { bio } = await getSiteContent();
+export function generateMetadata(): Metadata {
+    const { bio } = siteContent;
 
     return {
         title: {
@@ -86,18 +81,11 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-/*
- * Fetched once per render and handed to every client component through
- * ContentProvider. The alternative, each component importing src/content
- * directly, cannot work now that the content lives in Postgres: a client
- * component cannot await a query.
- */
-export default async function RootLayout({
+export default function RootLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
-    const content = await getSiteContent();
 
     return (
         <html lang="en" className={`${heading.variable} ${body.variable}`}>
@@ -106,7 +94,7 @@ export default async function RootLayout({
                 Skip to main content
             </a>
 
-            <ContentProvider value={content}>
+            <ContentProvider value={siteContent}>
                 <MotionProvider>
                     <MenuBar />
                     <MobileNav />

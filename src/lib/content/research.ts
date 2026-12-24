@@ -7,10 +7,7 @@ function resolveResearchEntry(source: ResearchSource, list: Project[]): Research
     const { project: slug, ...presentation } = source;
     const match = findProject(list, slug);
 
-    if (!match) {
-        console.error(`Research entry ${source.number} references unknown project "${slug}", skipping it.`);
-        return [];
-    }
+    if (!match) throw new Error(`Research entry ${source.number} references unknown project "${slug}".`);
 
     return [{
         ...presentation,

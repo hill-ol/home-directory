@@ -1,59 +1,19 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
-import { db } from "@/lib/db";
-import { seed } from "@/lib/content/seed";
-import { validateContent, type ContentKey, type ContentMap } from "@/lib/content/schemas";
+import bio from "@/content/bio.json";
+import contact from "@/content/contact.json";
+import coursework from "@/content/coursework.json";
+import orgs from "@/content/orgs.json";
+import pages from "@/content/pages.json";
+import projects from "@/content/projects.json";
+import readme from "@/content/readme.json";
+import research from "@/content/research.json";
+import stack from "@/content/stack.json";
+import stamps from "@/content/stamps.json";
+import { CONTENT_KEYS, validateContent, type ContentKey, type ContentMap } from "@/lib/content/schemas";
 
-export const CONTENT_TAG = "content";
+const files = { bio, contact, coursework, orgs, pages, projects, readme, research, stack, stamps } satisfies Record<ContentKey, unknown>;
 
-const BACKSTOP_SECONDS = 60 * 60 * 24;
-
-function readRow<K extends ContentKey>(key: K, data: unknown): ContentMap[K] {
-    if (data === undefined) return seed[key];
-
-    try {
-        return validateContent(key, data);
-    } catch (error) {
-        console.error(`Stored "${key}" does not match its schema, using the seed:`, error);
-        return seed[key];
-    }
-}
-
-async function fetchAll(): Promise<ContentMap> {
-    const rows = await db()`select key, data from content`;
-    const stored = Object.fromEntries(
-        rows.map((row) => [row.key as string, row.data]),
-    );
-
-    return Object.fromEntries(
-        (Object.keys(seed) as ContentKey[]).map((key) => [key, readRow(key, stored[key])]),
-    ) as ContentMap;
-}
-
-const cached = unstable_cache(fetchAll, ["site-content"], {
-    tags: [CONTENT_TAG],
-    revalidate: BACKSTOP_SECONDS,
-});
-
-// Fallback outside the cache, so a failed query is never stored.
-export async function getAllContent(): Promise<ContentMap> {
-    try {
-        return await cached();
-    } catch (error) {
-        console.error("Falling back to seeded content:", error);
-        return seed;
-    }
-}
-
-export async function getContent<K extends ContentKey>(
-    key: K,
-): Promise<ContentMap[K]> {
-    return (await getAllContent())[key];
-}
-
-export async function getContentForWrite<K extends ContentKey>(
-    key: K,
-): Promise<ContentMap[K]> {
-    const [row] = await db()`select data from content where key = ${key}`;
-    return (row?.data ?? seed[key]) as ContentMap[K];
-}
+// Parsed at build, so an edit that breaks a schema fails the build.
+export const content = Object.fromEntries(
+    CONTENT_KEYS.map((key) => [key, validateContent(key, files[key])]),
+) as ContentMap;

@@ -1,17 +1,15 @@
 import { z } from "zod";
 import { STAMP_CITIES } from "@/lib/stamp-layout";
-import type { JsonSchema } from "@/lib/form-schema";
 
 const nonEmpty = z.string().trim().min(1, "cannot be empty");
 
-const longText = nonEmpty.meta({ multiline: true });
-const technologies = z.array(nonEmpty.meta({ title: "Technology" }));
+const technologies = z.array(nonEmpty);
 
 const percent = z
     .string()
     .regex(/^-?\d+(\.\d+)?%$/, 'must be a percentage such as "47%"');
 
-const position = z.object({ top: percent, left: percent }).meta({ hidden: true });
+const position = z.object({ top: percent, left: percent });
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be lowercase letters, digits and single hyphens");
 
@@ -43,31 +41,28 @@ const imageSchema = z.strictObject({
 });
 
 const shotSchema = imageSchema.extend({
-    src: z.union([
-        z.string().regex(/^\/[^/]/, "must be a path under public/, such as /projects/toggo/1.png"),
-        z.url({ protocol: /^https$/, hostname: /\.storage\.[a-z0-9.-]+\.neon\.tech$/ }),
-    ]),
+    src: z.string().regex(/^\/[^/]/, "must be a path under public/, such as /projects/toggo/1.png"),
     title: nonEmpty.optional(),
-}).meta({ title: "Screenshot" });
+});
 
 const projectSchema = z.strictObject({
     slug,
     filename: nonEmpty,
     title: nonEmpty,
     tagline: nonEmpty,
-    description: longText,
+    description: nonEmpty,
     stack: technologies,
     github: optionalUrl.optional(),
     live: optionalUrl.optional(),
     period: nonEmpty,
     role: nonEmpty,
     home: position.optional(),
-    problem: longText.optional(),
-    solution: longText.optional(),
+    problem: nonEmpty.optional(),
+    solution: nonEmpty.optional(),
     client: z.strictObject({ name: nonEmpty, href: z.url().optional() }).optional(),
     team: nonEmpty.optional(),
     contributions: z
-        .array(z.strictObject({ title: nonEmpty, body: longText, tags: z.array(nonEmpty.meta({ title: "Tag" })) }))
+        .array(z.strictObject({ title: nonEmpty, body: nonEmpty, tags: z.array(nonEmpty) }))
         .optional(),
     gallery: z.array(shotSchema).optional(),
     stackGroups: z
@@ -75,9 +70,8 @@ const projectSchema = z.strictObject({
             z.strictObject({
                 group: nonEmpty,
                 items: z
-                    .array(z.strictObject({ name: nonEmpty, why: nonEmpty }).meta({ title: "Tool" }))
-                    .min(1)
-                    .meta({ title: "Tools" }),
+                    .array(z.strictObject({ name: nonEmpty, why: nonEmpty }))
+                    .min(1),
             }),
         )
         .optional(),
@@ -118,7 +112,7 @@ const hex = z
 
 const stampPhotoSchema = imageSchema.extend({
     src: z.string().startsWith("/stamps/", 'must start with "/stamps/"'),
-}).meta({ title: "Photo" });
+});
 
 const stampSchema = z.strictObject({
     city: z.enum(STAMP_CITIES),
@@ -127,8 +121,8 @@ const stampSchema = z.strictObject({
     season: nonEmpty,
     color: hex,
     darkColor: hex,
-    photos: z.array(stampPhotoSchema).min(1).optional(),
-    note: longText.optional(),
+    photos: z.array(stampPhotoSchema).min(1),
+    note: nonEmpty.optional(),
     link: z.strictObject({ label: nonEmpty, href: z.url("must be a valid URL") }).optional(),
 });
 
@@ -164,7 +158,7 @@ const neofetchRowSchema = z.discriminatedUnion("kind", [
 ]);
 
 const readmeSchema = z.strictObject({
-    bioParagraphs: z.array(longText.meta({ title: "Paragraph" })).min(1),
+    bioParagraphs: z.array(nonEmpty).min(1),
     currently: z.array(z.strictObject({ field: nonEmpty, value: nonEmpty })),
     neofetch: z.array(neofetchRowSchema),
     lastModified: nonEmpty,
@@ -206,17 +200,27 @@ const presentation = {
 const linkedEntry = z.strictObject({
     ...presentation,
     project: slug,
-}).meta({ title: "Linked to a project" });
+});
 
 const standaloneEntry = z.strictObject({
     ...presentation,
     title: nonEmpty,
     tagline: nonEmpty,
-    abstract: longText,
+    abstract: nonEmpty,
     stack: technologies,
-}).meta({ title: "Own write-up" });
+});
 
 const researchSchema = z.array(z.union([linkedEntry, standaloneEntry])).min(1);
+
+const pageMetaSchema = z.strictObject({ description: nonEmpty, ogDescription: nonEmpty });
+const introPageSchema = pageMetaSchema.extend({ intro: nonEmpty });
+
+const pagesSchema = z.strictObject({
+    work: introPageSchema,
+    research: introPageSchema,
+    readme: pageMetaSchema,
+    coursework: pageMetaSchema,
+});
 
 const schemas = {
     bio: bioSchema,
@@ -228,12 +232,14 @@ const schemas = {
     stack: stackSchema,
     orgs: orgsSchema,
     contact: contactSchema,
+    pages: pagesSchema,
 } satisfies Record<string, z.ZodType>;
 
 export type ContentMap = { [K in keyof typeof schemas]: z.infer<(typeof schemas)[K]> };
 export type ContentKey = keyof ContentMap;
 
 export type Position = z.infer<typeof position>;
+export type PageMeta = z.infer<typeof pageMetaSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type PlacedProject = Project & { home: NonNullable<Project["home"]> };
 export type Image = z.infer<typeof imageSchema>;
@@ -259,12 +265,4 @@ export function validateContent<K extends ContentKey>(
     return schemas[key].parse(data) as ContentMap[K];
 }
 
-export function formSchemaFor(key: ContentKey): JsonSchema {
-    return z.toJSONSchema(schemas[key], { io: "input" }) as JsonSchema;
-}
-
 export const CONTENT_KEYS = Object.keys(schemas) as ContentKey[];
-
-export function isContentKey(key: string): key is ContentKey {
-    return Object.hasOwn(schemas, key);
-}

@@ -10,7 +10,7 @@ import TextIcon from "@/components/ui/TextIcon";
 import { useContent } from "@/components/providers/ContentProvider";
 import { accentText, hoverSwapChild } from "@/lib/hover";
 import { color, hairline, line, media, radius, text, transition } from "@/lib/theme";
-import { readmeHeading, uptime } from "@/lib/content/bio-text";
+import { readmeHeading, terminalPrompt, uptime } from "@/lib/content/bio-text";
 import FadeIn from "@/components/ui/FadeIn";
 
 
@@ -93,11 +93,11 @@ export default function ReadmePage() {
                 {/* HERO */}
                 <div className="grid md:grid-cols-[2fr_3fr]" style={{ minHeight: "100vh" }}>
 
-                    {/* Left — full bleed photo, desktop only */}
+                    {/* Left: full bleed photo, desktop only */}
                     <div className="hidden md:block" style={{ position: "relative", minHeight: "100vh" }}>
                         <Image
                             src="/readme/Headshot.jpg"
-                            alt="Olivia Hill"
+                            alt={bio.name}
                             fill
                             sizes={`${media.md} 40vw, 100vw`}
                             style={{ objectFit: "cover", objectPosition: "center top" }}
@@ -105,7 +105,7 @@ export default function ReadmePage() {
                         />
                     </div>
 
-                    {/* Right — bio + stamps */}
+                    {/* Right: bio + stamps */}
                     <div
                         className="flex flex-col justify-center"
                         style={{ padding: "120px 56px 80px 56px", gap: "20px" }}
@@ -120,7 +120,7 @@ export default function ReadmePage() {
                                 boxShadow: "0 2px 12px rgba(28,25,23,0.10)",
                                 position: "relative", flexShrink: 0,
                             }}>
-                                <Image src="/readme/Headshot.jpg" alt="Olivia Hill" fill sizes="100px" style={{ objectFit: "cover", objectPosition: "center top" }}/>
+                                <Image src="/readme/Headshot.jpg" alt={bio.name} fill sizes="100px" style={{ objectFit: "cover", objectPosition: "center top" }}/>
                             </div>
                         </div>
 
@@ -138,13 +138,13 @@ export default function ReadmePage() {
                                 >view coursework<TextIcon icon={ArrowRight} side="after" /></Link>
                             </div>
 
-                            {/* Passport stamps — desktop only */}
+                            {/* Passport stamps: desktop only */}
                             <div className="hidden md:block" style={{ paddingTop: "40px" }}>
                                 <PassportStamps variant="desktop" />
                             </div>
                         </div>
 
-                        {/* Passport stamps — mobile */}
+                        {/* Passport stamps: mobile */}
                         <div className="block md:hidden">
                             <h2 style={{ ...text.h2, color: color.ink, margin: "8px 0 16px" }}>Global Scholar</h2>
                             <PassportStamps variant="mobile" />
@@ -166,7 +166,7 @@ export default function ReadmePage() {
                                     <div key={c} style={{ width: "10px", height: "10px", borderRadius: radius.round, backgroundColor: c, opacity: 0.85 }}/>
                                 ))}
                                 <span style={{ ...text.label, color: "rgba(255,255,255,0.6)", marginLeft: "8px" }}>
-                                    olivia@northeastern ~ neofetch
+                                    {terminalPrompt(bio)} ~ neofetch
                                 </span>
                             </div>
                             <div className="grid md:grid-cols-2" style={{ padding: "20px 24px", gap: "5px 40px" }}>

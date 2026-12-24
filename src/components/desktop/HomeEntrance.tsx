@@ -10,7 +10,6 @@ import {
 } from "react";
 
 // Plays once per page load, not on client navigation back to `/`.
-// Outside a provider (e.g. /studio/desktop) useEntrance returns nothing.
 let played = false;
 
 const EntranceContext = createContext(false);

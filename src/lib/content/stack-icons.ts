@@ -12,21 +12,17 @@ function iconExportName(slug: string): string {
     return `si${capitalize(slug)}`;
 }
 
-export function findIcon(slug: string): SimpleIcon | undefined {
+function findIcon(slug: string): SimpleIcon | undefined {
     return icons[iconExportName(slug)];
 }
 
 export function resolveStackIcons(
     stored: StoredStackItem[],
 ): ResolvedStackItem[] {
-    return stored.flatMap((item) => {
+    return stored.map((item) => {
         const icon = findIcon(item.iconSlug);
 
-        if (!icon) {
-            console.warn(`Unknown simple-icons slug "${item.iconSlug}".`);
-            return [];
-        }
-
-        return [{ ...item, path: icon.path, hex: `#${icon.hex}` }];
+        if (!icon) throw new Error(`simple-icons has no icon "${item.iconSlug}".`);
+        return { ...item, path: icon.path, hex: `#${icon.hex}` };
     });
 }

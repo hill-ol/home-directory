@@ -29,7 +29,6 @@ export const line = {
     tile: alpha(color.ink, 0.08),
     card: alpha(color.ink, 0.10),
     pill: alpha(color.ink, 0.20),
-    wash: alpha(color.ink, 0.04),
 } as const;
 
 export const surface = {

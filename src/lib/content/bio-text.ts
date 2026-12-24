@@ -20,6 +20,10 @@ export function metaDescription(bio: Bio): string {
     ].join(" ");
 }
 
+export function terminalPrompt(bio: Bio): string {
+    return `${bio.name.split(" ")[0]}@${bio.school.split(" ")[0]}`.toLowerCase();
+}
+
 export function jointMajors(bio: Bio): string {
     return bio.majors.join(" and ");
 }

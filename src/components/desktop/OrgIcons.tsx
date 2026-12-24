@@ -2,10 +2,8 @@
 
 import OrgTile from "@/components/desktop/OrgTile";
 import { useContent } from "@/components/providers/ContentProvider";
-import type { Position } from "@/lib/content/schemas";
 
-// `positions` (by label) overrides the stored ones, for /studio/desktop.
-export default function OrgIcons({ positions }: { positions?: Record<string, Position> }) {
+export default function OrgIcons() {
     const { orgs } = useContent();
     return (
         <>
@@ -15,7 +13,7 @@ export default function OrgIcons({ positions }: { positions?: Record<string, Pos
                     label={org.label}
                     src={org.src}
                     variant="desktop"
-                    position={positions?.[org.label] ?? org.desktop}
+                    position={org.desktop}
                 />
             ))}
         </>

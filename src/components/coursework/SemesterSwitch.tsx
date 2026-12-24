@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 import CourseworkCover from "@/components/coursework/CourseworkCover";
 import SemesterPage from "@/components/coursework/SemesterPage";
-import { type CourseworkVariant, panelId, tabId } from "@/components/coursework/semester";
+import { COVER, type CourseworkVariant, panelId, tabId } from "@/components/coursework/semester";
 import type { Semester } from "@/lib/content/schemas";
 import { color, hairline, line, radius } from "@/lib/theme";
 
@@ -32,19 +32,17 @@ const pageVariants = {
 
 export default function SemesterSwitch({
     active,
-    activeId,
     direction,
     variant,
 }: {
     active: Semester | null;
-    activeId: string;
     direction: number;
     variant: CourseworkVariant;
 }) {
     const panel = {
         role: "tabpanel",
         id: panelId(variant),
-        "aria-labelledby": tabId(variant, activeId),
+        "aria-labelledby": tabId(variant, active?.id ?? COVER.id),
         tabIndex: 0,
         style: frame[variant],
     };
