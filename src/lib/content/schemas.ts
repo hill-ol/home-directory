@@ -149,17 +149,16 @@ const bioSchema = z.strictObject({
     tagline: nonEmpty,
 });
 
-const neofetchRowSchema = z.discriminatedUnion("kind", [
-    z.strictObject({ key: nonEmpty, value: nonEmpty, kind: z.literal("text") }),
-    z.strictObject({ key: nonEmpty, value: nonEmpty, kind: z.literal("typewriter") }),
-    z.strictObject({ key: nonEmpty, value: z.literal(""), kind: z.literal("uptime") }),
+// Rows other than text and typewriter are filled from bio.
+const neofetchRowSchema = z.union([
+    z.strictObject({ key: nonEmpty, value: nonEmpty, kind: z.enum(["text", "typewriter"]) }),
+    z.strictObject({ key: nonEmpty, kind: z.enum(["uptime", "school", "class", "location", "coop"]) }),
 ]);
 
 const readmeSchema = z.strictObject({
     bioParagraphs: z.array(nonEmpty).min(1),
     currently: z.array(z.strictObject({ field: nonEmpty, value: nonEmpty })),
     neofetch: z.array(neofetchRowSchema),
-    lastModified: nonEmpty,
 });
 
 const courseSchema = z.strictObject({ name: nonEmpty, note: nonEmpty });
@@ -250,7 +249,6 @@ export type Stamp = z.infer<typeof stampSchema>;
 export type StampPhoto = z.infer<typeof stampPhotoSchema>;
 export type Bio = ContentMap["bio"];
 export type Readme = ContentMap["readme"];
-export type NeofetchRow = z.infer<typeof neofetchRowSchema>;
 export type Semester = ContentMap["coursework"][number];
 export type ResearchSource = ContentMap["research"][number];
 export type ResearchEntry = z.infer<typeof standaloneEntry> & { slug?: string };

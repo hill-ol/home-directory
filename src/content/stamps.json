@@ -41,7 +41,7 @@
         "photos": [
             {
                 "src": "/stamps/oakland/campus.jpg",
-                "alt": "A grassy hillside under oak trees and a pink sunset sky",
+                "alt": "A grassy hillside under oak trees and a pink sunset sky on the Mills Campus",
                 "width": 1096,
                 "height": 1462
             },
@@ -59,13 +59,13 @@
             },
             {
                 "src": "/stamps/oakland/lombard.jpg",
-                "alt": "Olivia in a red hoodie at the top of Lombard Street, Coit Tower in the distance",
+                "alt": "Olivia in a red hoodie at the top of Lombard Street",
                 "width": 1950,
                 "height": 1462
             },
             {
                 "src": "/stamps/oakland/bakery.jpg",
-                "alt": "Olivia grinning with a fresh loaf in a paper bag at a bakery",
+                "alt": "Olivia grinning with a pastry in a paper bag at a bakery",
                 "width": 1096,
                 "height": 1462
             },
@@ -86,19 +86,19 @@
         "photos": [
             {
                 "src": "/stamps/budapest/parliament.jpg",
-                "alt": "The Hungarian Parliament under dramatic clouds, an equestrian statue in front",
+                "alt": "The Hungarian Parliament with an equestrian statue in front",
                 "width": 1096,
                 "height": 1462
             },
             {
                 "src": "/stamps/budapest/danube.jpg",
-                "alt": "Olivia and two friends hugging by the Danube at sunset",
+                "alt": "Olivia and two friends hugging by the Danube",
                 "width": 1096,
                 "height": 1462
             },
             {
                 "src": "/stamps/budapest/new-york-cafe.jpg",
-                "alt": "The gilded, frescoed ceiling and chandelier of the New York Café",
+                "alt": "The gilded ceiling and chandelier of the New York Café",
                 "width": 1096,
                 "height": 1462
             },
@@ -129,13 +129,13 @@
         "photos": [
             {
                 "src": "/stamps/boston/public-garden.jpg",
-                "alt": "The Public Garden lagoon reflecting the Hancock Tower, willows overhead",
+                "alt": "The Public Garden lagoon reflecting the Hancock Tower",
                 "width": 1096,
                 "height": 1462
             },
             {
                 "src": "/stamps/boston/huntington.jpg",
-                "alt": "Brownstones and hydrangeas along Huntington Avenue, the Prudential behind",
+                "alt": "Brownstones and hydrangeas along Huntington Avenue",
                 "width": 1096,
                 "height": 1462
             },

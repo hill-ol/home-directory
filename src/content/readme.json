@@ -33,22 +33,19 @@
     "neofetch": [
         {
             "key": "OS",
-            "value": "Northeastern University",
-            "kind": "text"
+            "kind": "school"
         },
         {
             "key": "Host",
-            "value": "CS + Math, Class of 2028",
-            "kind": "text"
+            "kind": "class"
         },
         {
             "key": "Uptime",
-            "value": "",
             "kind": "uptime"
         },
         {
             "key": "Shell",
-            "value": "TypeScript · Python",
+            "value": "TypeScript, Python",
             "kind": "text"
         },
         {
@@ -58,19 +55,16 @@
         },
         {
             "key": "Location",
-            "value": "Boston, MA",
-            "kind": "text"
+            "kind": "location"
         },
         {
             "key": "Status",
-            "value": "on co-op @ Chewy",
-            "kind": "text"
+            "kind": "coop"
         },
         {
             "key": "Interests",
-            "value": "fashion · traveling · running",
+            "value": "fashion, traveling, running",
             "kind": "typewriter"
         }
-    ],
-    "lastModified": "September 2026"
+    ]
 }

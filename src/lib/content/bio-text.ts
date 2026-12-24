@@ -24,6 +24,15 @@ export function terminalPrompt(bio: Bio): string {
     return `${bio.name.split(" ")[0]}@${bio.school.split(" ")[0]}`.toLowerCase();
 }
 
+export function neofetchFact(bio: Bio, kind: "school" | "class" | "location" | "coop"): string {
+    switch (kind) {
+        case "school": return bio.school;
+        case "class": return `${bio.study.split(" @ ")[0]}, ${bio.gradClass}`;
+        case "location": return bio.location;
+        case "coop": return `on co-op @ ${bio.coop}`;
+    }
+}
+
 export function jointMajors(bio: Bio): string {
     return bio.majors.join(" and ");
 }

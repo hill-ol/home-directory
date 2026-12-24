@@ -10,7 +10,7 @@ import TextIcon from "@/components/ui/TextIcon";
 import { useContent } from "@/components/providers/ContentProvider";
 import { accentText, hoverSwapChild } from "@/lib/hover";
 import { color, hairline, line, media, radius, text, transition } from "@/lib/theme";
-import { readmeHeading, terminalPrompt, uptime } from "@/lib/content/bio-text";
+import { neofetchFact, readmeHeading, terminalPrompt, uptime } from "@/lib/content/bio-text";
 import FadeIn from "@/components/ui/FadeIn";
 
 
@@ -71,10 +71,10 @@ function TypewriterText({ text, delay = 800 }: { text: string; delay?: number })
 }
 
 export default function ReadmePage() {
-    const { bio, contact, readme } = useContent();
+    const { bio, contact, readme, lastModified } = useContent();
     const heading = readmeHeading(bio);
     const contactLinks = Object.values(contact);
-    const { bioParagraphs, currently, neofetch, lastModified } = readme;
+    const { bioParagraphs, currently, neofetch } = readme;
     return (
         <FadeIn>
             <style>{`
@@ -170,16 +170,16 @@ export default function ReadmePage() {
                                 </span>
                             </div>
                             <div className="grid md:grid-cols-2" style={{ padding: "20px 24px", gap: "5px 40px" }}>
-                                {neofetch.map(({ key, value, kind }) => (
-                                    <div key={key} style={{ ...text.meta, color: "rgba(255,255,255,0.9)", display: "flex", gap: "8px" }}>
+                                {neofetch.map((row) => (
+                                    <div key={row.key} style={{ ...text.meta, color: "rgba(255,255,255,0.9)", display: "flex", gap: "8px" }}>
                                         {/* 0.65 is the dimmest this can go and still clear 4.5:1. */}
-                                        <span style={{ minWidth: "88px", color: "rgba(255,255,255,0.65)" }}>{key}</span>
-                                        {kind === "uptime" ? (
+                                        <span style={{ minWidth: "88px", color: "rgba(255,255,255,0.65)" }}>{row.key}</span>
+                                        {"value" in row ? (
+                                            row.kind === "typewriter" ? <TypewriterText text={row.value} delay={600} /> : <span>{row.value}</span>
+                                        ) : row.kind === "uptime" ? (
                                             <UptimeCounter />
-                                        ) : kind === "typewriter" ? (
-                                            <TypewriterText text={value} delay={600} />
                                         ) : (
-                                            <span>{value}</span>
+                                            <span>{neofetchFact(bio, row.kind)}</span>
                                         )}
                                     </div>
                                 ))}
