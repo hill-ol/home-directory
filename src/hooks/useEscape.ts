@@ -8,7 +8,9 @@ export function useEscape(onEscape: () => void, active = true): void {
     useEffect(() => {
         if (!active) return;
         const onKey = (event: KeyboardEvent) => {
-            if (event.key === "Escape") handle();
+            if (event.key !== "Escape") return;
+            if (event.target instanceof Element && event.target.closest('[aria-modal="true"]')) return;
+            handle();
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);

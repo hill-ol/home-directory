@@ -188,7 +188,7 @@ test("on a phone a project still opens as a modal", async ({ page }, testInfo) =
 test.describe("command palette", () => {
     test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-    const palette = (page: Page) => page.getByRole("dialog", { name: "Search" });
+    const palette = (page: Page) => page.getByRole("dialog", { name: "Search", exact: true });
     const search = (page: Page) => page.getByRole("combobox");
 
     test.describe("on desktop", () => {
@@ -223,6 +223,7 @@ test.describe("command palette", () => {
         });
 
         test("a project opens as the window", async ({ page }) => {
+            await page.waitForLoadState("networkidle");
             await page.keyboard.press("Control+k");
             await search(page).fill("coop");
             await expect(page.getByRole("option", { name: /^CoopScout/ })).toHaveAttribute("aria-selected", "true");
@@ -267,6 +268,31 @@ test.describe("command palette", () => {
 
             await expect(palette(page)).toBeVisible();
             await expect(search(page)).toBeFocused();
+        });
+
+        test("the shortcut does nothing while another dialog is open", async ({ page }) => {
+            await page.goto("/research", { waitUntil: "networkidle" });
+            await page.getByRole("button", { name: /^Open .* poster$/ }).first().click();
+            const viewer = page.getByRole("dialog", { name: /poster viewer$/ });
+            await expect(viewer).toBeVisible();
+
+            await page.keyboard.press("Control+k");
+
+            await expect(palette(page)).toHaveCount(0);
+            await expect(viewer).toBeVisible();
+        });
+
+        test("Escape closes the palette but leaves reach out open", async ({ page }) => {
+            await page.goto("/work");
+            const reachOut = page.getByRole("button", { name: "reach out" });
+            await reachOut.click();
+            await page.getByRole("button", { name: "Search", exact: true }).click();
+            await expect(palette(page)).toBeVisible();
+
+            await page.keyboard.press("Escape");
+
+            await expect(palette(page)).toBeHidden();
+            await expect(reachOut).toHaveAttribute("aria-expanded", "true");
         });
 
         test("away from the homepage, a project goes to its page", async ({ page }) => {

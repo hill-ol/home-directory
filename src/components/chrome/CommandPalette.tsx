@@ -19,6 +19,8 @@ import { color, hairline, line, radius, shadow, speed, text } from "@/lib/theme"
 const PANEL_WIDTH = 560;
 const PLACEHOLDER = "Search pages, projects and links";
 
+const optionId = (listId: string, index: number) => `${listId}-option-${index}`;
+
 interface PaletteProps {
     open: boolean;
     onClose: () => void;
@@ -39,6 +41,7 @@ export default function CommandPalette({ open, onClose, openProjectHere }: Palet
                     <DialogLayer key="palette-layer" style={{ alignItems: "flex-start", paddingTop: "12vh" }}>
                         <motion.div
                             ref={dialogRef}
+                            data-palette
                             role="dialog"
                             aria-modal="true"
                             aria-label="Search"
@@ -75,11 +78,10 @@ function PaletteBody({ onClose, openProjectHere }: Omit<PaletteProps, "open">) {
 
     const results = filterCommands(commands, query);
     const activeIndex = results.length > 0 ? Math.min(active, results.length - 1) : -1;
-    const optionId = (index: number) => `${listId}-option-${index}`;
 
     useEffect(() => {
         if (activeIndex < 0) return;
-        document.getElementById(`${listId}-option-${activeIndex}`)?.scrollIntoView({ block: "nearest" });
+        document.getElementById(optionId(listId, activeIndex))?.scrollIntoView({ block: "nearest" });
     }, [activeIndex, listId]);
 
     function run(command: Command) {
@@ -102,7 +104,7 @@ function PaletteBody({ onClose, openProjectHere }: Omit<PaletteProps, "open">) {
             event.preventDefault();
             if (results.length === 0) return;
             setActive(wrap(activeIndex + (event.key === "ArrowDown" ? 1 : -1), results.length));
-        } else if (event.key === "Enter" && activeIndex >= 0) {
+        } else if (event.key === "Enter" && activeIndex >= 0 && !event.nativeEvent.isComposing) {
             event.preventDefault();
             run(results[activeIndex]);
         }
@@ -126,7 +128,7 @@ function PaletteBody({ onClose, openProjectHere }: Omit<PaletteProps, "open">) {
                     aria-expanded={results.length > 0}
                     aria-controls={listId}
                     aria-autocomplete="list"
-                    aria-activedescendant={activeIndex >= 0 ? optionId(activeIndex) : undefined}
+                    aria-activedescendant={activeIndex >= 0 ? optionId(listId, activeIndex) : undefined}
                     placeholder={PLACEHOLDER}
                     value={query}
                     onChange={(event) => {
@@ -180,7 +182,7 @@ function PaletteBody({ onClose, openProjectHere }: Omit<PaletteProps, "open">) {
                                     return (
                                         <div
                                             key={command.id}
-                                            id={optionId(index)}
+                                            id={optionId(listId, index)}
                                             role="option"
                                             aria-selected={selected}
                                             onMouseMove={() => {

@@ -22,14 +22,12 @@ export interface Command {
     target: CommandTarget;
 }
 
-const LINK_ORDER = ["resume", "github", "linkedin", "email"] as const;
-
-const LINK_ICONS: Record<(typeof LINK_ORDER)[number], PhosphorIcon> = {
-    resume: FileText,
-    github: ArrowSquareOut,
-    linkedin: ArrowSquareOut,
-    email: EnvelopeSimple,
-};
+const LINKS = [
+    ["resume", FileText],
+    ["github", ArrowSquareOut],
+    ["linkedin", ArrowSquareOut],
+    ["email", EnvelopeSimple],
+] as const satisfies readonly (readonly [keyof SiteContent["contact"], PhosphorIcon])[];
 
 export function buildCommands({ projects, contact }: Pick<SiteContent, "projects" | "contact">): Command[] {
     const pages = navLinks.map((link): Command => ({
@@ -50,14 +48,14 @@ export function buildCommands({ projects, contact }: Pick<SiteContent, "projects
         target: { kind: "project", slug: project.slug },
     }));
 
-    const links = LINK_ORDER.map((key): Command => {
+    const links = LINKS.map(([key, icon]): Command => {
         const link = contact[key];
         return {
             id: `link:${key}`,
             group: "Links",
             label: link.label,
             detail: link.display,
-            icon: LINK_ICONS[key],
+            icon,
             keywords: key,
             target: { kind: "link", href: link.href, external: link.external },
         };

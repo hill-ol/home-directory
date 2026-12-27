@@ -62,6 +62,7 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
                 !event.altKey &&
                 !isTyping(event.target);
             if (!modK && !slash) return;
+            if (document.querySelector('[aria-modal="true"]:not([data-palette])')) return;
 
             event.preventDefault();
             setOpen((current) => (modK ? !current : true));
