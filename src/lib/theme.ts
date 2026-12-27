@@ -11,7 +11,6 @@ export const color = {
     pink: "#F0A8CF",
     pinkDark: "#D47BAD",
     pinkLight: "#F5BADB",
-    pinkDeep: "#C966A0",
     pinkText: "#7A2D5A",
 
     surfaceSunken: "#E8E4DC",

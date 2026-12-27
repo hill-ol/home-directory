@@ -35,6 +35,7 @@ export type OverlayVariant = "window" | "modal";
 const START_SCALE = 0.2;
 const ESTIMATED_HEIGHT = 520;
 const MENU_BAR_CLEARANCE = 40;
+const VIEWPORT_SHARE = 0.92;
 const NUDGE = { step: 10, large: 50 };
 
 const spring = { type: "spring", stiffness: 260, damping: 28, mass: 0.6 } as const;
@@ -43,7 +44,7 @@ const anchorStyle: CSSProperties = {
     position: "fixed",
     top: `max(5vh, ${MENU_BAR_CLEARANCE}px)`,
     left: "50%",
-    width: `min(${PAGE_WIDTH}px, 92vw)`,
+    width: `min(${PAGE_WIDTH}px, ${VIEWPORT_SHARE * 100}vw)`,
     transform: "translateX(-50%)",
 };
 
@@ -61,16 +62,12 @@ const panelStyle: CSSProperties = {
 
 const OPEN = { opacity: 1, transform: "translate(0px, 0px) scale(1)" };
 
-function collapsedTransform(folderRect: DOMRect | null, offsetX = 0, offsetY = 0): string {
-    if (!folderRect) return `scale(${START_SCALE})`;
-    const x = folderRect.left + folderRect.width / 2 - window.innerWidth / 2 - offsetX;
-    const y =
-        folderRect.top +
-        folderRect.height / 2 -
-        Math.max(window.innerHeight * 0.05, MENU_BAR_CLEARANCE) -
-        (START_SCALE * ESTIMATED_HEIGHT) / 2 -
-        offsetY;
-    return `translate(${x}px, ${y}px) scale(${START_SCALE})`;
+function collapsedTransform(origin: DOMRect | null, offsetX = 0, offsetY = 0): string {
+    if (!origin) return `scale(${START_SCALE})`;
+    const width = Math.min(PAGE_WIDTH, window.innerWidth * VIEWPORT_SHARE);
+    const x = origin.left + origin.width / 2 - window.innerWidth / 2 - offsetX;
+    const y = origin.top - Math.max(window.innerHeight * 0.05, MENU_BAR_CLEARANCE) - offsetY;
+    return `translate(${x}px, ${y}px) scale(${origin.width / width}, ${origin.height / ESTIMATED_HEIGHT})`;
 }
 
 interface OverlayProps {
@@ -165,7 +162,7 @@ function ProjectModal({ project, folderRect, onClose }: OverlayProps) {
                             aria-modal="true"
                             aria-labelledby={titleId}
                             tabIndex={-1}
-                            initial={{ opacity: 0, transform: collapsed }}
+                            initial={{ opacity: folderRect ? 1 : 0, transform: collapsed }}
                             animate={OPEN}
                             exit={{ opacity: 0, transform: collapsed }}
                             transition={spring}
@@ -248,6 +245,10 @@ function ProjectWindow({
     useFocusOnOpen(windowRef);
 
     const variants: Variants = {
+        emerging: () => ({
+            opacity: folderRect ? 1 : 0,
+            transform: collapsedTransform(folderRect, x.get(), y.get()),
+        }),
         collapsed: () => ({
             opacity: 0,
             transform: collapsedTransform(folderRect, x.get(), y.get()),
@@ -300,7 +301,7 @@ function ProjectWindow({
                     aria-labelledby={titleId}
                     tabIndex={-1}
                     variants={variants}
-                    initial="collapsed"
+                    initial="emerging"
                     animate="open"
                     exit="collapsed"
                     transition={spring}

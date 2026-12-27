@@ -283,7 +283,7 @@ test.describe("command palette", () => {
         });
 
         test("Escape closes the palette but leaves reach out open", async ({ page }) => {
-            await page.goto("/work");
+            await page.goto("/work", { waitUntil: "networkidle" });
             const reachOut = page.getByRole("button", { name: "reach out" });
             await reachOut.click();
             await page.getByRole("button", { name: "Search", exact: true }).click();

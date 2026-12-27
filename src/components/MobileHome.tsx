@@ -38,9 +38,10 @@ function MobileStackIcon({ path, hex, label }: StackMark) {
 
 interface Props {
     onFolderClick: (slug: string, rect: DOMRect) => void;
+    activeSlug?: string;
 }
 
-export default function MobileHome({ onFolderClick }: Props) {
+export default function MobileHome({ onFolderClick, activeSlug }: Props) {
     const { orgs, projects, stack } = useContent();
     const projectsEnter = useEntrance(ENTER.icons);
     const stackEnter = useEntrance(ENTER.stack);
@@ -67,6 +68,7 @@ export default function MobileHome({ onFolderClick }: Props) {
                                 slug={project.slug}
                                 variant="mobile"
                                 onClick={onFolderClick}
+                                active={project.slug === activeSlug}
                             />
                         ))}
 

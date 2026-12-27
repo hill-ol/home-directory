@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import StackOrbit from "@/components/desktop/StackOrbit";
-import FolderIcon from "@/components/desktop/FolderIcon";
+import FolderIcon, { folderOrigin } from "@/components/desktop/FolderIcon";
 import OrgIcons from "@/components/desktop/OrgIcons";
 import ResumeIcon from "@/components/desktop/ResumeIcon";
 import MobileHome from "@/components/MobileHome";
@@ -23,7 +23,7 @@ const PROJECT_HISTORY_KEY = "portfolioProjectSlug";
 function folderRectFor(slug: string): DOMRect | null {
     const folders = document.querySelectorAll<HTMLElement>(`[data-folder="${CSS.escape(slug)}"]`);
     const visible = Array.from(folders).find((folder) => folder.getClientRects().length > 0);
-    return visible?.getBoundingClientRect() ?? null;
+    return visible ? folderOrigin(visible) : null;
 }
 
 export default function Home() {
@@ -84,6 +84,7 @@ export default function Home() {
                             variant="desktop"
                             position={project.home}
                             onClick={openProject}
+                            active={project.slug === activeProject?.slug}
                         />
                     ))}
 
@@ -91,7 +92,7 @@ export default function Home() {
                 </DesktopCanvas>
 
                 <div className="block md:hidden">
-                    <MobileHome onFolderClick={openProject} />
+                    <MobileHome onFolderClick={openProject} activeSlug={activeProject?.slug} />
                 </div>
             </HomeEntrance>
 

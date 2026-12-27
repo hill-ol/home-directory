@@ -6,8 +6,17 @@ import FolderGlyph from "@/components/glyphs/FolderGlyph";
 import HoverLabel from "@/components/desktop/HoverLabel";
 import { useCanvasIcon } from "@/components/desktop/useCanvasIcon";
 import type { Position } from "@/lib/content/schemas";
-import { ICON_HOVER, ICON_SIZE } from "@/lib/desktop-layout";
-import { buttonReset, speed, transition } from "@/lib/theme";
+import { ICON_SIZE } from "@/lib/desktop-layout";
+import { buttonReset, speed } from "@/lib/theme";
+
+export function folderOrigin(folder: Element): DOMRect {
+    const paper = folder.querySelector('[data-part="paper"]');
+    const flap = folder.querySelector('[data-part="flap"]');
+    if (!paper || !flap) return folder.getBoundingClientRect();
+    const sheet = paper.getBoundingClientRect();
+    const visible = flap.getBoundingClientRect().top - sheet.top;
+    return visible > 0 ? new DOMRect(sheet.left, sheet.top, sheet.width, visible) : sheet;
+}
 
 export type FolderVariant = "desktop" | "mobile";
 
@@ -22,12 +31,14 @@ export default function FolderIcon({
     onClick,
     variant,
     position,
+    active = false,
 }: {
     label: string;
     slug: string;
     onClick: (slug: string, rect: DOMRect) => void;
     variant: FolderVariant;
     position?: Position;
+    active?: boolean;
 }) {
     const { width, label: labelSize, tapScale } = variants[variant];
     const icon = useCanvasIcon(position);
@@ -37,7 +48,7 @@ export default function FolderIcon({
         <button
             data-folder={slug}
             className={icon.className}
-            onClick={(event) => onClick(slug, event.currentTarget.getBoundingClientRect())}
+            onClick={(event) => onClick(slug, folderOrigin(event.currentTarget))}
             {...icon.hover}
             style={{
                 ...icon.style,
@@ -49,16 +60,13 @@ export default function FolderIcon({
         >
             {tapScale ? (
                 <motion.div
-                    animate={{ scale: hovered ? ICON_HOVER.icon : 1 }}
                     whileTap={{ scale: tapScale }}
                     transition={{ duration: speed.hover, ease: "easeOut" }}
                 >
-                    <FolderGlyph width={width} hovered={hovered} />
+                    <FolderGlyph width={width} open={hovered || active} empty={active} />
                 </motion.div>
             ) : (
-                <div style={{ transform: `scale(${hovered ? ICON_HOVER.icon : 1})`, transition: transition("transform") }}>
-                    <FolderGlyph width={width} hovered={hovered} />
-                </div>
+                <FolderGlyph width={width} open={hovered || active} empty={active} />
             )}
 
             <HoverLabel active={hovered} size={labelSize}>{label}</HoverLabel>
