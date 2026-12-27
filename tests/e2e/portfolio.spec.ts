@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test("opens and closes a project through browser history", async ({ page }) => {
@@ -74,6 +74,115 @@ test("project dialog closes with Escape", async ({ page }) => {
 
     await expect(page).toHaveURL("/");
     await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+async function settledBox(locator: Locator) {
+    let previous = await locator.boundingBox();
+    for (let i = 0; i < 40; i++) {
+        await locator.page().waitForTimeout(50);
+        const next = await locator.boundingBox();
+        if (previous && next && previous.x === next.x && previous.y === next.y && previous.width === next.width) {
+            return next;
+        }
+        previous = next;
+    }
+    throw new Error("the window never settled");
+}
+
+test.describe("project window", () => {
+    test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+    test.beforeEach(async ({ page }, testInfo) => {
+        test.skip(testInfo.project.name === "mobile-chrome", "the window is desktop only");
+
+        await page.goto("/");
+        await page.getByRole("button", { name: "StyleBoard.jsx" }).click();
+        await expect(page.getByRole("dialog", { name: "StyleBoard" })).toBeVisible();
+    });
+
+    test("is not modal, and another folder replaces it in one history entry", async ({ page }) => {
+        await expect(page.getByRole("dialog")).not.toHaveAttribute("aria-modal");
+
+        await page.getByRole("button", { name: "CoopScout.py" }).click();
+
+        await expect(page).toHaveURL(/\/projects\/coopscout$/);
+        await expect(page.getByRole("dialog", { name: "CoopScout" })).toBeVisible();
+        await expect(page.getByRole("dialog")).toHaveCount(1);
+
+        await page.goBack();
+
+        await expect(page).toHaveURL("/");
+        await expect(page.getByRole("dialog")).toHaveCount(0);
+    });
+
+    test("Escape closes it and returns focus to the folder", async ({ page }) => {
+        await expect(page.getByRole("button", { name: "Close StyleBoard" })).toBeFocused();
+
+        await page.keyboard.press("Escape");
+
+        await expect(page).toHaveURL("/");
+        await expect(page.getByRole("button", { name: "StyleBoard.jsx" })).toBeFocused();
+    });
+
+    test("reach out opens above it and Escape closes only reach out", async ({ page }) => {
+        const reachOut = page.getByRole("button", { name: "reach out" });
+
+        await reachOut.click();
+        await expect(reachOut).toHaveAttribute("aria-expanded", "true");
+
+        await page.keyboard.press("Escape");
+
+        await expect(reachOut).toHaveAttribute("aria-expanded", "false");
+        await expect(page.getByRole("dialog", { name: "StyleBoard" })).toBeVisible();
+        await expect(page).toHaveURL(/\/projects\/styleboard$/);
+    });
+
+    test("the move button nudges it with the arrow keys", async ({ page }) => {
+        const dialog = page.getByRole("dialog");
+        const before = await settledBox(dialog);
+
+        await page.getByRole("button", { name: "Move window with the arrow keys" }).focus();
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("Shift+ArrowRight");
+
+        const after = await settledBox(dialog);
+        expect(after!.x - before!.x).toBeCloseTo(60, 0);
+        expect(after!.y).toBeCloseTo(before!.y, 0);
+    });
+
+    test("drags by its title bar", async ({ page }) => {
+        const dialog = page.getByRole("dialog");
+        const before = await settledBox(dialog);
+        const title = await dialog.getByRole("heading", { name: "StyleBoard" }).boundingBox();
+        const y = title!.y + title!.height / 2;
+
+        await page.mouse.move(title!.x + 20, y);
+        await page.mouse.down();
+        await page.mouse.move(title!.x + 140, y, { steps: 8 });
+        await page.mouse.up();
+
+        const after = await settledBox(dialog);
+        expect(Math.abs(after!.x - before!.x - 120)).toBeLessThan(4);
+        expect(Math.abs(after!.y - before!.y)).toBeLessThan(4);
+    });
+
+    test("has no automated violations while open", async ({ page }) => {
+        await page.waitForTimeout(800);
+
+        const results = await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+            .analyze();
+        expect(results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.html) }))).toEqual([]);
+    });
+});
+
+test("on a phone a project still opens as a modal", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile-chrome", "the modal is the mobile layout");
+
+    await page.goto("/");
+    await page.getByRole("button", { name: "StyleBoard.jsx" }).click();
+
+    await expect(page.getByRole("dialog")).toHaveAttribute("aria-modal", "true");
 });
 
 test("metadata routes are available", async ({ request }) => {

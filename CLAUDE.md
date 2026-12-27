@@ -39,7 +39,9 @@ Deliberately outside the kit: the homepage canvas, `MobileHome`, `/readme`, `not
 ## Architecture
 
 ### Homepage overlay
-`src/app/page.tsx` never unmounts. Clicking a folder captures its `DOMRect`, sets `activeProject`, and calls `window.history.pushState` to `/projects/${slug}`. `ProjectOverlay` animates from the folder's position. Closing pushes `/`, and a `popstate` listener handles Back. **Never use `router.push` for this**: it unmounts the homepage and breaks the animation.
+`src/app/page.tsx` never unmounts. Clicking a folder captures its `DOMRect`, sets `activeProject`, and calls `window.history.pushState` to `/projects/${slug}`. `ProjectOverlay` animates from the folder's position. Closing calls `history.back()`, and a `popstate` listener handles Back. **Never use `router.push` for this**: it unmounts the homepage and breaks the animation.
+
+At `md` and up the overlay is a non-modal, draggable window (`variant="window"`), one at a time. Switching folders uses `replaceState`, so Back returns to the desktop in one step. The window sits at `layer.window`, below the reach-out scrim and the chrome.
 
 `src/app/projects/[slug]/page.tsx` is the direct-URL and SEO fallback, rendering `ProjectContent` with the full case study.
 
@@ -53,7 +55,7 @@ A component that serves two contexts takes a `variant` prop rather than becoming
 **`FolderGlyph` must stay free of `"use client"` and hooks**: the OG route renders it through satori. `StackGlyph` takes `path` and `hex`, not a `SimpleIcon`.
 
 ### Focus
-`useRestoreFocus` focuses a transient surface on open and restores focus on close. `useDialogA11y` adds the scroll lock and Tab trap, and **must call `useRestoreFocus` last** so the scroll lock is released before focus returns. Focus is taken on the next animation frame, so it will not move in a throttled background tab. `ContextMenu` uses roving focus instead, and clamps itself with a measured `offsetHeight`, not a constant.
+`useRestoreFocus` focuses a transient surface on open and restores focus on close. `useDialogA11y` adds the scroll lock and Tab trap, and **must call `useRestoreFocus` last** so the scroll lock is released before focus returns. Focus is taken on the next animation frame, so it will not move in a throttled background tab. The project window uses `useWindowA11y`: no lock or trap, and Escape closes it only when focus is in the window, on its folder, or nowhere. `ContextMenu` uses roving focus instead, and clamps itself with a measured `offsetHeight`, not a constant.
 
 ### Other gotchas
 - `PosterImage`: `overflow: hidden` and `transform: scale()` must be on separate elements.

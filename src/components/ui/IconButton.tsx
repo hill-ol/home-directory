@@ -1,7 +1,7 @@
 "use client";
 
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
-import type { CSSProperties, MouseEventHandler } from "react";
+import type { CSSProperties, KeyboardEventHandler, MouseEventHandler } from "react";
 
 import { hoverSwap } from "@/lib/hover";
 import { color, hairline, line, onAccent, radius, surface, transition } from "@/lib/theme";
@@ -19,18 +19,20 @@ const accentHover = hoverSwap<HTMLButtonElement>(
 );
 
 export default function IconButton({
-    icon: Icon,
-    label,
-    onClick,
-    size = "md",
-    tone = "panel",
-    outlined = false,
-    iconSize = 16,
-    style,
-}: {
+                                       icon: Icon,
+                                       label,
+                                       onClick,
+                                       onKeyDown,
+                                       size = "md",
+                                       tone = "panel",
+                                       outlined = false,
+                                       iconSize = 16,
+                                       style,
+                                   }: {
     icon: PhosphorIcon;
     label: string;
     onClick: MouseEventHandler<HTMLButtonElement>;
+    onKeyDown?: KeyboardEventHandler<HTMLButtonElement>;
     size?: keyof typeof SIZE;
     tone?: keyof typeof TONE;
     outlined?: boolean;
@@ -42,6 +44,7 @@ export default function IconButton({
             type="button"
             aria-label={label}
             onClick={onClick}
+            onKeyDown={onKeyDown}
             style={{
                 width: `${SIZE[size]}px`,
                 height: `${SIZE[size]}px`,

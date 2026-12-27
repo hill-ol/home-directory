@@ -60,6 +60,7 @@ export const shadow = {
 } as const;
 
 export const layer = {
+    window: 30,
     scrim: 40,
     chrome: 50,
     overlay: 100,
