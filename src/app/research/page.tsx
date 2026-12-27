@@ -3,7 +3,6 @@
 import PosterImage from "@/components/research/PosterImage";
 import Pill from "@/components/ui/Pill";
 import SectionLabel from "@/components/ui/SectionLabel";
-import BackLink from "@/components/ui/BackLink";
 import Page from "@/components/ui/Page";
 import Reveal from "@/components/ui/Reveal";
 import PageHeader from "@/components/ui/PageHeader";
@@ -17,8 +16,6 @@ export default function ResearchPage() {
     return (
         <Page>
             <FadeIn>
-                <BackLink href="/">back to desktop</BackLink>
-
                 <PageHeader title="Research">{pages.research.intro}</PageHeader>
             </FadeIn>
 
