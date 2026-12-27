@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import MenuBar, { MobileNav } from "@/components/chrome/MenuBar";
 import TakeWhatYouNeed from "@/components/chrome/TakeWhatYouNeed";
+import { CommandPaletteProvider } from "@/components/providers/CommandPaletteProvider";
 import MotionProvider from "@/components/providers/MotionProvider";
 import { siteUrl } from "@/lib/site";
 import { color } from "@/lib/theme";
@@ -82,20 +83,21 @@ export function generateMetadata(): Metadata {
 }
 
 export default function RootLayout({
-    children,
-}: {
+                                       children,
+                                   }: {
     children: React.ReactNode;
 }) {
 
     return (
         <html lang="en" className={`${heading.variable} ${body.variable}`}>
         <body>
-            <a className="skip-link" href="#main-content">
-                Skip to main content
-            </a>
+        <a className="skip-link" href="#main-content">
+            Skip to main content
+        </a>
 
-            <ContentProvider value={siteContent}>
-                <MotionProvider>
+        <ContentProvider value={siteContent}>
+            <MotionProvider>
+                <CommandPaletteProvider>
                     <MenuBar />
                     <MobileNav />
                     <aside aria-label="Quick contact links">
@@ -105,8 +107,9 @@ export default function RootLayout({
                     <div id="main-content" tabIndex={-1}>
                         {children}
                     </div>
-                </MotionProvider>
-            </ContentProvider>
+                </CommandPaletteProvider>
+            </MotionProvider>
+        </ContentProvider>
         </body>
         </html>
     );

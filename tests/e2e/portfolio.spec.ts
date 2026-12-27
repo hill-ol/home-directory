@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test("opens and closes a project through browser history", async ({ page }) => {
@@ -183,6 +183,129 @@ test("on a phone a project still opens as a modal", async ({ page }, testInfo) =
     await page.getByRole("button", { name: "StyleBoard.jsx" }).click();
 
     await expect(page.getByRole("dialog")).toHaveAttribute("aria-modal", "true");
+});
+
+test.describe("command palette", () => {
+    test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+    const palette = (page: Page) => page.getByRole("dialog", { name: "Search" });
+    const search = (page: Page) => page.getByRole("combobox");
+
+    test.describe("on desktop", () => {
+        test.beforeEach(async ({ page }, testInfo) => {
+            test.skip(testInfo.project.name === "mobile-chrome", "the menu bar search is desktop only");
+            await page.goto("/");
+        });
+
+        test("opens from the menu bar and returns focus on Escape", async ({ page }) => {
+            const button = page.getByRole("button", { name: "Search", exact: true });
+
+            await button.click();
+            await expect(palette(page)).toBeVisible();
+            await expect(search(page)).toBeFocused();
+
+            await page.keyboard.press("Escape");
+
+            await expect(palette(page)).toBeHidden();
+            await expect(button).toBeFocused();
+        });
+
+        test("Ctrl+K toggles it and / opens it", async ({ page }) => {
+            await page.keyboard.press("Control+k");
+            await expect(palette(page)).toBeVisible();
+
+            await page.keyboard.press("Control+k");
+            await expect(palette(page)).toBeHidden();
+
+            await page.keyboard.press("/");
+            await expect(palette(page)).toBeVisible();
+            await expect(search(page)).toHaveValue("");
+        });
+
+        test("a project opens as the window", async ({ page }) => {
+            await page.keyboard.press("Control+k");
+            await search(page).fill("coop");
+            await expect(page.getByRole("option", { name: /^CoopScout/ })).toHaveAttribute("aria-selected", "true");
+
+            await page.keyboard.press("Enter");
+
+            await expect(palette(page)).toBeHidden();
+            await expect(page).toHaveURL(/\/projects\/coopscout$/);
+            await expect(page.getByRole("dialog", { name: "CoopScout" })).toBeVisible();
+        });
+
+        test("arrow keys move the selection", async ({ page }) => {
+            await page.keyboard.press("Control+k");
+            const options = page.getByRole("option");
+
+            await expect(options.first()).toHaveAttribute("aria-selected", "true");
+
+            await page.keyboard.press("ArrowDown");
+
+            const second = options.nth(1);
+            await expect(second).toHaveAttribute("aria-selected", "true");
+            await expect(search(page)).toHaveAttribute("aria-activedescendant", (await second.getAttribute("id"))!);
+
+            await page.keyboard.press("ArrowUp");
+            await page.keyboard.press("ArrowUp");
+
+            await expect(options.last()).toHaveAttribute("aria-selected", "true");
+        });
+
+        test("says so when nothing matches", async ({ page }) => {
+            await page.keyboard.press("Control+k");
+            await search(page).fill("zzzz");
+
+            await expect(page.getByRole("status")).toHaveText("No results for “zzzz”");
+            await expect(page.getByRole("listbox")).toHaveCount(0);
+            await expect(search(page)).toHaveAttribute("aria-expanded", "false");
+        });
+
+        test("opens from the right-click menu", async ({ page }) => {
+            await page.mouse.click(640, 700, { button: "right" });
+            await page.getByRole("menuitem", { name: "Search" }).click();
+
+            await expect(palette(page)).toBeVisible();
+            await expect(search(page)).toBeFocused();
+        });
+
+        test("away from the homepage, a project goes to its page", async ({ page }) => {
+            await page.goto("/work");
+            await page.keyboard.press("Control+k");
+            await search(page).fill("styleboard");
+            await page.keyboard.press("Enter");
+
+            await expect(page).toHaveURL(/\/projects\/styleboard$/);
+            await expect(page.getByRole("heading", { name: "StyleBoard" })).toBeVisible();
+            await expect(page.getByRole("dialog")).toHaveCount(0);
+        });
+    });
+
+    test("opens from the mobile nav", async ({ page }, testInfo) => {
+        test.skip(testInfo.project.name !== "mobile-chrome", "the nav item is mobile only");
+
+        await page.goto("/");
+        await page.getByRole("button", { name: "search", exact: true }).click();
+
+        await expect(palette(page)).toBeVisible();
+    });
+
+    test("has no automated violations while open", async ({ page }, testInfo) => {
+        await page.goto("/", { waitUntil: "networkidle" });
+
+        if (testInfo.project.name === "mobile-chrome") {
+            await page.getByRole("button", { name: "search", exact: true }).click();
+        } else {
+            await page.keyboard.press("Control+k");
+        }
+        await expect(palette(page)).toBeVisible();
+        await page.waitForTimeout(800);
+
+        const results = await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+            .analyze();
+        expect(results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.html) }))).toEqual([]);
+    });
 });
 
 test("metadata routes are available", async ({ request }) => {

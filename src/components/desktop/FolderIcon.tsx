@@ -7,7 +7,7 @@ import HoverLabel from "@/components/desktop/HoverLabel";
 import { useCanvasIcon } from "@/components/desktop/useCanvasIcon";
 import type { Position } from "@/lib/content/schemas";
 import { ICON_HOVER, ICON_SIZE } from "@/lib/desktop-layout";
-import { buttonReset, transition } from "@/lib/theme";
+import { buttonReset, speed, transition } from "@/lib/theme";
 
 export type FolderVariant = "desktop" | "mobile";
 
@@ -35,6 +35,7 @@ export default function FolderIcon({
 
     return (
         <button
+            data-folder={slug}
             className={icon.className}
             onClick={(event) => onClick(slug, event.currentTarget.getBoundingClientRect())}
             {...icon.hover}
@@ -50,7 +51,7 @@ export default function FolderIcon({
                 <motion.div
                     animate={{ scale: hovered ? ICON_HOVER.icon : 1 }}
                     whileTap={{ scale: tapScale }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    transition={{ duration: speed.hover, ease: "easeOut" }}
                 >
                     <FolderGlyph width={width} hovered={hovered} />
                 </motion.div>

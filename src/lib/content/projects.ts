@@ -1,5 +1,7 @@
 import type { PlacedProject, Project } from "@/lib/content/schemas";
 
+export const projectHref = (slug: string) => `/projects/${slug}`;
+
 export function findProject(list: Project[], slug: string): Project | undefined {
     return list.find((p) => p.slug === slug);
 }

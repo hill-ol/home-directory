@@ -7,8 +7,9 @@ import OrgIcons from "@/components/desktop/OrgIcons";
 import ResumeIcon from "@/components/desktop/ResumeIcon";
 import MobileHome from "@/components/MobileHome";
 import ProjectOverlay from "@/components/project/ProjectOverlay";
-import { findProject, placedProjects } from "@/lib/content/projects";
+import { findProject, placedProjects, projectHref } from "@/lib/content/projects";
 import { useContent } from "@/components/providers/ContentProvider";
+import { useCommandPalette } from "@/components/providers/CommandPaletteProvider";
 import ContextMenu from "@/components/desktop/ContextMenu";
 import type { Project } from "@/lib/content/schemas";
 import DesktopCanvas from "@/components/desktop/DesktopCanvas";
@@ -19,14 +20,21 @@ import { media } from "@/lib/theme";
 
 const PROJECT_HISTORY_KEY = "portfolioProjectSlug";
 
+function folderRectFor(slug: string): DOMRect | null {
+    const folders = document.querySelectorAll<HTMLElement>(`[data-folder="${CSS.escape(slug)}"]`);
+    const visible = Array.from(folders).find((folder) => folder.getClientRects().length > 0);
+    return visible?.getBoundingClientRect() ?? null;
+}
+
 export default function Home() {
     const { projects } = useContent();
+    const { registerProjectOpener } = useCommandPalette();
     const desktopProjects = placedProjects(projects);
     const isDesktop = useMediaQuery(media.md);
     const [activeProject, setActiveProject] = useState<Project | null>(null);
     const [folderRect, setFolderRect] = useState<DOMRect | null>(null);
 
-    function openProject(slug: string, rect: DOMRect) {
+    function openProject(slug: string, rect: DOMRect | null) {
         const project = findProject(projects, slug);
         if (!project) return;
 
@@ -40,14 +48,16 @@ export default function Home() {
 
         const entry = { ...existingState, [PROJECT_HISTORY_KEY]: slug };
         if (typeof openSlug === "string") {
-            window.history.replaceState(entry, "", `/projects/${slug}`);
+            window.history.replaceState(entry, "", projectHref(slug));
         } else {
-            window.history.pushState(entry, "", `/projects/${slug}`);
+            window.history.pushState(entry, "", projectHref(slug));
         }
     }
 
     // Opening pushed one entry, so closing steps back to it rather than pushing another.
     const closeProject = () => window.history.back();
+
+    useEffect(() => registerProjectOpener((slug) => openProject(slug, folderRectFor(slug))));
 
     useEffect(() => {
         const handlePopState = (e: PopStateEvent) => {

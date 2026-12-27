@@ -10,6 +10,7 @@ import {
 } from "react";
 
 import { type SiteContent, useContent } from "@/components/providers/ContentProvider";
+import { useCommandPalette } from "@/components/providers/CommandPaletteProvider";
 import { useEscape } from "@/hooks/useEscape";
 import { useRestoreFocus } from "@/hooks/useRestoreFocus";
 import { uptime } from "@/lib/content/bio-text";
@@ -45,12 +46,20 @@ function openInNewTab(url: string): void {
     window.open(url, "_blank", "noopener,noreferrer");
 }
 
-function buildItems({ bio, contact }: Pick<SiteContent, "bio" | "contact">): MenuItem[] {
+function buildItems(
+    { bio, contact }: Pick<SiteContent, "bio" | "contact">,
+    openSearch: () => void,
+): MenuItem[] {
     return [
         { label: bio.name, dividerAfter: true },
         { label: bio.study },
         { label: `Co-op at ${bio.coop}` },
         { label: bio.gradClass, dividerAfter: true },
+        {
+            label: "Search",
+            action: openSearch,
+            dividerAfter: true,
+        },
         {
             label: "View Resume",
             action: () => openInNewTab(contact.resume.href),
@@ -123,6 +132,7 @@ function InfoRow({ label, heading = false }: { label: string; heading?: boolean 
 
 export default function ContextMenu() {
     const { bio, contact } = useContent();
+    const { openPalette } = useCommandPalette();
     const [visible, setVisible] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -266,7 +276,7 @@ export default function ContextMenu() {
                         boxShadow: shadow.menu,
                     }}
                 >
-                    {buildItems({ bio, contact }).map(({ label, action, dividerAfter }, index) => (
+                    {buildItems({ bio, contact }, openPalette).map(({ label, action, dividerAfter }, index) => (
                         <div key={label}>
                             {action ? (
                                 <ActionRow

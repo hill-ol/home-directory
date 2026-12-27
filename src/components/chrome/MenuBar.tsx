@@ -1,13 +1,16 @@
 "use client";
 
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { MagnifyingGlass } from "@phosphor-icons/react/ssr";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useContent } from "@/components/providers/ContentProvider";
+import { PALETTE_SHORTCUTS, useCommandPalette } from "@/components/providers/CommandPaletteProvider";
 import { desktopNavLinks, homeLink, navLinks } from "@/lib/nav";
 import { accentText } from "@/lib/hover";
-import { color, hairline, layer, line, surface, text, transition } from "@/lib/theme";
+import { buttonReset, color, hairline, layer, line, speed, surface, text, transition } from "@/lib/theme";
 
 /**
  * Treat project-detail routes as part of the Work section.
@@ -64,6 +67,96 @@ function MenuClock() {
         >
             {time}
         </span>
+    );
+}
+
+function SearchButton() {
+    const { openPalette } = useCommandPalette();
+
+    return (
+        <button
+            type="button"
+            aria-label="Search"
+            aria-keyshortcuts={PALETTE_SHORTCUTS}
+            onClick={openPalette}
+            style={{
+                ...buttonReset,
+                display: "flex",
+                alignItems: "center",
+                padding: "8px",
+                margin: "-8px",
+                color: color.inkSecondary,
+                transition: transition("color"),
+            }}
+            {...accentText}
+        >
+            <MagnifyingGlass aria-hidden="true" size={14} weight="light" />
+        </button>
+    );
+}
+
+function NavItemContent({
+    icon: Icon,
+    label,
+    active = false,
+}: {
+    icon: PhosphorIcon;
+    label: string;
+    active?: boolean;
+}) {
+    return (
+        <motion.div
+            whileTap={{ scale: 0.88 }}
+            transition={{
+                duration: speed.quick,
+                ease: "easeOut",
+            }}
+            style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "3px",
+                padding: "4px 12px",
+            }}
+        >
+            <motion.div
+                aria-hidden="true"
+                animate={{
+                    scale: active ? 1.1 : 1,
+                }}
+                transition={{ duration: speed.hover }}
+            >
+                <Icon
+                    size={20}
+                    /*
+                     * The active icon marks state by shape
+                     * as well as colour, so it reads
+                     * without relying on hue. Its colour
+                     * still needs the 3:1 non-text
+                     * contrast the brand pink cannot
+                     * reach on cream.
+                     */
+                    weight={active ? "fill" : "light"}
+                    color={active ? color.pinkText : color.inkMuted}
+                    style={{
+                        display: "block",
+                        transition: transition("fill"),
+                    }}
+                />
+            </motion.div>
+
+            <motion.span
+                animate={{
+                    color: active ? color.pinkText : color.inkSecondary,
+                }}
+                transition={{ duration: speed.hover }}
+                style={{
+                    ...text.caption,
+                }}
+            >
+                {label}
+            </motion.span>
+        </motion.div>
     );
 }
 
@@ -247,6 +340,8 @@ export default function MenuBar() {
                         gap: "16px",
                     }}
                 >
+                    <SearchButton />
+
                     <span
                         style={{
                             color: color.inkSecondary,
@@ -265,6 +360,7 @@ export default function MenuBar() {
 
 export function MobileNav() {
     const pathname = usePathname();
+    const { openPalette } = useCommandPalette();
 
     return (
         <nav
@@ -287,83 +383,23 @@ export function MobileNav() {
                 }}
             >
                 {navLinks.map((link) => {
-                    const isActive = isPathActive(
-                        pathname,
-                        link.href,
-                    );
+                    const isActive = isPathActive(pathname, link.href);
 
                     return (
                         <Link
                             key={link.href}
                             href={link.href}
-                            aria-current={
-                                isActive ? "page" : undefined
-                            }
-                            style={{
-                                textDecoration: "none",
-                            }}
+                            aria-current={isActive ? "page" : undefined}
+                            style={{ textDecoration: "none" }}
                         >
-                            <motion.div
-                                whileTap={{ scale: 0.88 }}
-                                transition={{
-                                    duration: 0.15,
-                                    ease: "easeOut",
-                                }}
-                                style={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    alignItems: "center",
-                                    gap: "3px",
-                                    padding: "4px 12px",
-                                }}
-                            >
-                                <motion.div
-                                    aria-hidden="true"
-                                    animate={{
-                                        scale: isActive ? 1.1 : 1,
-                                    }}
-                                    transition={{ duration: 0.2 }}
-                                >
-                                    <link.icon
-                                        size={20}
-                                        /*
-                                         * The active icon marks state by shape
-                                         * as well as colour, so it reads
-                                         * without relying on hue. Its colour
-                                         * still needs the 3:1 non-text
-                                         * contrast the brand pink cannot
-                                         * reach on cream.
-                                         */
-                                        weight={isActive ? "fill" : "light"}
-                                        color={
-                                            isActive
-                                                ? color.pinkText
-                                                : color.inkMuted
-                                        }
-                                        style={{
-                                            display: "block",
-                                            transition: transition("fill"),
-                                        }}
-                                    />
-                                </motion.div>
-
-                                <motion.span
-                                    animate={{
-                                        color: isActive
-                                            ? color.pinkText
-                                            : color.inkSecondary,
-                                    }}
-                                    transition={{ duration: 0.2 }}
-                                    style={{
-                                        ...text.caption,
-                                    }}
-                                >
-                                    {link.label}
-                                </motion.span>
-                            </motion.div>
+                            <NavItemContent icon={link.icon} label={link.label} active={isActive} />
                         </Link>
                     );
                 })}
+
+                <button type="button" onClick={openPalette} style={buttonReset}>
+                    <NavItemContent icon={MagnifyingGlass} label="search" />
+                </button>
             </div>
         </nav>
     );
