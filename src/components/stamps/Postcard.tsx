@@ -193,6 +193,7 @@ function PostcardLayer({
                                 onClick={onClose}
                                 size="sm"
                                 outlined
+                                iconHover="spin"
                                 style={{ position: "absolute", top: "10px", right: "10px", zIndex: 2 }}
                             />
 

@@ -7,6 +7,7 @@ import {
     motion,
     useDragControls,
     useMotionValue,
+    useReducedMotion,
     type Variants,
 } from "framer-motion";
 import {
@@ -28,7 +29,7 @@ import IconButton from "@/components/ui/IconButton";
 import { useDialogA11y } from "@/hooks/useDialogA11y";
 import { useFocusOnOpen, useWindowA11y } from "@/hooks/useWindowA11y";
 import { clamp } from "@/lib/math";
-import { color, layer, radius, shadow } from "@/lib/theme";
+import { color, layer, radius, shadow, speed } from "@/lib/theme";
 
 export type OverlayVariant = "window" | "modal";
 
@@ -36,7 +37,7 @@ const START_SCALE = 0.2;
 const ESTIMATED_HEIGHT = 520;
 const MENU_BAR_CLEARANCE = 40;
 const VIEWPORT_SHARE = 0.92;
-const NUDGE = { step: 10, large: 50 };
+const NUDGE = { step: 10, large: 50, jump: 2 };
 
 const spring = { type: "spring", stiffness: 260, damping: 28, mass: 0.6 } as const;
 
@@ -178,6 +179,7 @@ function ProjectModal({ project, folderRect, onClose }: OverlayProps) {
                                         onClick={onClose}
                                         size="sm"
                                         tone="accent"
+                                        iconHover="spin"
                                     />
                                 }
                             />
@@ -240,6 +242,7 @@ function ProjectWindow({
     const y = useMotionValue(0);
     const dragControls = useDragControls();
     const dragRef = useRef<HTMLDivElement>(null);
+    const reduceMotion = useReducedMotion();
     const titleId = `project-title-${project.slug}`;
 
     useFocusOnOpen(windowRef);
@@ -279,8 +282,16 @@ function ProjectWindow({
         if (!delta || !box || !bounds) return;
 
         event.preventDefault();
-        x.set(x.get() + clamp(delta[0], bounds.left - box.left, bounds.right - box.right));
-        y.set(y.get() + clamp(delta[1], bounds.top - box.top, bounds.bottom - box.bottom));
+        const dx = clamp(delta[0], bounds.left - box.left, bounds.right - box.right);
+        const dy = clamp(delta[1], bounds.top - box.top, bounds.bottom - box.bottom);
+        x.set(x.get() + dx);
+        y.set(y.get() + dy);
+
+        if (reduceMotion) return;
+        event.currentTarget.querySelector("svg")?.animate(
+            [{ translate: `${Math.sign(dx) * NUDGE.jump}px ${Math.sign(dy) * NUDGE.jump}px` }, { translate: "0 0" }],
+            { duration: speed.settle * 1000, easing: "ease-out" },
+        );
     }
 
     return (
@@ -323,6 +334,7 @@ function ProjectWindow({
                                         onClick={onClose}
                                         size="sm"
                                         tone="accent"
+                                        iconHover="spin"
                                     />
                                 </span>
                                 <IconButton
@@ -332,6 +344,7 @@ function ProjectWindow({
                                     onKeyDown={nudge}
                                     size="sm"
                                     tone="accent"
+                                    iconHover="spread"
                                     style={{ cursor: "grab" }}
                                 />
                             </>

@@ -32,6 +32,7 @@ function ClosePosterButton({
                 onClose();
             }}
             iconSize={20}
+            iconHover="spin"
             style={{ position: "absolute", top: "14px", right: "14px", zIndex: 4 }}
         />
     );
