@@ -8,11 +8,12 @@ import { FOLDER_FILL } from "@/components/glyphs/FolderGlyph";
 import PdfGlyph from "@/components/glyphs/PdfGlyph";
 import { useContent } from "@/components/providers/ContentProvider";
 import { useEscape } from "@/hooks/useEscape";
-import { color, font, hairline, layer, line, radius, surface, text, transition } from "@/lib/theme";
+import { alpha, color, font, hairline, layer, line, radius, surface, text, transition } from "@/lib/theme";
 import { ICON_SIZE } from "@/lib/desktop-layout";
 
 const rotations = [-14, -5, 5, 15];
-const LINK_ICON = 80;
+const CARD = { width: 72, height: 120, logo: 40, rise: 16 };
+const PDF_WIDTH = Math.round((CARD.logo * ICON_SIZE.pdf.width) / ICON_SIZE.pdf.height);
 
 export default function TakeWhatYouNeed() {
     const { contact } = useContent();
@@ -83,14 +84,14 @@ export default function TakeWhatYouNeed() {
                 <div
                     style={{
                         position: "absolute",
-                        top: "4px",
+                        top: "-22px",
                         left: 0,
                         right: 0,
                         zIndex: 2,
                         display: "flex",
                         justifyContent: "center",
                         alignItems: "flex-end",
-                        gap: "18px",
+                        gap: "10px",
                         paddingLeft: "16px",
                     }}
                 >
@@ -105,54 +106,50 @@ export default function TakeWhatYouNeed() {
                                 onMouseEnter={() => setHovered(c.label)}
                                 onMouseLeave={() => setHovered(null)}
                                 style={{
+                                    width: `${CARD.width}px`,
+                                    height: `${CARD.height}px`,
+                                    boxSizing: "border-box",
+                                    padding: "10px 8px",
                                     display: "flex",
                                     flexDirection: "column",
                                     alignItems: "center",
-                                    gap: "4px",
+                                    gap: "8px",
                                     textDecoration: "none",
-                                    transform: isHov
-                                        ? `rotate(${rotations[i]}deg) translateY(-22px)`
-                                        : `rotate(${rotations[i]}deg) translateY(0px)`,
+                                    backgroundColor: color.card,
+                                    border: hairline(line.card),
+                                    borderRadius: radius.small,
+                                    boxShadow: `0 2px 6px ${alpha(color.ink, 0.1)}`,
+                                    transform: `rotate(${rotations[i]}deg) translateY(${isHov ? -CARD.rise : 0}px)`,
                                     transition: transition("transform", "settle"),
                                     transformOrigin: "bottom center",
                                 }}
                             >
                                 <span
                                     style={{
-                                        ...text.label,
-                                        color: color.inkSecondary,
-                                        whiteSpace: "nowrap",
+                                        width: `${CARD.logo}px`,
+                                        height: `${CARD.logo}px`,
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        flexShrink: 0,
                                     }}
                                 >
-                  {c.label}
-                </span>
+                                    {c.icon ? (
+                                        <Image
+                                            src={c.icon}
+                                            alt=""
+                                            width={CARD.logo}
+                                            height={CARD.logo}
+                                            style={{ objectFit: "contain" }}
+                                        />
+                                    ) : (
+                                        <PdfGlyph width={PDF_WIDTH} />
+                                    )}
+                                </span>
 
-                                {c.icon ? (
-                                    <Image
-                                        src={c.icon}
-                                        alt=""
-                                        width={LINK_ICON}
-                                        height={LINK_ICON}
-                                        style={{ objectFit: "contain", borderRadius: radius.pill }}
-                                    />
-                                ) : (
-                                    <div
-                                        style={{
-                                            width: `${LINK_ICON}px`,
-                                            height: `${LINK_ICON}px`,
-                                            borderRadius: radius.pill,
-                                            backgroundColor: color.card,
-                                            border: hairline(line.card),
-                                            display: "flex",
-                                            alignItems: "center",
-                                            justifyContent: "center",
-                                            overflow: "hidden",
-                                            flexShrink: 0,
-                                        }}
-                                    >
-                                        <PdfGlyph width={ICON_SIZE.pdf.width} />
-                                    </div>
-                                )}
+                                <span style={{ ...text.label, color: color.ink, whiteSpace: "nowrap" }}>
+                                    {c.label}
+                                </span>
                             </a>
                         );
                     })}
